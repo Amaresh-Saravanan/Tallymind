@@ -17,12 +17,14 @@ export const pgRateStore: RateStore = {
 
 export const pgSpendStore: SpendStore = {
   async tryReserve(day, micros, cap) {
+    // Both the first insert of the day and every later add are guarded by the cap, so the stored
+    // total can never pass it. No row back means the reservation was refused.
     const rows = await db().execute(sql`
-      INSERT INTO llm_spend (day, spent_micros) VALUES (${day}, ${micros})
-      ON CONFLICT (day) DO UPDATE SET spent_micros = llm_spend.spent_micros + ${micros}
-        WHERE llm_spend.spent_micros + ${micros} <= ${cap}
+      INSERT INTO llm_spend (day, spent_micros)
+      SELECT ${day}::date, ${micros}::bigint WHERE ${micros}::bigint <= ${cap}::bigint
+      ON CONFLICT (day) DO UPDATE SET spent_micros = llm_spend.spent_micros + ${micros}::bigint
+        WHERE llm_spend.spent_micros + ${micros}::bigint <= ${cap}::bigint
       RETURNING spent_micros`);
-    // A fresh row is only inserted if it alone fits the cap.
-    return rows.rows.length > 0 && Number(rows.rows[0].spent_micros) <= cap;
+    return rows.rows.length > 0;
   },
 };
