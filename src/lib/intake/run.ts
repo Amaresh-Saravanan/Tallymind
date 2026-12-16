@@ -1,4 +1,5 @@
 import { INTAKE_MAX_OUTPUT_TOKENS } from "../security/llm-budget";
+import { anthropicBase, openAiBase } from "../upstream";
 import { INTAKE_SYSTEM_PROMPT } from "./prompt";
 import { parseIntakeOutput, type IntakeParseResult } from "./schema";
 
@@ -20,7 +21,7 @@ export function intakeProviderFromEnv(
     return {
       modelId: "claude-haiku-5-5",
       async call(text, signal) {
-        const res = await fetchImpl("https://api.anthropic.com/v1/messages", {
+        const res = await fetchImpl(`${anthropicBase()}/messages`, {
           method: "POST",
           signal,
           headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
@@ -42,7 +43,7 @@ export function intakeProviderFromEnv(
     return {
       modelId: "gpt-6-luna",
       async call(text, signal) {
-        const res = await fetchImpl("https://api.openai.com/v1/chat/completions", {
+        const res = await fetchImpl(`${openAiBase()}/chat/completions`, {
           method: "POST",
           signal,
           headers: { "content-type": "application/json", authorization: `Bearer ${key}` },

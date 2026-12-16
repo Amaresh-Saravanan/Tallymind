@@ -7,15 +7,13 @@ import { pgRateStore } from "../db/stores";
 import { sha256 } from "../security/crypto";
 import { requestCostMicros, type TokenUsage } from "./cost";
 import { applyRouting, estimateInputTokens, routingRuleSchema } from "./routing";
+import { anthropicBase, openAiBase } from "../upstream";
 import { StreamUsage, usageFromBody, type ProxyProvider } from "./usage";
 
 export const PROXY_KEY_HEADER = "x-tallymind-key";
 const MAX_BODY_BYTES = 4 * 1024 * 1024;
 
-const UPSTREAM: Record<ProxyProvider, string> = {
-  openai: "https://api.openai.com/v1/",
-  anthropic: "https://api.anthropic.com/v1/",
-};
+const upstreamBase = (p: ProxyProvider) => (p === "openai" ? openAiBase() : anthropicBase()) + "/";
 
 /** Only endpoints whose usage we can read are proxied. */
 const ALLOWED: Record<ProxyProvider, readonly string[]> = {
@@ -116,7 +114,7 @@ export async function handleProxy(request: Request, provider: ProxyProvider, pat
 
   let upstream: Response;
   try {
-    upstream = await fetch(UPSTREAM[provider] + endpoint, { method: "POST", headers, body: JSON.stringify(body), signal: AbortSignal.timeout(280_000) });
+    upstream = await fetch(upstreamBase(provider) + endpoint, { method: "POST", headers, body: JSON.stringify(body), signal: AbortSignal.timeout(280_000) });
   } catch {
     after(() => record({ proxyKeyId: keyRow.id, provider, model: decision.model, routedFrom: decision.routedFrom, usage: { inputTokens: 0, cachedTokens: 0, cacheWriteTokens: 0, outputTokens: 0 }, latencyMs: Date.now() - started, status: 502 }));
     return fail(502, "upstream_unreachable", "Could not reach the provider.");

@@ -1,3 +1,5 @@
+import { emailApiUrl } from "../upstream";
+
 export interface Email {
   to: string;
   subject: string;
@@ -13,7 +15,7 @@ export async function sendEmail(email: Email, fetchImpl: typeof fetch = fetch): 
   const from = process.env.EMAIL_FROM;
   if (!key || !from) return { ok: false, reason: "not_configured" };
   try {
-    const res = await fetchImpl("https://api.resend.com/emails", {
+    const res = await fetchImpl(emailApiUrl(), {
       method: "POST",
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
       body: JSON.stringify({ from, to: [email.to], subject: email.subject, html: email.html, text: email.text }),
