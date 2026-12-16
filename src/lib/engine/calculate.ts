@@ -93,7 +93,7 @@ function routingTarget(model: ModelPrice, line: WorkloadLine): ModelPrice | null
   for (const candidate of MODELS) {
     if (candidate.id === model.id) continue;
     if (!meetsRequirement(candidate, line.task, "cheapest")) continue;
-    if (tierFor(candidate, line.task) === "frontier" && floor !== "frontier") {
+    if (tierFor(candidate) === "frontier" && floor !== "frontier") {
       // Routing exists to send easy work to small models, not sideways to another flagship.
       continue;
     }
@@ -195,7 +195,7 @@ function reasonFor(result: Omit<LineResult, "reason">): string {
   if (recommended.id === current.id) {
     return `${current.name} is already the cheapest model that meets your bar for ${line.task}; the savings come from pricing levers.`;
   }
-  const tier = tierFor(recommended, line.task);
+  const tier = tierFor(recommended);
   const listCut =
     1 - monthlyCost(recommended, line, 1, NO_LEVERS) / monthlyCost(current, line, 1, NO_LEVERS);
   return `${recommended.name} is rated ${tier} for ${line.task}, which meets your bar, and costs ${Math.round(listCut * 100)}% less than ${current.name} at list price.`;
@@ -218,7 +218,7 @@ export function analyseLine(line: WorkloadLine): LineResult {
     .slice(0, 3)
     .map((p) => ({
       model: p.model,
-      tier: tierFor(p.model, line.task),
+      tier: tierFor(p.model),
       optimisedMonthly: p.optimised,
       tradeOff: tradeOff(p.model, current),
     }));

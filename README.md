@@ -18,6 +18,7 @@ npm run lint
 
 - `src/lib/pricing/catalog.ts`: every model price, each traced to `PRICING_SOURCES.md`
 - `src/lib/engine/`: the deterministic cost engine (no LLM involved)
+- `MODEL_TIERS.md`: which models count as frontier, strong or efficient, and the benchmark behind each placement
 - `src/lib/engine/assumptions.ts`: every number the engine assumes rather than reads from a price page
 
 ## Backend

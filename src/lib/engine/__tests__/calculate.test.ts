@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { analyseLine, analyseWorkload, monthlyCost } from "../calculate";
 import { getModel } from "../../pricing/catalog";
+import { tierFor } from "../tiers";
 import type { WorkloadLine } from "../types";
 
 const base: WorkloadLine = {
@@ -36,7 +37,7 @@ describe("analyseLine", () => {
 
   it("keeps a frontier-tier model when the user must stay frontier", () => {
     const result = analyseLine({ ...base, quality: "frontier" });
-    expect(result.recommended.size).toBe("flagship");
+    expect(tierFor(result.recommended)).toBe("frontier");
   });
 });
 
