@@ -74,7 +74,9 @@ export function summarise(rows: UsageRow[]): UsageSummary {
   }
 
   const all = [...byModel.values()];
-  const models = all.filter((m) => !m.unknownRequests).map(({ unknownRequests: _u, ...m }) => m);
+  const models = all
+    .filter((m) => !m.unknownRequests)
+    .map((m) => ({ modelId: m.modelId, requests: m.requests, inputTokens: m.inputTokens, cachedTokens: m.cachedTokens, outputTokens: m.outputTokens }));
   return {
     from,
     to,
