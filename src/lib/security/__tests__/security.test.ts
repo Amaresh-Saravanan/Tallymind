@@ -91,21 +91,21 @@ describe("daily LLM spend cap", () => {
     };
     return s;
   }
-  it("worst case for a maximum-length request is a fraction of a cent", () => {
-    const micros = worstCaseIntakeMicros(2000, "claude-haiku-5-5");
+  it("worst case for a maximum-length request is under two cents, even priced as the dearer Gemini model", () => {
+    const micros = worstCaseIntakeMicros(2000, "gemini-3.5-flash");
     expect(micros).toBeGreaterThan(0);
-    expect(micros).toBeLessThan(5000); // under $0.005
+    expect(micros).toBeLessThan(20_000); // under $0.02
   });
   it("stops reserving once the cap would be exceeded and never goes over it", async () => {
     const store = memorySpend();
     let allowed = 0;
     for (let i = 0; i < 100_000; i++) {
-      if (await reserveIntakeBudget(store, 2000, "claude-haiku-5-5")) allowed++;
+      if (await reserveIntakeBudget(store, 2000, "gemini-3.5-flash")) allowed++;
       else break;
     }
     expect(allowed).toBeGreaterThan(100);
     expect(store.total).toBeLessThanOrEqual(DAILY_CAP_MICROS);
     expect(DAILY_CAP_MICROS).toBeLessThan(5_000_000);
-    expect(await reserveIntakeBudget(store, 2000, "claude-haiku-5-5")).toBe(false);
+    expect(await reserveIntakeBudget(store, 2000, "gemini-3.5-flash")).toBe(false);
   });
 });

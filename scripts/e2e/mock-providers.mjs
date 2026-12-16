@@ -27,12 +27,13 @@ http.createServer(async (req, res) => {
     return json(res, 200, { data: [{ starting_at: new Date(Date.now() - 86400000).toISOString(), results: [{ model: "claude-haiku-5-5", uncached_input_tokens: 100, cache_read_input_tokens: 800, cache_creation: { ephemeral_5m_input_tokens: 100 }, output_tokens: 50 }] }], has_more: false });
   }
 
-  // Intake LLM (Anthropic messages with a system prompt)
-  if (p === "/anthropic/v1/messages" && body.system) {
+  // Intake LLM (Gemini generateContent); the key must arrive in a header, not the URL
+  if (p.startsWith("/gemini/models/") && p.endsWith(":generateContent")) {
+    received.push({ path: p, geminiKeyHeader: req.headers["x-goog-api-key"], urlHasKey: req.url.includes("key=") });
     const lines = { lines: [
       { label: "Support bot", modelId: "gpt-6.2-sol", requestsPerMonth: 40000, avgInputTokens: 1800, avgOutputTokens: 300, task: "chat", quality: "good-enough", cachedPrefixShare: 0.5, deferrableShare: 0, inferred: ["avgInputTokens", "avgOutputTokens"] },
       { label: "Ticket tagging", modelId: "gpt-6.2-sol", requestsPerMonth: 200000, avgInputTokens: 600, avgOutputTokens: 20, task: "classification", quality: "cheapest", cachedPrefixShare: 0.3, deferrableShare: 1, inferred: ["avgInputTokens"] } ] };
-    return json(res, 200, { content: [{ type: "text", text: "```json\n" + JSON.stringify(lines) + "\n```" }] });
+    return json(res, 200, { candidates: [{ content: { parts: [{ text: JSON.stringify(lines) }] } }] });
   }
 
   // Proxy upstreams

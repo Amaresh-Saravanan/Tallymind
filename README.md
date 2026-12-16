@@ -33,7 +33,7 @@ npm run db:migrate           # applies drizzle/*.sql to DATABASE_URL
 | Route | Does |
 | --- | --- |
 | `POST /api/reports`, `GET /api/reports/[id]` | Run the engine and store a report; read its public view |
-| `POST /api/intake` | Plain English to workload lines (schema-checked; form fallback on any failure) |
+| `POST /api/intake` | Plain English to workload lines with Gemini (schema-checked; form fallback on any failure) |
 | `POST /api/import` | OpenAI or Anthropic usage CSV to workload lines; file is not stored |
 | `POST /api/leads` | Save an email and send the report link |
 | `POST /api/auth/link`, `GET /api/auth/verify` | One-time sign-in link (15 minutes, single use) |
@@ -53,10 +53,11 @@ npm run db:migrate           # applies drizzle/*.sql to DATABASE_URL
 ```bash
 npm run db:migrate && npm run build
 export OPENAI_BASE_URL=http://127.0.0.1:9100/openai/v1 ANTHROPIC_BASE_URL=http://127.0.0.1:9100/anthropic/v1 \
-       EMAIL_API_URL=http://127.0.0.1:9100/resend/emails RESEND_API_KEY=t EMAIL_FROM="T <a@b.test>" ANTHROPIC_API_KEY=t
+       GEMINI_BASE_URL=http://127.0.0.1:9100/gemini EMAIL_API_URL=http://127.0.0.1:9100/resend/emails \
+       RESEND_API_KEY=t EMAIL_FROM="T <a@b.test>" GEMINI_API_KEY=t
 node scripts/e2e/mock-providers.mjs &      # port 9100
 npx next start &                           # port 3000
 node scripts/e2e/run.mjs                   # expects DATABASE_URL and CRON_SECRET in the environment
 ```
 
-Run it against a throwaway database: it creates users, reports and leads, and it overwrites the day's `llm_spend` row. On 16 Dec 2026 it passed 82 of 82 against a fresh Neon project.
+Run it against a throwaway database: it creates users, reports and leads, and it overwrites the day's `llm_spend` row. On 16 Dec 2026 it passed 83 of 83 against a fresh Neon project.

@@ -1,5 +1,5 @@
 import { INTAKE_MAX_OUTPUT_TOKENS } from "../security/llm-budget";
-import { anthropicBase, openAiBase } from "../upstream";
+import { geminiBase } from "../upstream";
 import { INTAKE_SYSTEM_PROMPT } from "./prompt";
 import { parseIntakeOutput, type IntakeParseResult } from "./schema";
 
@@ -11,58 +11,42 @@ export interface IntakeProvider {
   call(userText: string, signal: AbortSignal): Promise<string>;
 }
 
-/** Picks a provider from the keys that are set. Anthropic wins when both exist. Null means AI intake is off. */
+/** Default Gemini model for intake. Override with GEMINI_MODEL if Google renames it. */
+export const DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite";
+
+/**
+ * Catalog id whose list price sets the spend reservation. It is the dearer of the two Gemini models we
+ * might use, so the reservation is an upper bound even though the free tier costs nothing.
+ */
+const PRICING_MODEL_ID = "gemini-3.5-flash";
+
+/** Intake runs on Google Gemini, read from GEMINI_API_KEY. With no key it is off and the form still works. */
 export function intakeProviderFromEnv(
   env: Record<string, string | undefined> = process.env,
   fetchImpl: typeof fetch = fetch,
 ): IntakeProvider | null {
-  if (env.ANTHROPIC_API_KEY) {
-    const key = env.ANTHROPIC_API_KEY;
-    return {
-      modelId: "claude-haiku-5-5",
-      async call(text, signal) {
-        const res = await fetchImpl(`${anthropicBase()}/messages`, {
-          method: "POST",
-          signal,
-          headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-          body: JSON.stringify({
-            model: "claude-haiku-5-5",
-            max_tokens: INTAKE_MAX_OUTPUT_TOKENS,
-            system: INTAKE_SYSTEM_PROMPT,
-            messages: [{ role: "user", content: text }],
-          }),
-        });
-        if (!res.ok) throw new Error(`Anthropic ${res.status}`);
-        const body = (await res.json()) as { content?: { type: string; text?: string }[] };
-        return body.content?.filter((c) => c.type === "text").map((c) => c.text).join("") ?? "";
-      },
-    };
-  }
-  if (env.OPENAI_API_KEY) {
-    const key = env.OPENAI_API_KEY;
-    return {
-      modelId: "gpt-6-luna",
-      async call(text, signal) {
-        const res = await fetchImpl(`${openAiBase()}/chat/completions`, {
-          method: "POST",
-          signal,
-          headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-          body: JSON.stringify({
-            model: "gpt-6-luna",
-            max_completion_tokens: INTAKE_MAX_OUTPUT_TOKENS,
-            messages: [
-              { role: "system", content: INTAKE_SYSTEM_PROMPT },
-              { role: "user", content: text },
-            ],
-          }),
-        });
-        if (!res.ok) throw new Error(`OpenAI ${res.status}`);
-        const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-        return body.choices?.[0]?.message?.content ?? "";
-      },
-    };
-  }
-  return null;
+  const key = env.GEMINI_API_KEY;
+  if (!key) return null;
+  const model = env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
+  return {
+    modelId: PRICING_MODEL_ID,
+    async call(text, signal) {
+      const res = await fetchImpl(`${geminiBase()}/models/${encodeURIComponent(model)}:generateContent`, {
+        method: "POST",
+        signal,
+        // The key travels in a header, never in the URL, so it cannot end up in a logged request line.
+        headers: { "content-type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: INTAKE_SYSTEM_PROMPT }] },
+          contents: [{ role: "user", parts: [{ text }] }],
+          generationConfig: { maxOutputTokens: INTAKE_MAX_OUTPUT_TOKENS, temperature: 0, responseMimeType: "application/json" },
+        }),
+      });
+      if (!res.ok) throw new Error(`Gemini ${res.status}`);
+      const body = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+      return body.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
+    },
+  };
 }
 
 export type IntakeOutcome = IntakeParseResult | { ok: false; reason: "timeout" | "provider_error"; detail: string };
