@@ -44,3 +44,18 @@ npm run db:migrate           # applies drizzle/*.sql to DATABASE_URL
 **Proxy use:** point your base URL at `https://<app>/api/proxy/openai/v1` (or `/anthropic/v1`), add the header `x-tallymind-key: tm_...`, and keep your own provider key on the request as usual. Only model, token counts, latency and cost are stored. Streamed OpenAI chat calls get `stream_options.include_usage` added so tokens can be counted.
 
 **Known limits:** the Anthropic usage API does not report request counts, so connected Anthropic keys need the request volume entered by the visitor. Provider usage-API field names are implemented from provider docs and have not been run against a live admin key.
+
+## End-to-end run
+
+`scripts/e2e/` checks every route against a real Postgres, with a local stand-in for OpenAI, Anthropic and Resend. It asserts on HTTP responses, on what landed in the database, and on what the fake provider received (provider key forwarded, Tallymind key and cookies not, no prompt or answer text stored).
+
+```bash
+npm run db:migrate && npm run build
+export OPENAI_BASE_URL=http://127.0.0.1:9100/openai/v1 ANTHROPIC_BASE_URL=http://127.0.0.1:9100/anthropic/v1 \
+       EMAIL_API_URL=http://127.0.0.1:9100/resend/emails RESEND_API_KEY=t EMAIL_FROM="T <a@b.test>" ANTHROPIC_API_KEY=t
+node scripts/e2e/mock-providers.mjs &      # port 9100
+npx next start &                           # port 3000
+node scripts/e2e/run.mjs                   # expects DATABASE_URL and CRON_SECRET in the environment
+```
+
+Run it against a throwaway database: it creates users, reports and leads, and it overwrites the day's `llm_spend` row. On 16 Dec 2026 it passed 82 of 82 against a fresh Neon project.

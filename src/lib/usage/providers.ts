@@ -1,4 +1,5 @@
 import type { UsageRow } from "./aggregate";
+import { anthropicBase, openAiBase } from "../upstream";
 
 export type UsageProvider = "openai" | "anthropic";
 
@@ -80,13 +81,13 @@ function requestFor(provider: UsageProvider, key: string, fromMs: number, toMs: 
     });
     q.append("group_by", "model");
     if (page) q.set("page", page);
-    return { url: `https://api.openai.com/v1/organization/usage/completions?${q}`, headers: { authorization: `Bearer ${key}` } };
+    return { url: `${openAiBase()}/organization/usage/completions?${q}`, headers: { authorization: `Bearer ${key}` } };
   }
   const q = new URLSearchParams({ starting_at: iso(fromMs), ending_at: iso(toMs), bucket_width: "1d", limit: "31" });
   q.append("group_by[]", "model");
   if (page) q.set("page", page);
   return {
-    url: `https://api.anthropic.com/v1/organizations/usage_report/messages?${q}`,
+    url: `${anthropicBase()}/organizations/usage_report/messages?${q}`,
     headers: { "x-api-key": key, "anthropic-version": "2023-06-01" },
   };
 }

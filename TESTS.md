@@ -2,7 +2,9 @@
 
 Run with `npm test` (Vitest). All cost maths, rate-limit windows, encryption, CSV parsing, LLM-output validation and proxy cost live in plain modules and are tested without a database or network. Provider calls are tested with an injected `fetch`.
 
-What is **not** covered by these tests: the Drizzle queries inside route handlers and the live provider APIs. The two raw-SQL upserts (rate limit, daily spend cap) were checked once against an in-process Postgres (PGlite); the rest needs a real Neon database.
+Beyond the unit tests, `scripts/e2e/run.mjs` runs 82 checks against the running app and a real Neon database (see README, End-to-end run).
+
+What the unit tests do **not** cover: the Drizzle queries inside route handlers (covered by the e2e run) and the live provider APIs, which neither suite calls: the e2e run uses a fake provider server, so real OpenAI and Anthropic usage-API and proxy behaviour is still unverified.
 
 ### lib/email/__tests__/email.test.ts
 - emails puts the report link and the saving in the report email
