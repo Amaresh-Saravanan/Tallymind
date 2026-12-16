@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseIntakeOutput } from "../schema";
-import { intakeProviderFromEnv, runIntake } from "../run";
+import { DEFAULT_GEMINI_MODEL, intakeProviderFromEnv, runIntake } from "../run";
 import { INTAKE_SYSTEM_PROMPT } from "../prompt";
 import { INTAKE_PROMPT_TOKENS, estimateTokens } from "../../security/llm-budget";
 
@@ -48,18 +48,42 @@ describe("LLM intake output validation", () => {
   });
 
   it("falls back with a typed outcome when the provider fails or times out", async () => {
-    const failing = { modelId: "claude-haiku-5-5", call: async () => { throw new Error("Anthropic 500"); } };
+    const failing = { modelId: "gemini-3.5-flash", call: async () => { throw new Error("Anthropic 500"); } };
     expect(await runIntake(failing, "x")).toMatchObject({ ok: false, reason: "provider_error" });
-    const timeout = { modelId: "claude-haiku-5-5", call: async () => { throw Object.assign(new Error("t"), { name: "TimeoutError" }); } };
+    const timeout = { modelId: "gemini-3.5-flash", call: async () => { throw Object.assign(new Error("t"), { name: "TimeoutError" }); } };
     expect(await runIntake(timeout, "x")).toMatchObject({ ok: false, reason: "timeout" });
-    const garbage = { modelId: "claude-haiku-5-5", call: async () => "not json" };
+    const garbage = { modelId: "gemini-3.5-flash", call: async () => "not json" };
     expect(await runIntake(garbage, "x")).toMatchObject({ ok: false, reason: "no_json" });
   });
 
-  it("is off when no key is set, and picks a provider from the key that is", () => {
+  it("is off without GEMINI_API_KEY, and ignores OpenAI and Anthropic keys", () => {
     expect(intakeProviderFromEnv({})).toBeNull();
-    expect(intakeProviderFromEnv({ OPENAI_API_KEY: "k" })?.modelId).toBe("gpt-6-luna");
-    expect(intakeProviderFromEnv({ ANTHROPIC_API_KEY: "k", OPENAI_API_KEY: "k" })?.modelId).toBe("claude-haiku-5-5");
+    expect(intakeProviderFromEnv({ OPENAI_API_KEY: "k", ANTHROPIC_API_KEY: "k" })).toBeNull();
+  });
+
+  it("calls Gemini with the key in a header, JSON output requested, and reads the reply text", async () => {
+    let seen: { url: string; headers: Record<string, string>; body: Record<string, unknown> } | undefined;
+    const f = (async (url: string, init: RequestInit) => {
+      seen = { url, headers: init.headers as Record<string, string>, body: JSON.parse(init.body as string) };
+      return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"lines":[' }, { text: "]}" }] } }] }), { status: 200 });
+    }) as unknown as typeof fetch;
+    const provider = intakeProviderFromEnv({ GEMINI_API_KEY: "secret-key-123" }, f)!;
+    expect(provider.call).toBeTypeOf("function");
+    const text = await provider.call("my workload", new AbortController().signal);
+    expect(text).toBe('{"lines":[]}');
+    expect(seen!.url).toContain(`/models/${DEFAULT_GEMINI_MODEL}:generateContent`);
+    expect(seen!.url).not.toContain("secret-key-123");
+    expect(seen!.headers["x-goog-api-key"]).toBe("secret-key-123");
+    expect((seen!.body.generationConfig as Record<string, unknown>).responseMimeType).toBe("application/json");
+    expect(JSON.stringify(seen!.body.contents)).toContain("my workload");
+  });
+
+  it("turns a Gemini HTTP error into a typed provider_error without leaking the key", async () => {
+    const f = (async () => new Response("denied", { status: 403 })) as unknown as typeof fetch;
+    const provider = intakeProviderFromEnv({ GEMINI_API_KEY: "secret-key-123" }, f)!;
+    const out = await runIntake(provider, "x");
+    expect(out).toMatchObject({ ok: false, reason: "provider_error" });
+    expect(JSON.stringify(out)).not.toContain("secret-key-123");
   });
 
   it("keeps the real prompt within the size the spend reservation assumes", () => {

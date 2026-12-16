@@ -50,12 +50,14 @@ ok(r.status === 415, "wrong file type rejected");
 r = await fetch(BASE + "/api/import", { method: "POST", body: form("a".repeat(5 * 1024 * 1024 + 10)), headers: { "x-forwarded-for": ip() } }).then(async (x) => ({ status: x.status }));
 ok(r.status === 413, "file over 5 MB rejected");
 
-console.log("\n== intake (mock LLM) ==");
+console.log("\n== intake (mock Gemini) ==");
 r = await call("/api/intake", { method: "POST", body: { text: "A support bot on a GPT-class model with 40k chats a month and a nightly job tagging 200k tickets." } });
 ok(r.status === 200 && r.json.lines.length === 2 && r.json.lines[0].inferred.includes("avgInputTokens"), "intake returns validated lines with inferred marks", r.text.slice(0, 200));
+const gem = (await mock()).received.find((x) => x.path?.startsWith("/gemini/"));
+ok(gem && gem.geminiKeyHeader === (process.env.GEMINI_API_KEY ?? "t") && !gem.urlHasKey, "Gemini key sent in a header, never in the URL", JSON.stringify(gem));
 const day = new Date().toISOString().slice(0, 10);
 const [sp] = await sql`select spent_micros from llm_spend where day=${day}`;
-ok(sp && Number(sp.spent_micros) > 0 && Number(sp.spent_micros) < 10000, "spend reserved in llm_spend", JSON.stringify(sp));
+ok(sp && Number(sp.spent_micros) > 0 && Number(sp.spent_micros) < 20000, "spend reserved in llm_spend (worst case at Gemini Flash list price)", JSON.stringify(sp));
 r = await call("/api/intake", { method: "POST", body: { text: "short" } });
 ok(r.status === 400, "too-short text rejected");
 r = await call("/api/intake", { method: "POST", body: { text: "x".repeat(2001) } });
@@ -234,8 +236,8 @@ r = await call("/api/proxy/stats?id=" + pkId);
 ok(r.status === 401, "stats need a session");
 
 // rate limit 60/min per proxy key
-let statuses = [];
-for (let i = 0; i < 70; i++) statuses.push((await call("/api/proxy/openai/v1/chat/completions", { method: "POST", headers: oa(), body: { model: "gpt-6-luna", messages: [] } })).status);
+// Sent concurrently so all 70 land in one fixed one-minute window; sequential calls can straddle a boundary.
+const statuses = await Promise.all(Array.from({ length: 70 }, () => call("/api/proxy/openai/v1/chat/completions", { method: "POST", headers: oa(), body: { model: "gpt-6-luna", messages: [] } }).then((x) => x.status)));
 ok(statuses.includes(429), "per-key proxy limit (60/min) kicks in", `${statuses.filter((s) => s === 200).length} ok, ${statuses.filter((s) => s === 429).length} limited`);
 
 // revoke
