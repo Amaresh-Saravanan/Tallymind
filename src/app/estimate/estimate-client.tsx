@@ -1,0 +1,685 @@
+"use client";
+
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useId, useMemo, useState } from "react";
+import { monthlyCost } from "@/lib/engine/calculate";
+import { QUALITY_REQUIREMENTS, TASK_TYPES, type WorkloadLine } from "@/lib/engine/types";
+import { MODELS, PROVIDER_NAMES, getModel } from "@/lib/pricing/catalog";
+import { QUALITY_LABELS, TASK_LABELS, count, pct, usd } from "@/lib/ui/format";
+
+type Tab = "form" | "words" | "upload";
+type FormLine = WorkloadLine & { inferred?: string[] };
+
+const STORAGE_KEY = "tallymind:estimate:v1";
+const INTAKE_MAX_CHARS = 2000;
+const MAX_CSV_BYTES = 5 * 1024 * 1024;
+
+const EXAMPLES = [
+  "We run a support bot on GPT-6.3 Astra, about 40k chats a month with a long system prompt, and a nightly job that tags 200k tickets.",
+  "Our coding assistant uses Claude Opus 5.5 for around 15,000 requests a month, with big repository context on every call.",
+];
+
+function newId(): string {
+  return Math.random().toString(36).slice(2, 10);
+}
+
+function blankLine(): FormLine {
+  return {
+    id: newId(),
+    modelId: "gpt-6.2-sol",
+    requestsPerMonth: 10_000,
+    avgInputTokens: 1_500,
+    avgOutputTokens: 300,
+    task: "chat",
+    quality: "good-enough",
+    cachedPrefixShare: 0.5,
+    deferrableShare: 0,
+  };
+}
+
+function stripInferred(line: FormLine): WorkloadLine {
+  const copy: FormLine = { ...line };
+  delete copy.inferred;
+  return copy;
+}
+
+function isValid(l: FormLine): boolean {
+  return (
+    l.requestsPerMonth >= 1 &&
+    l.avgInputTokens >= 1 &&
+    l.avgOutputTokens >= 1 &&
+    l.cachedPrefixShare >= 0 &&
+    l.cachedPrefixShare <= 1 &&
+    l.deferrableShare >= 0 &&
+    l.deferrableShare <= 1
+  );
+}
+
+function errorMessage(body: unknown, fallback: string): string {
+  const msg = (body as { error?: { message?: string } } | null)?.error?.message;
+  return typeof msg === "string" ? msg : fallback;
+}
+
+export function EstimateClient() {
+  const router = useRouter();
+  const params = useSearchParams();
+  const initialTab = (["form", "words", "upload"] as const).find((t) => t === params.get("tab")) ?? "form";
+
+  const [tab, setTab] = useState<Tab>(initialTab);
+  // This component only renders in the browser (see estimate-loader), so it can read the saved form directly.
+  const [saved] = useState<FormLine[] | null>(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? (JSON.parse(raw) as FormLine[]) : null;
+      return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
+    } catch {
+      return null; // A broken saved entry is ignored; the visitor starts fresh.
+    }
+  });
+  const [lines, setLines] = useState<FormLine[]>(() => saved ?? [blankLine()]);
+  const [restored, setRestored] = useState(saved !== null);
+  const [notice, setNotice] = useState<{ tone: "info" | "warn"; text: string } | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
+    } catch {
+      // Private mode or a full quota: the form still works, it just won't survive a reload.
+    }
+  }, [lines]);
+
+  const currentTotal = useMemo(
+    () =>
+      lines.filter(isValid).reduce((t, l) => {
+        try {
+          return t + monthlyCost(getModel(l.modelId), l, 1, { caching: false, deferral: false });
+        } catch {
+          return t;
+        }
+      }, 0),
+    [lines],
+  );
+  const allValid = lines.length > 0 && lines.every(isValid);
+
+  function update(id: string, patch: Partial<FormLine>) {
+    setLines((ls) =>
+      ls.map((l) =>
+        l.id === id
+          ? { ...l, ...patch, inferred: l.inferred?.filter((f) => !(f in patch)) }
+          : l,
+      ),
+    );
+  }
+
+  function applyLines(next: FormLine[], message: string, tone: "info" | "warn" = "info") {
+    setLines(next.length ? next : [blankLine()]);
+    setRestored(false);
+    setNotice({ tone, text: message });
+    setTab("form");
+  }
+
+  async function submit() {
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      const res = await fetch("/api/reports", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ lines: lines.map(stripInferred) }),
+      });
+      const body = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(errorMessage(body, "Something went wrong. Please try again."));
+      router.push((body as { url: string }).url);
+    } catch (e) {
+      setSubmitError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <div className="mt-8">
+      <div role="tablist" aria-label="Ways to describe your workload" className="flex gap-1 border-b border-line">
+        {(
+          [
+            ["form", "Fill the form"],
+            ["words", "Describe it in words"],
+            ["upload", "Upload usage"],
+          ] as const
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            role="tab"
+            type="button"
+            aria-selected={tab === key}
+            onClick={() => setTab(key)}
+            className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium ${
+              tab === key ? "border-accent text-foreground" : "border-transparent text-muted hover:text-foreground"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {notice && (
+        <p
+          role="status"
+          className={`mt-6 rounded-lg px-4 py-3 text-sm ${notice.tone === "warn" ? "bg-amber-50 text-warn" : "bg-accent-soft text-accent"}`}
+        >
+          {notice.text}
+        </p>
+      )}
+
+      {tab === "form" && (
+        <section aria-label="Workload form" className="mt-6">
+          {restored && (
+            <p className="mb-4 flex items-center gap-3 text-sm text-muted">
+              Restored your last entry.
+              <button
+                type="button"
+                className="underline hover:text-foreground"
+                onClick={() => {
+                  setLines([blankLine()]);
+                  setRestored(false);
+                }}
+              >
+                Clear
+              </button>
+            </p>
+          )}
+          <ol className="space-y-5">
+            {lines.map((line, i) => (
+              <li key={line.id}>
+                <LineCard
+                  index={i}
+                  line={line}
+                  canRemove={lines.length > 1}
+                  onChange={(patch) => update(line.id, patch)}
+                  onRemove={() => setLines((ls) => ls.filter((l) => l.id !== line.id))}
+                />
+              </li>
+            ))}
+          </ol>
+          <button
+            type="button"
+            onClick={() => setLines((ls) => [...ls, blankLine()])}
+            className="mt-4 rounded-lg border border-line px-4 py-2 text-sm font-medium hover:border-accent"
+          >
+            Add another workload
+          </button>
+
+          <div className="sticky bottom-0 mt-8 flex flex-col gap-3 border-t border-line bg-white/95 py-4 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-muted">
+              Current spend at list price: <span className="num font-semibold text-foreground">{usd(currentTotal)}</span> a month
+            </p>
+            <div className="flex flex-col items-start gap-1 sm:items-end">
+              <button
+                type="button"
+                disabled={!allValid || submitting}
+                onClick={submit}
+                className="rounded-lg bg-accent px-5 py-3 font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {submitting ? "Working it out…" : "See my savings"}
+              </button>
+              {!allValid && <span className="text-xs text-warn">Fix the highlighted fields first.</span>}
+              {submitError && (
+                <span role="alert" className="text-xs text-warn">
+                  {submitError}
+                </span>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {tab === "words" && <WordsTab onLines={applyLines} />}
+      {tab === "upload" && <UploadTab onLines={applyLines} />}
+    </div>
+  );
+}
+
+function Field({ label, help, children }: { label: string; help?: string; children: (id: string) => React.ReactNode }) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-medium">
+        {label}
+      </label>
+      <div className="mt-1">{children(id)}</div>
+      {help && <p className="mt-1 text-xs text-muted">{help}</p>}
+    </div>
+  );
+}
+
+const inputClass =
+  "num w-full rounded-lg border border-line bg-white px-3 py-2 text-sm aria-[invalid=true]:border-warn";
+
+function InferredTag({ show }: { show: boolean }) {
+  if (!show) return null;
+  return (
+    <span className="ml-2 rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-warn" title="Inferred from your description">
+      Inferred
+    </span>
+  );
+}
+
+function LineCard({
+  index,
+  line,
+  canRemove,
+  onChange,
+  onRemove,
+}: {
+  index: number;
+  line: FormLine;
+  canRemove: boolean;
+  onChange: (patch: Partial<FormLine>) => void;
+  onRemove: () => void;
+}) {
+  const inferred = (f: string) => line.inferred?.includes(f) ?? false;
+  const num = (v: string) => (v === "" ? 0 : Math.max(0, Math.round(Number(v))));
+  const byProvider = Object.entries(PROVIDER_NAMES).map(([provider, name]) => ({
+    name,
+    models: MODELS.filter((m) => m.provider === provider),
+  }));
+
+  return (
+    <fieldset className="rounded-xl border border-line p-5">
+      <legend className="px-1 text-sm font-semibold">
+        Workload {index + 1}
+        {line.label ? `: ${line.label}` : ""}
+      </legend>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Provider and model">
+          {(id) => (
+            <>
+              <select
+                id={id}
+                className={inputClass}
+                value={line.modelId}
+                onChange={(e) => onChange({ modelId: e.target.value })}
+              >
+                {byProvider.map((g) => (
+                  <optgroup key={g.name} label={g.name}>
+                    {g.models.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.name}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+              <InferredTag show={inferred("modelId")} />
+            </>
+          )}
+        </Field>
+        <Field label="Requests a month">
+          {(id) => (
+            <>
+              <input
+                id={id}
+                type="number"
+                inputMode="numeric"
+                min={1}
+                className={inputClass}
+                aria-invalid={line.requestsPerMonth < 1}
+                value={line.requestsPerMonth || ""}
+                onChange={(e) => onChange({ requestsPerMonth: num(e.target.value) })}
+              />
+              <InferredTag show={inferred("requestsPerMonth")} />
+            </>
+          )}
+        </Field>
+        <Field label="Average input tokens per request" help="Prompt plus context. About 750 words is 1,000 tokens.">
+          {(id) => (
+            <>
+              <input
+                id={id}
+                type="number"
+                inputMode="numeric"
+                min={1}
+                className={inputClass}
+                aria-invalid={line.avgInputTokens < 1}
+                value={line.avgInputTokens || ""}
+                onChange={(e) => onChange({ avgInputTokens: num(e.target.value) })}
+              />
+              <InferredTag show={inferred("avgInputTokens")} />
+            </>
+          )}
+        </Field>
+        <Field label="Average output tokens per request">
+          {(id) => (
+            <>
+              <input
+                id={id}
+                type="number"
+                inputMode="numeric"
+                min={1}
+                className={inputClass}
+                aria-invalid={line.avgOutputTokens < 1}
+                value={line.avgOutputTokens || ""}
+                onChange={(e) => onChange({ avgOutputTokens: num(e.target.value) })}
+              />
+              <InferredTag show={inferred("avgOutputTokens")} />
+            </>
+          )}
+        </Field>
+        <Field label="Task type">
+          {(id) => (
+            <>
+              <select
+                id={id}
+                className={inputClass}
+                value={line.task}
+                onChange={(e) => onChange({ task: e.target.value as FormLine["task"] })}
+              >
+                {TASK_TYPES.map((t) => (
+                  <option key={t} value={t}>
+                    {TASK_LABELS[t]}
+                  </option>
+                ))}
+              </select>
+              <InferredTag show={inferred("task")} />
+            </>
+          )}
+        </Field>
+        <div>
+          <p id={`q-${line.id}`} className="text-sm font-medium">
+            Quality bar
+            <InferredTag show={inferred("quality")} />
+          </p>
+          <div role="radiogroup" aria-labelledby={`q-${line.id}`} className="mt-1 grid grid-cols-3 overflow-hidden rounded-lg border border-line text-xs">
+            {QUALITY_REQUIREMENTS.map((q) => (
+              <button
+                key={q}
+                type="button"
+                role="radio"
+                aria-checked={line.quality === q}
+                onClick={() => onChange({ quality: q })}
+                className={`px-2 py-2 ${line.quality === q ? "bg-accent text-white" : "hover:bg-slate-50"}`}
+              >
+                {QUALITY_LABELS[q]}
+              </button>
+            ))}
+          </div>
+        </div>
+        <ShareField
+          label="Repeated prefix"
+          help="Share of each prompt that is the same every time, like a system prompt. Used for caching."
+          value={line.cachedPrefixShare}
+          inferred={inferred("cachedPrefixShare")}
+          onChange={(v) => onChange({ cachedPrefixShare: v })}
+        />
+        <ShareField
+          label="Can wait up to 24 hours"
+          help="Share of requests that don't need an instant answer, like nightly jobs. Used for batch pricing."
+          value={line.deferrableShare}
+          inferred={inferred("deferrableShare")}
+          onChange={(v) => onChange({ deferrableShare: v })}
+        />
+      </div>
+      <div className="mt-4 flex items-center justify-between text-xs text-muted">
+        <span className="num">
+          {count(line.requestsPerMonth)} requests × {count(line.avgInputTokens + line.avgOutputTokens)} tokens
+        </span>
+        {canRemove && (
+          <button type="button" onClick={onRemove} className="underline hover:text-foreground">
+            Remove
+          </button>
+        )}
+      </div>
+    </fieldset>
+  );
+}
+
+function ShareField({
+  label,
+  help,
+  value,
+  inferred,
+  onChange,
+}: {
+  label: string;
+  help: string;
+  value: number;
+  inferred: boolean;
+  onChange: (v: number) => void;
+}) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-medium">
+        {label}: <span className="num">{pct(value)}</span>
+        <InferredTag show={inferred} />
+      </label>
+      <input
+        id={id}
+        type="range"
+        min={0}
+        max={100}
+        step={5}
+        value={Math.round(value * 100)}
+        onChange={(e) => onChange(Number(e.target.value) / 100)}
+        className="mt-2 w-full accent-[var(--accent)]"
+      />
+      <p className="mt-1 text-xs text-muted">{help}</p>
+    </div>
+  );
+}
+
+function WordsTab({ onLines }: { onLines: (lines: FormLine[], message: string, tone?: "info" | "warn") => void }) {
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [controller, setController] = useState<AbortController | null>(null);
+  const id = useId();
+
+  async function read() {
+    const c = new AbortController();
+    setController(c);
+    setBusy(true);
+    const timer = setTimeout(() => c.abort(), 25_000);
+    try {
+      const res = await fetch("/api/intake", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text }),
+        signal: c.signal,
+      });
+      const body = await res.json().catch(() => null);
+      if (!res.ok) {
+        onLines([], `${errorMessage(body, "Couldn't read that, so here's the manual form.")} Your description: "${text.slice(0, 160)}${text.length > 160 ? "…" : ""}"`, "warn");
+        return;
+      }
+      const lines = ((body as { lines: FormLine[] }).lines ?? []).map((l) => ({ ...l, id: l.id ?? newId() }));
+      onLines(lines, "Check these before we calculate. Fields marked Inferred are our best guess from your words.");
+    } catch {
+      onLines([], "That took too long, so here's the manual form. Nothing you typed was lost.", "warn");
+    } finally {
+      clearTimeout(timer);
+      setBusy(false);
+      setController(null);
+    }
+  }
+
+  return (
+    <section aria-label="Describe it in words" className="mt-6">
+      <label htmlFor={id} className="block text-sm font-medium">
+        Describe how you use LLMs
+      </label>
+      <textarea
+        id={id}
+        rows={6}
+        maxLength={INTAKE_MAX_CHARS}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        className="mt-2 w-full rounded-lg border border-line p-3 text-sm"
+        placeholder="Which models, roughly how many requests a month, how long your prompts are, and what the job is."
+      />
+      <p className="num mt-1 text-right text-xs text-muted">
+        {text.length} / {INTAKE_MAX_CHARS}
+      </p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {EXAMPLES.map((e) => (
+          <button
+            key={e}
+            type="button"
+            onClick={() => setText(e)}
+            className="rounded-full border border-line px-3 py-1 text-left text-xs text-muted hover:border-accent hover:text-foreground"
+          >
+            Try: {e.slice(0, 60)}…
+          </button>
+        ))}
+      </div>
+      <div className="mt-6 flex items-center gap-4">
+        <button
+          type="button"
+          disabled={busy || text.trim().length < 10}
+          onClick={read}
+          className="rounded-lg bg-accent px-5 py-3 font-medium text-white hover:opacity-90 disabled:opacity-50"
+        >
+          {busy ? "Reading your workload…" : "Read my workload"}
+        </button>
+        {busy && (
+          <button type="button" className="text-sm underline" onClick={() => controller?.abort()}>
+            Cancel
+          </button>
+        )}
+      </div>
+      <p className="mt-4 text-xs text-muted">
+        An AI model only turns your words into form fields. The costs are worked out by plain code you can read.
+      </p>
+    </section>
+  );
+}
+
+interface ImportSummary {
+  from: string;
+  to: string;
+  days: number;
+  totalRequests: number;
+  totalInputTokens: number;
+  totalOutputTokens: number;
+  unknownModels: string[];
+  missingRequestCounts: string[];
+  models: { modelId: string; requests: number }[];
+}
+
+function UploadTab({ onLines }: { onLines: (lines: FormLine[], message: string, tone?: "info" | "warn") => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<{ summary: ImportSummary; lines: FormLine[] } | null>(null);
+  const id = useId();
+
+  async function upload(file: File) {
+    setError(null);
+    setResult(null);
+    if (file.size > MAX_CSV_BYTES) {
+      setError("The file is larger than 5 MB.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      const res = await fetch("/api/import", { method: "POST", body: form });
+      const body = await res.json().catch(() => null);
+      if (!res.ok) {
+        setError(errorMessage(body, "We couldn't read that file."));
+        return;
+      }
+      setResult(body as { summary: ImportSummary; lines: FormLine[] });
+    } catch {
+      setError("The upload failed. Check your connection and try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section aria-label="Upload usage" className="mt-6">
+      <label
+        htmlFor={id}
+        className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-line px-6 py-10 text-center hover:border-accent"
+      >
+        <span className="font-medium">{busy ? "Reading your file…" : "Choose a usage CSV"}</span>
+        <span className="mt-1 text-sm text-muted">OpenAI or Anthropic export, 5 MB max. Read once, never stored.</span>
+        <input
+          id={id}
+          type="file"
+          accept=".csv,text/csv"
+          className="sr-only"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) void upload(f);
+          }}
+        />
+      </label>
+
+      {error && (
+        <p role="alert" className="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-warn">
+          {error}
+        </p>
+      )}
+
+      {result && (
+        <div className="mt-6 rounded-xl border border-line p-5">
+          <h2 className="font-semibold">What we found</h2>
+          <dl className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+            <div>
+              <dt className="text-muted">Dates</dt>
+              <dd className="num">
+                {result.summary.from} to {result.summary.to}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-muted">Requests</dt>
+              <dd className="num">{count(result.summary.totalRequests)}</dd>
+            </div>
+            <div>
+              <dt className="text-muted">Input tokens</dt>
+              <dd className="num">{count(result.summary.totalInputTokens)}</dd>
+            </div>
+            <div>
+              <dt className="text-muted">Output tokens</dt>
+              <dd className="num">{count(result.summary.totalOutputTokens)}</dd>
+            </div>
+          </dl>
+          {result.summary.unknownModels.length > 0 && (
+            <p className="mt-3 text-xs text-warn">
+              Not in our price list, so left out: {result.summary.unknownModels.join(", ")}
+            </p>
+          )}
+          {result.summary.missingRequestCounts.length > 0 && (
+            <p className="mt-1 text-xs text-warn">
+              No request counts for: {result.summary.missingRequestCounts.join(", ")}. Add those by hand.
+            </p>
+          )}
+          <button
+            type="button"
+            disabled={result.lines.length === 0}
+            onClick={() =>
+              onLines(
+                result.lines,
+                "Filled from your export, scaled to a month. Set the task type, quality bar and wait share for each line.",
+              )
+            }
+            className="mt-5 rounded-lg bg-accent px-5 py-3 font-medium text-white hover:opacity-90 disabled:opacity-50"
+          >
+            Use these numbers
+          </button>
+        </div>
+      )}
+
+      <details className="mt-8 rounded-lg border border-line p-4 text-sm">
+        <summary className="cursor-pointer font-medium">What file works</summary>
+        <p className="mt-2 text-muted">
+          A usage export from your OpenAI or Anthropic console, with one row per day and model: a date, a model name,
+          request counts and input and output tokens. The last 30 days gives the best monthly estimate. If the columns
+          aren&apos;t recognised, we say which ones we expected instead of guessing.
+        </p>
+      </details>
+    </section>
+  );
+}
