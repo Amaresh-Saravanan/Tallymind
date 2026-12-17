@@ -11,14 +11,15 @@ PRD (Claude Doc): https://claude.ai/artifact/VswimVZbqdwYrmxcVTAzuR
   src/lib/engine/{types,assumptions,tiers,calculate,schema}.ts, 5 tests in src/lib/engine/__tests__/.
 - BUILD_LOG.md is a blank template for Amaresh to fill in his own words. Do not write it for him.
 
-## Next (17 Dec IST, backend first, per the user)
-1. Neon + Drizzle schema (tables in PRD Backend section), DATABASE_URL env.
-2. Routes: POST /api/reports, GET /api/reports/[id], POST /api/intake (schema-checked LLM, fallback, 2,000 char cap, per-IP limits, hard daily cap < $5), POST /api/import (OpenAI/Anthropic usage CSV).
-3. Sourced model tiers (MODEL_TIERS.md + TIER_OVERRIDES in tiers.ts). Today tiers fall back to size class, so recommendations jump too far (e.g. GPT-6.3 Astra -> Mistral Small 4).
-4. Tests to 8+ (5 engine incl. double count = done-ish, 2+ on LLM output validation), .github/workflows/ci.yml (lint, typecheck, test on push to main).
-Then 18 Dec: leads + Resend, sign-in links, usage-key connections (AES-256-GCM, admin keys), nightly Vercel Cron sync.
-19 Dec: proxy routes (log tokens/cost, no content, routing rule), Estimate + Results pages, first Vercel deploy.
-20 Dec: Connect/Proxy/Account pages, share link + OG image, Lighthouse, tech docs. 21 Dec: business docs, his parts, make public, submit.
+## Status (17 Dec IST)
+- main now holds the whole backend (merged from claude/cool-ptolemy-5wlym0 on 17 Dec) plus the home page and LANDING_COPY.md. CI green.
+- Commit days so far: 16 Dec, 17 Dec. Need commits on at least 3 of 18-21 Dec.
+
+## Next
+- 18 Dec: /estimate page (tabs: form, describe in words, upload usage), wired to /api/intake, /api/import, /api/reports; form state in localStorage.
+- 19 Dec: /r/[id] results page (headline, lever waterfall in SVG, per-line cards, top 3, band CTA, save-report dialog -> /api/leads, assumptions drawer), privacy page; first Vercel deploy (owner adds env vars).
+- 20 Dec: /connect, /proxy, /account pages; OG image + X card; Lighthouse mobile >= 85/90/90; README (screenshots, Decisions), ARCHITECTURE.md, PROMPTS.md review, TESTS.md update.
+- 21 Dec: GTM.md, UNIT_ECONOMICS.md, METRICS.md drafts for owner review; CUSTOMER_CONVERSATIONS.md from the owner's real call notes only; owner writes BUILD_LOG and RETRO, records demo, makes repo public, submits.
 
 ## Rules from the brief to keep
 - Commits on >= 5 distinct days in 15-21 Dec (15 Dec has none; 16 Dec done) -> commit on at least 4 of 17-21 Dec.
