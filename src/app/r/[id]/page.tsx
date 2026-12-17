@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import type { LineResult } from "@/lib/engine/types";
 import { appUrl } from "@/lib/http";
@@ -26,7 +27,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function ReportPage({ params }: Props) {
+export default function ReportPage({ params }: Props) {
+  return (
+    <>
+      <SiteHeader />
+      <main id="main" className="mx-auto w-full max-w-4xl flex-1 px-5 py-10">
+        <Suspense fallback={<p className="text-muted">Loading your report…</p>}>
+          <ReportBody params={params} />
+        </Suspense>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
+
+async function ReportBody({ params }: Props) {
   const { id } = await params;
   const report = await loadPublicReport(id);
   if (!report) notFound();
@@ -39,8 +54,6 @@ export default async function ReportPage({ params }: Props) {
 
   return (
     <>
-      <SiteHeader />
-      <main id="main" className="mx-auto w-full max-w-4xl flex-1 px-5 py-10">
         <p className="text-sm text-muted">
           Report {report.id} · prices checked {report.priceChecked}
         </p>
@@ -102,8 +115,6 @@ export default async function ReportPage({ params }: Props) {
         <p className="mt-10 text-sm">
           <Link href="/estimate" className="font-medium text-accent underline">Run your own estimate</Link>
         </p>
-      </main>
-      <SiteFooter />
     </>
   );
 }
