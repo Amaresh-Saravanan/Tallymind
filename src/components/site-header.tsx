@@ -27,6 +27,7 @@ export function SiteFooter() {
         <p>Tallymind is a free tool from Meterline (a fictional company for this project).</p>
         <p className="flex gap-4">
           <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
+          <Link href="/account" className="hover:text-foreground">Account</Link>
           <a
             href="https://github.com/Amaresh-Saravanan/tallymind/blob/main/PRICING_SOURCES.md"
             className="hover:text-foreground"
