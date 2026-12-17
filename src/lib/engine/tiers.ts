@@ -2,21 +2,54 @@ import type { ModelPrice } from "../pricing/types";
 import type { QualityRequirement, QualityTier, TaskType } from "./types";
 
 /**
- * Quality tier of a model for a task type.
- * Starting point: the provider's own size class (flagship / mid / small).
- * Per-task overrides, each backed by a public benchmark or provider doc, go in
- * TIER_OVERRIDES and in MODEL_TIERS.md. Until a placement has a source it uses the default.
+ * Quality tiers come from one public benchmark, not from a model's size class.
+ * Source, scores, rule and caveats are in MODEL_TIERS.md; this file is the code form of that page.
+ *
+ * Source: Artificial Analysis Intelligence Index v5.0.2 (a composite of nine hard evaluations across
+ * knowledge work, coding, science and general knowledge), read from
+ * https://artificialanalysis.ai/leaderboards/models on 2026-12-16.
  */
-const DEFAULT_TIER: Record<ModelPrice["size"], QualityTier> = {
-  flagship: "frontier",
-  mid: "strong",
-  small: "efficient",
+export const INDEX_CHECKED = "2026-12-16";
+export const INDEX_SOURCE_URL = "https://artificialanalysis.ai/leaderboards/models";
+
+/** Catalog model id to its published Intelligence Index score. A model not listed here is unrated. */
+export const INDEX_SCORES: Readonly<Record<string, number>> = {
+  "claude-fable-5-2": 65,
+  "gpt-6.3-astra": 64,
+  "claude-opus-5-5": 59,
+  "gpt-6.2-sol": 57,
+  "claude-sonnet-5-5": 55,
+  "gpt-6.1-terra": 51,
+  "claude-haiku-5-5": 37,
+  "gpt-6-luna": 28,
+  "mistral-large-4": 26,
+  "deepseek-v4-pro": 23,
+  "mistral-small-4": 4,
+  "groq-gpt-oss-120b": 4,
 };
 
-export const TIER_OVERRIDES: Partial<Record<string, Partial<Record<TaskType, QualityTier>>>> = {};
+/** Frontier = within this many index points of the best published score. */
+export const FRONTIER_WITHIN_POINTS = 10;
+/** Strong = within this many points of the best score (and not frontier). Below that, a rated model is efficient. Today's cut (35) sits in the 28 to 37 gap in the data. */
+export const STRONG_WITHIN_POINTS = 30;
 
-export function tierFor(model: ModelPrice, task: TaskType): QualityTier {
-  return TIER_OVERRIDES[model.id]?.[task] ?? DEFAULT_TIER[model.size];
+const TOP_SCORE = Math.max(...Object.values(INDEX_SCORES));
+
+export function tierFromScore(score: number, top: number = TOP_SCORE): QualityTier {
+  if (score >= top - FRONTIER_WITHIN_POINTS) return "frontier";
+  if (score >= top - STRONG_WITHIN_POINTS) return "strong";
+  return "efficient";
+}
+
+/** Models with no published score are never recommended. They still work as the model a visitor runs today. */
+export function isRated(model: ModelPrice): boolean {
+  return model.id in INDEX_SCORES;
+}
+
+/** The index measures hard problems, so for chat or tagging it is a conservative bar: it can under-claim savings, not over-claim them. */
+export function tierFor(model: ModelPrice): QualityTier {
+  const score = INDEX_SCORES[model.id];
+  return score === undefined ? "efficient" : tierFromScore(score);
 }
 
 const TIER_RANK: Record<QualityTier, number> = { efficient: 0, strong: 1, frontier: 2 };
@@ -33,5 +66,6 @@ export function meetsRequirement(
   task: TaskType,
   quality: QualityRequirement,
 ): boolean {
-  return TIER_RANK[tierFor(model, task)] >= TIER_RANK[minimumTier(task, quality)];
+  if (!isRated(model)) return false;
+  return TIER_RANK[tierFor(model)] >= TIER_RANK[minimumTier(task, quality)];
 }
