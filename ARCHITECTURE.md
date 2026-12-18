@@ -40,7 +40,7 @@ Tables: `reports`, `leads`, `users`, `sign_in_links`, `usage_connections`, `usag
 
 ## Abuse limits
 
-- Every public endpoint has a per-IP rate limit and a maximum body size.
+- Every endpoint that writes data, sends email or calls a provider has a per-IP rate limit and a maximum body size.
 - The intake reserves its worst-case cost before calling Gemini and refuses once the day's reservations reach $4, under the brief's $5 a day ceiling.
 - No secret is ever sent to the browser; all provider and email keys stay in server environment variables.
 
