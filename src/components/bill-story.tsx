@@ -64,14 +64,14 @@ export function BillStory({ start, steps }: { start: number; steps: StoryStep[] 
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
-      <div className="lg:sticky lg:top-28 lg:h-[calc(100vh-9rem)] lg:self-start">
-        <div className="card card-static flex h-full flex-col justify-between gap-8 p-6 sm:p-10">
+      <div className="sticky top-20 z-10 self-start lg:top-28">
+        <div className="card card-static flex flex-col gap-6 p-5 sm:gap-10 sm:p-10">
           <div>
             <p className="text-sm text-muted">Monthly bill, example report with made-up numbers</p>
-            <p aria-live="polite" className="num mt-3 text-[clamp(64px,10vw,136px)] font-semibold leading-none tracking-[-0.05em]">
+            <p aria-live="polite" className="num mt-2 text-[clamp(52px,10vw,136px)] font-semibold leading-none tracking-[-0.05em]">
               ${Math.round(shown).toLocaleString("en-US")}
             </p>
-            <p className="mt-3 text-lg text-muted">
+            <p className="mt-2 text-base text-muted sm:text-lg">
               after <span className="font-semibold text-foreground">{steps[active].label.toLowerCase()}</span>
             </p>
           </div>
@@ -87,7 +87,7 @@ export function BillStory({ start, steps }: { start: number; steps: StoryStep[] 
           </div>
         </div>
       </div>
-      <ol className="flex flex-col gap-[28vh] py-[10vh]">
+      <ol className="flex flex-col gap-[38vh] py-[12vh] lg:gap-[28vh]">
         {steps.map((s, i) => (
           <li
             key={s.label}

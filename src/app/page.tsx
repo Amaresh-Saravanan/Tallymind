@@ -95,7 +95,7 @@ export default function Home() {
         <section className="relative isolate grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
           <FlowLines className="hero-lines" />
           <div className="min-w-0">
-            <h1 aria-label={HEADLINE} className="text-[clamp(44px,5.6vw,92px)] font-semibold leading-[1.02] tracking-[-0.04em]">
+            <h1 aria-label={HEADLINE} className="text-[clamp(42px,4.9vw,84px)] font-semibold leading-[1.02] tracking-[-0.04em]">
               {[
                 <>
                   Stop <span className="strike">overpaying</span>
