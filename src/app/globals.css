@@ -17,14 +17,14 @@
   --save: #1a7f37;
   --warn: #b64400;
   --warn-soft: #fff4e5;
-  --nav: rgba(255, 255, 255, 0.82);
+  --nav: rgba(255, 255, 255, 0.9);
   --lift-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
   --card-bg: rgba(255, 255, 255, 0.72);
   --card-edge: rgba(0, 0, 0, 0.07);
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px rgba(17, 24, 39, 0.05);
-  --glow-1: rgba(0, 113, 227, 0.16);
-  --glow-2: rgba(26, 127, 55, 0.12);
-  --glow-3: rgba(124, 58, 237, 0.08);
+  --glow-1: rgba(0, 113, 227, 0.2);
+  --glow-2: rgba(26, 127, 55, 0.14);
+  --glow-3: rgba(124, 58, 237, 0.1);
   --grid-line: rgba(0, 0, 0, 0.045);
   --page-tint: #f7f8fb;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -45,7 +45,7 @@
   --save: #30d158;
   --warn: #ff9f0a;
   --warn-soft: rgba(255, 159, 10, 0.14);
-  --nav: rgba(22, 22, 23, 0.8);
+  --nav: rgba(22, 22, 23, 0.9);
   --lift-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
   --card-bg: rgba(28, 28, 30, 0.62);
   --card-edge: rgba(255, 255, 255, 0.08);
@@ -124,6 +124,11 @@ body::after {
 @media (min-width: 640px) {
   .shell {
     padding-inline: 32px;
+  }
+}
+@media (min-width: 1536px) {
+  .shell {
+    max-width: 1320px;
   }
 }
 
