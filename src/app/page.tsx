@@ -85,7 +85,7 @@ export default function Home() {
               <span className="h-1.5 w-1.5 rounded-full bg-save" />
               Free LLM cost check · 6 providers
             </p>
-            <h1 className="text-[clamp(40px,6vw,76px)] font-semibold leading-[1.04] tracking-[-0.035em]">
+            <h1 className="text-[clamp(40px,6vw,84px)] font-semibold leading-[1.04] tracking-[-0.035em]">
               {HEADLINE.split(" ").map((w, i) => (
                 <span key={i} className="word" style={{ animationDelay: `${0.05 + i * 0.06}s` }}>
                   {w}&nbsp;
