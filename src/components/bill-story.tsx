@@ -46,7 +46,7 @@ export function BillStory({ start, steps }: { start: number; steps: StoryStep[] 
     const t0 = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const t = Math.min(1, (now - t0) / 700);
+      const t = Math.min(1, Math.max(0, (now - t0) / 700));
       const v = a + (to - a) * (1 - Math.pow(1 - t, 3));
       setShown(v);
       if (t < 1) raf = requestAnimationFrame(tick);

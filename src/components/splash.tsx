@@ -36,7 +36,7 @@ export function Splash() {
 
     const start = performance.now();
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / COUNT_MS);
+      const t = Math.min(1, Math.max(0, (now - start) / COUNT_MS));
       setPct(Math.round(100 * (1 - Math.pow(1 - t, 3))));
       if (t < 1) raf = requestAnimationFrame(tick);
       else finish();

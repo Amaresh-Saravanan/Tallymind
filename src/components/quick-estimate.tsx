@@ -37,7 +37,7 @@ export function QuickEstimate() {
     const start = performance.now();
     let raf = 0;
     const step = (now: number) => {
-      const p = Math.min(1, (now - start) / 450);
+      const p = Math.min(1, Math.max(0, (now - start) / 450));
       const v = from + (requests - from) * (1 - Math.pow(1 - p, 3));
       shownRef.current = v;
       setShown(v);
