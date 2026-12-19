@@ -88,7 +88,7 @@ export default function Home() {
           <div className="relative z-10 mx-auto flex min-h-[min(100svh,920px)] max-w-[1100px] flex-col items-center px-6 pb-12 pt-40 text-center sm:pt-48">
             <h1 id="hero-title" aria-label={HEADLINE} className="text-[clamp(42px,6.4vw,92px)] font-normal leading-[1.06] tracking-[-0.03em] text-white">
               <span aria-hidden="true" className="ember-line block" style={{ animationDelay: "0.35s" }}>Stop overpaying</span>
-              <span aria-hidden="true" className="ember-line block text-[#fb7a1e]" style={{ animationDelay: "0.51s" }}>for your LLM API bill</span>
+              <span aria-hidden="true" className="ember-line ember-hot block" style={{ animationDelay: "0.51s" }}>for your LLM API bill</span>
             </h1>
             <p className="ember-rise mt-6 max-w-[520px] text-[clamp(16px,1.4vw,19px)] leading-relaxed text-white/75" style={{ animationDelay: "0.9s" }}>
               Tallymind reads what you spend on each model and shows the levers that cut it: smaller models, caching and batch pricing. Free, no sign-up.
@@ -254,7 +254,7 @@ export default function Home() {
           <div className="ember relative isolate overflow-hidden rounded-[28px] px-6 py-16 text-center sm:py-24">
             <EmberGlow id="ember-cta" className="ember-glow ember-glow-cta" />
             <p className="relative text-[clamp(34px,4.4vw,56px)] font-normal tracking-[-0.03em] text-white">
-              See your <span className="text-[#fb7a1e]">number.</span>
+              See your <span className="ember-hot">number.</span>
             </p>
             <p className="relative mt-2 text-white/70">Takes about a minute. No sign-up.</p>
             <Link href="/estimate" className="ember-cta group relative mt-8 inline-flex min-h-12 items-center gap-2.5 border border-white/75 bg-zinc-50 pl-7 pr-6 text-base text-black">
