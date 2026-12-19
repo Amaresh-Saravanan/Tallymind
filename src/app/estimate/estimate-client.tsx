@@ -359,7 +359,7 @@ function CustomModelFields({
                 {name}
               </option>
             ))}
-            <option value="other">Somewhere else or self-hosted</option>
+            <option value="other">Self-hosted or other</option>
           </select>
         )}
       </Field>
