@@ -240,6 +240,11 @@ body::after {
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 
+/* The Estimate bar sits over form fields, so it is nearly solid even where blur is unavailable. */
+.frost.bar-solid {
+  background: color-mix(in srgb, var(--surface-2) 96%, transparent);
+}
+
 /* Header tightens and lifts once the page scrolls. */
 @keyframes header-shrink {
   to {

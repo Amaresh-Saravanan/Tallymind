@@ -240,7 +240,7 @@ export function EstimateClient() {
             Add another workload
           </button>
 
-          <div className="frost sticky bottom-3 z-10 mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl border py-2.5 pl-4 pr-2.5 sm:bottom-5 sm:py-3 sm:pl-6 sm:pr-3">
+          <div className="frost bar-solid sticky bottom-3 z-10 mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl border py-2.5 pl-4 pr-2.5 sm:bottom-5 sm:py-3 sm:pl-6 sm:pr-3">
             <p className="text-sm text-muted">
               <span className="hidden sm:inline">Current spend at list price: </span>
               <span className="sm:hidden">Today: </span>
