@@ -65,12 +65,12 @@ export function AccountClient() {
           {error}
         </p>
       )}
-      <section aria-labelledby="usage-keys" className="rounded-xl border border-line p-5">
+      <section aria-labelledby="usage-keys" className="card p-5">
         <div className="flex items-center justify-between">
           <h2 id="usage-keys" className="font-semibold">
             Usage keys
           </h2>
-          <Link href="/connect" className="text-sm text-accent underline">
+          <Link href="/connect" className="text-sm text-link underline">
             Manage
           </Link>
         </div>
@@ -94,12 +94,12 @@ export function AccountClient() {
           </ul>
         )}
       </section>
-      <section aria-labelledby="proxy-keys" className="rounded-xl border border-line p-5">
+      <section aria-labelledby="proxy-keys" className="card p-5">
         <div className="flex items-center justify-between">
           <h2 id="proxy-keys" className="font-semibold">
             Proxy keys
           </h2>
-          <Link href="/proxy" className="text-sm text-accent underline">
+          <Link href="/proxy" className="text-sm text-link underline">
             Manage
           </Link>
         </div>

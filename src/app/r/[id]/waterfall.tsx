@@ -29,7 +29,7 @@ export function LeverWaterfall({ report }: { report: Report }) {
   const labelW = 170, valueW = 90, barW = 760 - labelW - valueW - 24, rowH = 34;
   const x = (v: number) => labelW + (Math.max(0, v) / max) * barW;
   const height = rows.length * rowH + 16;
-  const fill = { total: "var(--foreground)", step: "var(--accent)", offer: "var(--warn)" } as const;
+  const fill = { total: "var(--muted)", step: "var(--accent)", offer: "var(--warn)" } as const;
 
   return (
     <figure>
@@ -42,7 +42,16 @@ export function LeverWaterfall({ report }: { report: Report }) {
           return (
             <g key={r.label}>
               <text x={0} y={y + 20} fontSize={13} fill="var(--foreground)">{r.label}</text>
-              <rect x={left} y={y + 6} width={w} height={20} rx={4} fill={fill[r.kind]} opacity={r.kind === "total" ? 0.85 : 1} />
+              <rect
+                x={left}
+                y={y + 6}
+                width={w}
+                height={20}
+                rx={6}
+                fill={r.label === "Optimised" ? "var(--save)" : fill[r.kind]}
+                className="bar-grow on-scroll"
+                style={{ transformBox: "fill-box", animationDelay: `${0.15 + i * 0.1}s`, ["--r0" as string]: `${4 + i * 3}%` }}
+              />
               <text x={760} y={y + 20} fontSize={13} textAnchor="end" fill="var(--muted)" className="num">{amount}</text>
             </g>
           );
@@ -60,7 +69,7 @@ export function LeverWaterfall({ report }: { report: Report }) {
         </tbody>
       </table>
       <figcaption className="mt-2 text-xs text-muted">
-        Teal steps are changes you can make yourself. The amber step is Meterline&apos;s committed-capacity discount, assumed at 20%.
+        Blue steps are changes you can make yourself. The orange step is Meterline&apos;s committed-capacity discount, assumed at 20%.
       </figcaption>
     </figure>
   );

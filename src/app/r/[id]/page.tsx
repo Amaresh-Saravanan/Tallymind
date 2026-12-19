@@ -9,6 +9,7 @@ import { loadPublicReport, type PublicReport } from "@/lib/reports/load";
 import { LEVER_LABELS, QUALITY_LABELS, TASK_LABELS, TIER_LABELS, count, pct, usd } from "@/lib/ui/format";
 import { SaveReport, ShareRow } from "./report-actions";
 import { LeverWaterfall } from "./waterfall";
+import { CountUp } from "@/components/count-up";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -62,17 +63,17 @@ async function ReportBody({ params }: Props) {
         <dl className="mt-8 grid gap-4 sm:grid-cols-3">
           <Stat label="Today" value={usd(r.currentMonthly)} note="per month" />
           <Stat label="Optimised" value={usd(r.optimisedMonthly)} note="per month" />
-          <Stat label="You could save" value={usd(r.annualSaving)} note="per year" accent />
+          <Stat label="You could save" value={<CountUp value={r.annualSaving} />} note="per year" accent />
         </dl>
 
         <section aria-labelledby="levers" className="mt-12">
           <h2 id="levers" className="text-xl font-semibold">Where the saving comes from</h2>
-          <div className="mt-4 rounded-xl border border-line p-5">
+          <div className="mt-4 card p-5">
             <LeverWaterfall report={r} />
           </div>
         </section>
 
-        <section aria-labelledby="cta" className="mt-12 rounded-xl bg-slate-50 p-6">
+        <section aria-labelledby="cta" className="mt-12 rounded-xl bg-surface p-6">
           <CallToAction report={report} />
         </section>
 
@@ -95,7 +96,7 @@ async function ReportBody({ params }: Props) {
           </div>
         </section>
 
-        <details className="mt-12 rounded-xl border border-line p-5">
+        <details className="mt-12 card p-5">
           <summary className="cursor-pointer font-medium">Assumptions behind these numbers</summary>
           <ul className="mt-3 space-y-1 text-sm text-muted">
             <li>Prices: each provider&apos;s official list price, checked {report.priceChecked}.</li>
@@ -113,7 +114,7 @@ async function ReportBody({ params }: Props) {
         </details>
 
         <p className="mt-10 text-sm">
-          <Link href="/estimate" className="font-medium text-accent underline">Run your own estimate</Link>
+          <Link href="/estimate" className="font-medium text-link underline">Run your own estimate</Link>
         </p>
     </>
   );
@@ -126,11 +127,11 @@ function headline(report: PublicReport): string {
   return `You could cut your LLM bill by ${share}%, about ${usd(r.monthlySaving)} a month.`;
 }
 
-function Stat({ label, value, note, accent }: { label: string; value: string; note: string; accent?: boolean }) {
+function Stat({ label, value, note, accent }: { label: string; value: React.ReactNode; note: string; accent?: boolean }) {
   return (
-    <div className="rounded-xl border border-line p-5">
+    <div className="card p-5">
       <dt className="text-sm text-muted">{label}</dt>
-      <dd className={`num mt-1 text-3xl font-semibold ${accent ? "text-accent" : ""}`}>{value}</dd>
+      <dd className={`num mt-1 text-3xl font-semibold ${accent ? "text-save" : ""}`}>{value}</dd>
       <dd className="text-sm text-muted">{note}</dd>
     </div>
   );
@@ -181,7 +182,7 @@ function LineCard({ line, index }: { line: LineResult; index: number }) {
   const changed = line.recommended.id !== line.current.id;
   const saving = line.currentMonthly - line.optimisedMonthly;
   return (
-    <article className="rounded-xl border border-line p-5">
+    <article className="card p-5">
       <header className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
         <h3 className="font-semibold">
           {l.label ?? `Workload ${index + 1}`}: {TASK_LABELS[l.task]}
@@ -203,7 +204,7 @@ function LineCard({ line, index }: { line: LineResult; index: number }) {
         </div>
         <div>
           <p className="text-xs text-muted">Saving</p>
-          <p className="num text-lg font-semibold text-accent">{usd(saving)} a month</p>
+          <p className="num text-lg font-semibold text-save">{usd(saving)} a month</p>
         </div>
       </div>
       <p className="mt-3 text-sm">{line.reason}</p>

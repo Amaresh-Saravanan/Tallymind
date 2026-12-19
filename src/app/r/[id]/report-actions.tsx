@@ -70,7 +70,7 @@ export function SaveReport({ reportId, variant }: { reportId: string; variant: V
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className="rounded-lg bg-accent px-5 py-3 font-medium text-white hover:opacity-90"
+        className="rounded-full bg-accent press px-5 py-3 font-medium text-white hover:opacity-90"
       >
         {copy.button}
       </button>
@@ -85,26 +85,26 @@ export function SaveReport({ reportId, variant }: { reportId: string; variant: V
           <h2 id={`${ids.email}-title`} className="text-lg font-semibold">{copy.title}</h2>
           <p className="mt-1 text-sm text-muted">{copy.body}</p>
           {state === "done" ? (
-            <p role="status" className="mt-5 rounded-lg bg-accent-soft px-4 py-3 text-sm text-accent">{message}</p>
+            <p role="status" className="mt-5 rounded-full bg-accent press-soft px-4 py-3 text-sm text-link">{message}</p>
           ) : (
             <div className="mt-5 space-y-4">
               <div>
                 <label htmlFor={ids.email} className="block text-sm font-medium">Work email</label>
-                <input id={ids.email} name="email" type="email" required autoComplete="email" className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm" />
+                <input id={ids.email} name="email" type="email" required autoComplete="email" className="mt-1 w-full rounded-full border border-line press px-3 py-2 text-sm" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor={ids.company} className="block text-sm font-medium">Company <span className="text-muted">(optional)</span></label>
-                  <input id={ids.company} name="company" maxLength={120} className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm" />
+                  <input id={ids.company} name="company" maxLength={120} className="mt-1 w-full rounded-full border border-line press px-3 py-2 text-sm" />
                 </div>
                 <div>
                   <label htmlFor={ids.role} className="block text-sm font-medium">Role <span className="text-muted">(optional)</span></label>
-                  <input id={ids.role} name="role" maxLength={80} className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm" />
+                  <input id={ids.role} name="role" maxLength={80} className="mt-1 w-full rounded-full border border-line press px-3 py-2 text-sm" />
                 </div>
               </div>
               <div>
                 <label htmlFor={ids.band} className="block text-sm font-medium">Monthly LLM spend <span className="text-muted">(optional)</span></label>
-                <select id={ids.band} name="spendBand" defaultValue="" className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm">
+                <select id={ids.band} name="spendBand" defaultValue="" className="mt-1 w-full rounded-full border border-line press px-3 py-2 text-sm">
                   <option value="">Prefer not to say</option>
                   <option value="<1k">Under $1,000</option>
                   <option value="1k-5k">$1,000 to $5,000</option>
@@ -117,11 +117,11 @@ export function SaveReport({ reportId, variant }: { reportId: string; variant: V
             </div>
           )}
           <div className="mt-6 flex justify-end gap-3">
-            <button type="button" onClick={() => dialog.current?.close()} className="rounded-lg px-4 py-2 text-sm hover:bg-slate-50">
+            <button type="button" onClick={() => dialog.current?.close()} className="rounded-lg px-4 py-2 text-sm hover:bg-surface">
               {state === "done" ? "Close" : "Cancel"}
             </button>
             {state !== "done" && (
-              <button type="submit" disabled={state === "sending"} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
+              <button type="submit" disabled={state === "sending"} className="rounded-full bg-accent press px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
                 {state === "sending" ? "Sending…" : "Send"}
               </button>
             )}
@@ -148,14 +148,14 @@ export function ShareRow({ url, text }: { url: string; text: string }) {
             setCopied(false);
           }
         }}
-        className="rounded-lg border border-line px-3 py-2 hover:border-accent"
+        className="rounded-full border border-line press px-3 py-2 hover:border-accent"
       >
         {copied ? "Link copied" : "Copy link"}
       </button>
-      <a className="rounded-lg border border-line px-3 py-2 hover:border-accent" href={`https://x.com/intent/post?text=${enc(text)}&url=${enc(url)}`} target="_blank" rel="noopener noreferrer">
+      <a className="rounded-full border border-line press px-3 py-2 hover:border-accent" href={`https://x.com/intent/post?text=${enc(text)}&url=${enc(url)}`} target="_blank" rel="noopener noreferrer">
         Share on X
       </a>
-      <a className="rounded-lg border border-line px-3 py-2 hover:border-accent" href={`https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`} target="_blank" rel="noopener noreferrer">
+      <a className="rounded-full border border-line press px-3 py-2 hover:border-accent" href={`https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`} target="_blank" rel="noopener noreferrer">
         Share on LinkedIn
       </a>
     </div>

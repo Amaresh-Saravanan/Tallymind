@@ -140,12 +140,21 @@ export function EstimateClient() {
 
   return (
     <div className="mt-8">
-      <div role="tablist" aria-label="Ways to describe your workload" className="flex gap-1 border-b border-line">
+      <div
+        role="tablist"
+        aria-label="Ways to describe your workload"
+        className="relative grid max-w-md grid-cols-3 rounded-full bg-surface p-1 text-sm"
+      >
+        <span
+          aria-hidden
+          className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-surface-2 shadow-sm transition-transform duration-300 [transition-timing-function:var(--ease)] motion-reduce:transition-none"
+          style={{ transform: `translateX(${["form", "words", "upload"].indexOf(tab) * 100}%)` }}
+        />
         {(
           [
-            ["form", "Fill the form"],
-            ["words", "Describe it in words"],
-            ["upload", "Upload usage"],
+            ["form", "Form"],
+            ["words", "In words"],
+            ["upload", "Upload"],
           ] as const
         ).map(([key, label]) => (
           <button
@@ -154,8 +163,8 @@ export function EstimateClient() {
             type="button"
             aria-selected={tab === key}
             onClick={() => setTab(key)}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium ${
-              tab === key ? "border-accent text-foreground" : "border-transparent text-muted hover:text-foreground"
+            className={`press relative z-10 min-h-9 rounded-full px-3 font-medium transition-colors ${
+              tab === key ? "text-foreground" : "text-muted hover:text-foreground"
             }`}
           >
             {label}
@@ -166,7 +175,7 @@ export function EstimateClient() {
       {notice && (
         <p
           role="status"
-          className={`mt-6 rounded-lg px-4 py-3 text-sm ${notice.tone === "warn" ? "bg-amber-50 text-warn" : "bg-accent-soft text-accent"}`}
+          className={`mt-6 rounded-lg px-4 py-3 text-sm ${notice.tone === "warn" ? "bg-warn-soft text-warn" : "bg-accent-soft text-link"}`}
         >
           {notice.text}
         </p>
@@ -205,12 +214,12 @@ export function EstimateClient() {
           <button
             type="button"
             onClick={() => setLines((ls) => [...ls, blankLine()])}
-            className="mt-4 rounded-lg border border-line px-4 py-2 text-sm font-medium hover:border-accent"
+            className="mt-4 rounded-full border border-line press px-4 py-2 text-sm font-medium hover:border-accent"
           >
             Add another workload
           </button>
 
-          <div className="sticky bottom-0 mt-8 flex flex-col gap-3 border-t border-line bg-white/95 py-4 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+          <div className="sticky bottom-0 mt-8 flex flex-col gap-3 border-t border-line bg-nav backdrop-blur py-4 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted">
               Current spend at list price: <span className="num font-semibold text-foreground">{usd(currentTotal)}</span> a month
             </p>
@@ -219,7 +228,7 @@ export function EstimateClient() {
                 type="button"
                 disabled={!allValid || submitting}
                 onClick={submit}
-                className="rounded-lg bg-accent px-5 py-3 font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-full bg-accent press px-5 py-3 font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {submitting ? "Working it out…" : "See my savings"}
               </button>
@@ -254,12 +263,12 @@ function Field({ label, help, children }: { label: string; help?: string; childr
 }
 
 const inputClass =
-  "num w-full rounded-lg border border-line bg-white px-3 py-2 text-sm aria-[invalid=true]:border-warn";
+  "num w-full rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm aria-[invalid=true]:border-warn";
 
 function InferredTag({ show }: { show: boolean }) {
   if (!show) return null;
   return (
-    <span className="ml-2 rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-warn" title="Inferred from your description">
+    <span className="ml-2 rounded bg-warn-soft px-1.5 py-0.5 text-[11px] font-medium text-warn" title="Inferred from your description">
       Inferred
     </span>
   );
@@ -286,7 +295,7 @@ function LineCard({
   }));
 
   return (
-    <fieldset className="rounded-xl border border-line p-5">
+    <fieldset className="card p-5">
       <legend className="px-1 text-sm font-semibold">
         Workload {index + 1}
         {line.label ? `: ${line.label}` : ""}
@@ -398,7 +407,7 @@ function LineCard({
                 role="radio"
                 aria-checked={line.quality === q}
                 onClick={() => onChange({ quality: q })}
-                className={`px-2 py-2 ${line.quality === q ? "bg-accent text-white" : "hover:bg-slate-50"}`}
+                className={`px-2 py-2 ${line.quality === q ? "bg-accent text-white" : "hover:bg-surface"}`}
               >
                 {QUALITY_LABELS[q]}
               </button>
@@ -537,7 +546,7 @@ function WordsTab({ onLines }: { onLines: (lines: FormLine[], message: string, t
           type="button"
           disabled={busy || text.trim().length < 10}
           onClick={read}
-          className="rounded-lg bg-accent px-5 py-3 font-medium text-white hover:opacity-90 disabled:opacity-50"
+          className="rounded-full bg-accent press px-5 py-3 font-medium text-white hover:opacity-90 disabled:opacity-50"
         >
           {busy ? "Reading your workload…" : "Read my workload"}
         </button>
@@ -618,13 +627,13 @@ function UploadTab({ onLines }: { onLines: (lines: FormLine[], message: string, 
       </label>
 
       {error && (
-        <p role="alert" className="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-warn">
+        <p role="alert" className="mt-4 rounded-lg bg-warn-soft px-4 py-3 text-sm text-warn">
           {error}
         </p>
       )}
 
       {result && (
-        <div className="mt-6 rounded-xl border border-line p-5">
+        <div className="mt-6 card p-5">
           <h2 className="font-semibold">What we found</h2>
           <dl className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
             <div>
@@ -665,7 +674,7 @@ function UploadTab({ onLines }: { onLines: (lines: FormLine[], message: string, 
                 "Filled from your export, scaled to a month. Set the task type, quality bar and wait share for each line.",
               )
             }
-            className="mt-5 rounded-lg bg-accent px-5 py-3 font-medium text-white hover:opacity-90 disabled:opacity-50"
+            className="mt-5 rounded-full bg-accent press px-5 py-3 font-medium text-white hover:opacity-90 disabled:opacity-50"
           >
             Use these numbers
           </button>

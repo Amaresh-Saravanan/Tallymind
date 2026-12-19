@@ -22,7 +22,7 @@ export function VerifyEmail({ purpose }: { purpose: string }) {
 
   if (state === "sent") {
     return (
-      <div role="status" className="rounded-xl border border-line p-5">
+      <div role="status" className="card p-5">
         <p className="font-medium">Check your inbox</p>
         <p className="mt-1 text-sm text-muted">
           We sent a sign-in link to {email}. It works once and expires in 15 minutes.
@@ -33,7 +33,7 @@ export function VerifyEmail({ purpose }: { purpose: string }) {
 
   return (
     <form
-      className="rounded-xl border border-line p-5"
+      className="card p-5"
       onSubmit={(e) => {
         e.preventDefault();
         void send();
@@ -52,12 +52,12 @@ export function VerifyEmail({ purpose }: { purpose: string }) {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-lg border border-line px-3 py-2 text-sm"
+          className="w-full rounded-full border border-line press px-3 py-2 text-sm"
         />
         <button
           type="submit"
           disabled={state === "sending"}
-          className="rounded-lg bg-accent px-4 py-2 text-sm font-medium whitespace-nowrap text-white disabled:opacity-50"
+          className="rounded-full bg-accent press px-4 py-2 text-sm font-medium whitespace-nowrap text-white disabled:opacity-50"
         >
           {state === "sending" ? "Sending…" : "Send link"}
         </button>
