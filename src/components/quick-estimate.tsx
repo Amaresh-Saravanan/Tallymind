@@ -73,19 +73,18 @@ export function QuickEstimate() {
         style={{ ["--fill" as string]: `${((requests - 1000) / (500_000 - 1000)) * 100}%` }}
       />
       <div className="mt-6 grid grid-cols-2 gap-2.5 sm:gap-3">
-        <div className="min-w-0 rounded-2xl border border-line bg-surface-2 p-3 sm:p-3.5">
+        <div className="min-w-0 rounded-2xl bg-surface p-3 sm:p-3.5">
           <p className="text-[13px] text-muted">Today</p>
           <p className="num text-[clamp(17px,5vw,24px)] font-semibold">{usd(r.currentMonthly)}<span className="text-[0.7em] font-medium text-muted">/mo</span></p>
         </div>
-        <div className="min-w-0 rounded-2xl border border-line bg-surface-2 p-3 sm:p-3.5">
+        <div className="min-w-0 rounded-2xl bg-surface p-3 sm:p-3.5">
           <p className="text-[13px] text-muted">Optimised</p>
           <p className="num text-[clamp(17px,5vw,24px)] font-semibold">{usd(r.optimisedMonthly)}<span className="text-[0.7em] font-medium text-muted">/mo</span></p>
         </div>
       </div>
       <p className="mt-5 text-sm text-muted">You could save</p>
       <p className="num text-[clamp(34px,9vw,48px)] font-semibold leading-tight tracking-[-0.03em]">
-        <span className="text-gradient-save">
-        {usd(yearly)}</span>
+        <span className="text-save">{usd(yearly)}</span>
         <span className="text-[17px] font-medium text-muted"> a year</span>
       </p>
       <Link href="/estimate" className="press mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-medium text-white">

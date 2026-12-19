@@ -54,7 +54,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-line">
       <div className="shell flex flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:justify-between">
-        <p>Tallymind · a free tool from Meterline (a fictional company for this project)</p>
+        <p>Tallymind, a free tool from Meterline (a fictional company for this project)</p>
         <p className="flex gap-4">
           <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
           <Link href="/account" className="hover:text-foreground">Account</Link>

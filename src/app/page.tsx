@@ -25,7 +25,7 @@ const rows: { icon: IconName; title: string; body: string; href: string; visual:
         <span className="drop-on-view inline-flex">
           <Icon name="Upload" size={28} strokeWidth={1.5} />
         </span>
-        usage-nov.csv · 412,300 requests
+        usage-nov.csv, 412,300 requests
         <div className="mt-2 h-1.5 w-full max-w-[220px] overflow-hidden rounded-full bg-line/60">
           <div className="bar-grow on-scroll h-full w-full rounded-full bg-accent" style={{ ["--r0" as string]: "18%" }} />
         </div>
@@ -80,10 +80,6 @@ export default function Home() {
       <main id="main" className="anim-up shell flex-1 pb-24 pt-10 sm:pt-16">
         <section className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
           <div className="min-w-0">
-            <p className="anim-up mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface-2/70 px-3 py-1 text-[13px] text-muted backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-save" />
-              Free LLM cost check · 6 providers
-            </p>
             <h1 className="text-[clamp(40px,5.2vw,84px)] font-semibold leading-[1.04] tracking-[-0.035em]">
               {HEADLINE.split(" ").map((w, i) => (
                 <span key={i} className="word" style={{ animationDelay: `${0.05 + i * 0.06}s` }}>
@@ -102,18 +98,16 @@ export default function Home() {
             </div>
           </div>
           <div className="relative isolate min-w-0">
-            <div aria-hidden className="pointer-events-none absolute -inset-10 -z-10 rounded-[48px] bg-[radial-gradient(closest-side,var(--glow-1),transparent)] blur-2xl" />
             <QuickEstimate />
           </div>
         </section>
-        <p className="reveal mt-12 text-center text-sm text-muted">Prices from OpenAI · Anthropic · Google · Mistral · DeepSeek · Groq</p>
+        <p className="reveal mt-12 text-center text-sm text-muted">Prices from OpenAI, Anthropic, Google, Mistral, DeepSeek and Groq</p>
 
         <section className="pt-24 text-center lg:pt-32">
-          <p className="reveal eyebrow mb-4">Example report</p>
-          <p className="reveal num text-gradient-save text-[clamp(56px,12vw,112px)] font-semibold leading-none tracking-[-0.04em]"><CountOnView value={31536} duration={1400} /></p>
+          <p className="reveal num text-save text-[clamp(56px,12vw,112px)] font-semibold leading-none tracking-[-0.04em]"><CountOnView value={31536} duration={1400} /></p>
           <p className="reveal mt-3 text-[22px] font-semibold tracking-[-0.015em]">a year, in our example report.</p>
           <figure aria-label="Example report" className="reveal card mx-auto mt-10 max-w-[880px] p-5 text-left sm:p-8">
-            <figcaption className="text-[13px] text-muted">Example report · made-up numbers</figcaption>
+            <figcaption className="text-[13px] text-muted">Example report with made-up numbers</figcaption>
             <div className="mt-4 grid gap-3">
               {sample.map((s, i) => (
                 <div key={s.label} className="grid grid-cols-[88px_minmax(0,1fr)_64px] items-center gap-3 text-sm sm:grid-cols-[120px_minmax(0,1fr)_80px] sm:gap-4">
@@ -131,8 +125,7 @@ export default function Home() {
           </figure>
         </section>
 
-        <p className="reveal eyebrow pt-24 text-center lg:pt-32">How it works</p>
-        <h2 className="reveal mx-auto mt-3 max-w-2xl text-center text-[clamp(30px,3.6vw,44px)] font-semibold leading-tight tracking-[-0.025em]">
+        <h2 className="reveal mx-auto max-w-2xl pt-24 lg:pt-32 text-center text-[clamp(30px,3.6vw,44px)] font-semibold leading-tight tracking-[-0.025em]">
           Three ways in. Pick the one you have time for.
         </h2>
         {rows.map((r, i) => (
@@ -152,7 +145,6 @@ export default function Home() {
         ))}
 
         <section className="pt-24 lg:pt-32">
-          <p className="reveal eyebrow mb-6 text-center">Early feedback</p>
           <div className="-mx-5 overflow-hidden py-2 sm:-mx-8 md:mx-0 md:overflow-visible md:py-0">
             <ul className="marquee flex md:grid md:w-auto md:grid-cols-3 md:gap-5">
               {[...quotes, ...quotes].map((q, i) => (
