@@ -32,6 +32,7 @@ function when(iso: string | null): string {
 export function ConnectClient() {
   const params = useSearchParams();
   const note = STATUS_NOTES[params.get("status") ?? ""];
+  const token = params.get("token");
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [connections, setConnections] = useState<Connection[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -55,6 +56,20 @@ export function ConnectClient() {
       live = false;
     };
   }, [tick]);
+
+  // Arrived from the emailed link: one press uses it. Opening the link alone never signs in,
+  // so a mail scanner that opens it first can't use it up.
+  if (token)
+    return (
+      <form method="post" action="/api/auth/verify" className="card card-static mt-8 max-w-xl p-5 sm:p-6">
+        <h2 className="text-xl font-semibold">Finish signing in</h2>
+        <p className="mt-2 text-sm text-muted">Press the button to confirm it&apos;s you. The link works once and expires 15 minutes after it was sent.</p>
+        <input type="hidden" name="token" value={token} />
+        <button type="submit" className="press mt-5 inline-flex min-h-11 items-center rounded-full bg-accent px-6 font-medium text-white">
+          Sign me in
+        </button>
+      </form>
+    );
 
   return (
     <div className="mt-8 space-y-6">
