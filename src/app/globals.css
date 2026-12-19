@@ -677,3 +677,126 @@ html[data-splashed] header.anim-up {
     color: var(--accent);
   }
 }
+
+/* Ember, after Watermelon UI's Hero 40: a dark band lit by one orange light. */
+.ember {
+  background: #0c0a07;
+  color: #fff;
+}
+.ember ::selection {
+  background: rgba(249, 115, 22, 0.3);
+  color: #fff;
+}
+.ember-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: ember-in 2s var(--ease) both;
+}
+.ember-glow-cta {
+  opacity: 0.7;
+  transform: scale(1.4);
+  animation: none;
+}
+@keyframes ember-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+@supports (animation-timeline: view()) {
+  /* The light drifts a little as the hero scrolls away. */
+  .ember > .ember-glow:not(.ember-glow-cta) {
+    animation:
+      ember-in 2s var(--ease) both,
+      ember-drift linear both;
+    animation-timeline: auto, view();
+    animation-range: normal, exit 0% exit 100%;
+  }
+}
+@keyframes ember-drift {
+  to {
+    transform: translateX(6%) scale(1.08);
+    opacity: 0.55;
+  }
+}
+@keyframes ember-line {
+  from {
+    opacity: 0;
+    transform: translateY(52px);
+    filter: blur(18px);
+  }
+}
+@keyframes ember-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+  }
+}
+.ember-line {
+  animation: ember-line 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ember-rise {
+  animation: ember-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ember-cta {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0);
+  transition:
+    transform 0.15s ease-out,
+    border-color 0.15s ease-out,
+    box-shadow 0.2s ease-out;
+}
+.ember-cta:hover {
+  border-color: #fff;
+  box-shadow: 0 0 28px rgba(249, 115, 22, 0.35);
+}
+.ember-cta:active {
+  transform: scale(0.96);
+}
+html[data-splash] .ember-glow,
+html[data-splash] .ember-line,
+html[data-splash] .ember-rise {
+  animation-play-state: paused;
+}
+
+/* Bento, after Watermelon UI's Bento 2. */
+.bento-bar {
+  background: linear-gradient(to top, #ea580c, #fdba74);
+  transform-origin: bottom;
+  opacity: 0.85;
+}
+.bento-bar:nth-last-child(-n + 1) {
+  background: var(--save);
+  opacity: 1;
+}
+@supports (animation-timeline: view()) {
+  .bento-bar {
+    animation: bar-up linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+}
+@keyframes bar-up {
+  from {
+    transform: scaleY(0.08);
+  }
+}
+.bento-ping::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
