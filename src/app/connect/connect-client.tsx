@@ -61,13 +61,13 @@ export function ConnectClient() {
       {note && (
         <p
           role="status"
-          className={`rounded-lg px-4 py-3 text-sm ${note.tone === "ok" ? "bg-accent-soft text-accent" : "bg-amber-50 text-warn"}`}
+          className={`rounded-lg px-4 py-3 text-sm ${note.tone === "ok" ? "bg-accent-soft text-link" : "bg-warn-soft text-warn"}`}
         >
           {note.text}
         </p>
       )}
 
-      <section className="rounded-xl bg-slate-50 p-5 text-sm">
+      <section className="rounded-xl bg-surface p-5 text-sm">
         <h2 className="font-semibold">Before you paste a key</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
           <li>
@@ -145,7 +145,7 @@ function AddKey({ onAdded }: { onAdded: () => void }) {
 
   return (
     <form
-      className="rounded-xl border border-line p-5"
+      className="card p-5"
       onSubmit={(e) => {
         e.preventDefault();
         void add();
@@ -161,7 +161,7 @@ function AddKey({ onAdded }: { onAdded: () => void }) {
             id={ids.provider}
             value={provider}
             onChange={(e) => setProvider(e.target.value as "openai" | "anthropic")}
-            className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-full border border-line press px-3 py-2 text-sm"
           >
             <option value="openai">OpenAI</option>
             <option value="anthropic">Anthropic</option>
@@ -180,14 +180,14 @@ function AddKey({ onAdded }: { onAdded: () => void }) {
             minLength={20}
             value={key}
             onChange={(e) => setKey(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-line px-3 py-2 font-mono text-sm"
+            className="mt-1 w-full rounded-full border border-line press px-3 py-2 font-mono text-sm"
           />
         </div>
       </div>
       <button
         type="submit"
         disabled={state === "busy"}
-        className="mt-4 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+        className="mt-4 rounded-full bg-accent press px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
       >
         {state === "busy" ? "Testing the key and pulling 30 days…" : "Connect and pull 30 days"}
       </button>
@@ -201,7 +201,7 @@ function AddKey({ onAdded }: { onAdded: () => void }) {
           Connected.{" "}
           {result.reportId ? (
             <>
-              <Link className="font-medium text-accent underline" href={`/r/${result.reportId}`}>
+              <Link className="font-medium text-link underline" href={`/r/${result.reportId}`}>
                 Open your 30-day report
               </Link>
               {result.totalRequests !== undefined && <> from {count(result.totalRequests)} requests.</>}
@@ -237,7 +237,7 @@ function ConnectionRow({ connection: c, onChange }: { connection: Connection; on
   }
 
   return (
-    <li className="flex flex-col gap-3 rounded-xl border border-line p-4 sm:flex-row sm:items-center sm:justify-between">
+    <li className="flex flex-col gap-3 card p-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p className="font-medium">
           {PROVIDER_LABEL[c.provider]} key ending <span className="font-mono">{c.last4}</span>
@@ -247,10 +247,10 @@ function ConnectionRow({ connection: c, onChange }: { connection: Connection; on
         {message && <p className="mt-1 text-sm text-muted">{message}</p>}
       </div>
       <div className="flex gap-2">
-        <button type="button" onClick={sync} disabled={busy !== null} className="rounded-lg border border-line px-3 py-2 text-sm hover:border-accent disabled:opacity-50">
+        <button type="button" onClick={sync} disabled={busy !== null} className="rounded-full border border-line press px-3 py-2 text-sm hover:border-accent disabled:opacity-50">
           {busy === "sync" ? "Syncing…" : "Sync now"}
         </button>
-        <button type="button" onClick={remove} disabled={busy !== null} className="rounded-lg border border-line px-3 py-2 text-sm text-warn hover:border-warn disabled:opacity-50">
+        <button type="button" onClick={remove} disabled={busy !== null} className="rounded-full border border-line press px-3 py-2 text-sm text-warn hover:border-warn disabled:opacity-50">
           {busy === "delete" ? "Deleting…" : "Delete key and data"}
         </button>
       </div>

@@ -105,21 +105,21 @@ export function ProxyClient() {
         </p>
       )}
 
-      <section aria-labelledby="keys" className="rounded-xl border border-line p-5">
+      <section aria-labelledby="keys" className="card p-5">
         <div className="flex items-center justify-between">
           <h2 id="keys" className="font-semibold">
             Proxy keys
           </h2>
-          <button type="button" onClick={create} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:opacity-90">
+          <button type="button" onClick={create} className="rounded-full bg-accent press px-4 py-2 text-sm font-medium text-white hover:opacity-90">
             Create proxy key
           </button>
         </div>
         {newKey && (
-          <div role="status" className="mt-4 rounded-lg bg-accent-soft p-4 text-sm">
-            <p className="font-medium text-accent">Copy this key now. It won&apos;t be shown again.</p>
+          <div role="status" className="mt-4 rounded-full bg-accent press-soft p-4 text-sm">
+            <p className="font-medium text-link">Copy this key now. It won&apos;t be shown again.</p>
             <div className="mt-2 flex gap-2">
-              <code className="flex-1 overflow-x-auto rounded bg-white px-3 py-2 font-mono">{newKey}</code>
-              <button type="button" className="rounded-lg border border-line bg-white px-3 text-sm" onClick={() => void navigator.clipboard.writeText(newKey)}>
+              <code className="flex-1 overflow-x-auto rounded bg-surface-2 px-3 py-2 font-mono">{newKey}</code>
+              <button type="button" className="rounded-lg border border-line bg-surface-2 px-3 text-sm" onClick={() => void navigator.clipboard.writeText(newKey)}>
                 Copy
               </button>
             </div>
@@ -134,7 +134,7 @@ export function ProxyClient() {
                 <label className="flex items-center gap-3">
                   <input type="radio" name="proxy-key" checked={selected === k.id} onChange={() => setSelected(k.id)} />
                   Key ending <span className="font-mono">{k.last4}</span>
-                  {k.routingRule?.enabled && <span className="rounded bg-accent-soft px-1.5 py-0.5 text-xs text-accent">routing on</span>}
+                  {k.routingRule?.enabled && <span className="rounded bg-accent-soft px-1.5 py-0.5 text-xs text-link">routing on</span>}
                 </label>
                 <button type="button" className="text-warn underline" onClick={() => void revoke(k.id)}>
                   Revoke
@@ -179,7 +179,7 @@ client = anthropic.Anthropic(
     default_headers={"x-tallymind-key": TALLYMIND_PROXY_KEY},
 )`;
   return (
-    <section aria-labelledby="setup" className="rounded-xl border border-line p-5">
+    <section aria-labelledby="setup" className="card p-5">
       <h2 id="setup" className="font-semibold">
         Set it up in two lines
       </h2>
@@ -252,28 +252,28 @@ function Dashboard({ keyId }: { keyId: string }) {
         Last {stats.days} days
       </h2>
       <dl className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-line p-4">
+        <div className="card p-4">
           <dt className="text-sm text-muted">Spend</dt>
           <dd className="num text-2xl font-semibold">{usd(stats.totals.spendUsd)}</dd>
         </div>
-        <div className="rounded-xl border border-line p-4">
+        <div className="card p-4">
           <dt className="text-sm text-muted">Requests</dt>
           <dd className="num text-2xl font-semibold">{count(stats.totals.requests)}</dd>
         </div>
-        <div className="rounded-xl border border-line p-4">
+        <div className="card p-4">
           <dt className="text-sm text-muted">Average latency</dt>
           <dd className="num text-2xl font-semibold">{count(stats.totals.avgLatencyMs)} ms</dd>
         </div>
       </dl>
 
       {stats.recommended && stats.recommended.monthlySaving > 0 && (
-        <p className="rounded-xl bg-accent-soft p-4 text-sm text-accent">
+        <p className="rounded-xl bg-accent-soft p-4 text-sm text-link">
           On the recommended models, this traffic would cost about {usd(stats.recommended.optimisedMonthly)} a month instead
           of {usd(stats.recommended.currentMonthly)}, saving {usd(stats.recommended.monthlySaving)} a month.
         </p>
       )}
 
-      <figure className="rounded-xl border border-line p-5">
+      <figure className="card p-5">
         <figcaption className="text-sm font-medium">Spend per day</figcaption>
         <svg viewBox="0 0 720 160" role="img" aria-label="Spend per day" className="mt-3 w-full">
           {stats.perDay.map((d, i) => {
@@ -293,7 +293,7 @@ function Dashboard({ keyId }: { keyId: string }) {
       </figure>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-xl border border-line p-5">
+        <div className="card p-5">
           <h3 className="text-sm font-medium">Spend by model</h3>
           <ul className="mt-3 space-y-2 text-sm">
             {stats.perModel.map((m) => (
@@ -304,7 +304,7 @@ function Dashboard({ keyId }: { keyId: string }) {
             ))}
           </ul>
         </div>
-        <div className="overflow-x-auto rounded-xl border border-line p-5">
+        <div className="overflow-x-auto card p-5">
           <h3 className="text-sm font-medium">Latest requests</h3>
           <table className="mt-3 w-full text-left text-xs">
             <thead className="text-muted">
@@ -322,7 +322,7 @@ function Dashboard({ keyId }: { keyId: string }) {
                   <td className="py-1">{new Date(r.at).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}</td>
                   <td className="py-1">
                     {r.model}
-                    {r.routed && <span className="ml-1 text-accent">routed</span>}
+                    {r.routed && <span className="ml-1 text-link">routed</span>}
                   </td>
                   <td className="num py-1">{count((r.inputTokens ?? 0) + (r.outputTokens ?? 0))}</td>
                   <td className="num py-1">{r.costUsd === null ? "—" : usd(r.costUsd)}</td>
@@ -356,7 +356,7 @@ function Routing({ proxyKey, onSaved }: { proxyKey: ProxyKey; onSaved: () => voi
   }
 
   return (
-    <section aria-labelledby="routing" className="rounded-xl border border-line p-5">
+    <section aria-labelledby="routing" className="card p-5">
       <h2 id="routing" className="font-semibold">
         Routing rule
       </h2>
@@ -380,14 +380,14 @@ function Routing({ proxyKey, onSaved }: { proxyKey: ProxyKey; onSaved: () => voi
             max={200000}
             value={maxInput}
             onChange={(e) => setMaxInput(Math.max(1, Math.round(Number(e.target.value) || 1)))}
-            className="num mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm"
+            className="num mt-1 w-full rounded-full border border-line press px-3 py-2 text-sm"
           />
         </div>
         <div>
           <label htmlFor={ids.target} className="block text-sm font-medium">
             Goes to
           </label>
-          <select id={ids.target} value={target} onChange={(e) => setTarget(e.target.value)} className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm">
+          <select id={ids.target} value={target} onChange={(e) => setTarget(e.target.value)} className="mt-1 w-full rounded-full border border-line press px-3 py-2 text-sm">
             {(["openai", "anthropic"] as const).map((p) => (
               <optgroup key={p} label={PROVIDER_NAMES[p]}>
                 {routable
@@ -403,7 +403,7 @@ function Routing({ proxyKey, onSaved }: { proxyKey: ProxyKey; onSaved: () => voi
         </div>
       </div>
       <div className="mt-4 flex items-center gap-3">
-        <button type="button" onClick={save} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:opacity-90">
+        <button type="button" onClick={save} className="rounded-full bg-accent press px-4 py-2 text-sm font-medium text-white hover:opacity-90">
           Save rule
         </button>
         {message && <span className="text-sm text-muted">{message}</span>}

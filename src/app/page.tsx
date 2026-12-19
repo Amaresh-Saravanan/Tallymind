@@ -1,175 +1,175 @@
 import Link from "next/link";
+import { Icon, type IconName } from "@/components/icon";
+import { QuickEstimate } from "@/components/quick-estimate";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 
-const ways = [
+const HEADLINE = "Stop overpaying for your LLM API bill.";
+
+const rows: { icon: IconName; title: string; body: string; href: string; visual: React.ReactNode }[] = [
   {
+    icon: "Sparkles",
+    title: "Describe it.",
+    body: "A sentence or two is enough. You check every number before we calculate.",
     href: "/estimate?tab=words",
-    title: "Describe it in words",
-    body: "Type how you use LLMs in a sentence or two. We turn it into numbers you can check.",
+    visual: (
+      <>
+        <div className="rounded-2xl border border-line bg-surface-2 p-3.5 text-muted">About 40k support chats a month on GPT-6.3 Astra.</div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {["40,000 requests", "GPT-6.3 Astra", "Chat"].map((t, i) => (
+            <span key={t} className="anim-up rounded-full bg-accent-soft px-2.5 py-1 text-[13px] text-link" style={{ animationDelay: `${0.2 + i * 0.12}s` }}>
+              {t}
+            </span>
+          ))}
+        </div>
+      </>
+    ),
   },
   {
+    icon: "Upload",
+    title: "Upload it.",
+    body: "The CSV from your OpenAI or Anthropic console. Read once, never stored.",
     href: "/estimate?tab=upload",
-    title: "Upload a usage export",
-    body: "Drop the CSV from your OpenAI or Anthropic console. The file is read, then thrown away.",
+    visual: (
+      <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-line p-7 text-center text-muted">
+        <Icon name="Upload" size={28} strokeWidth={1.5} />
+        usage-nov.csv · 412,300 requests
+      </div>
+    ),
   },
   {
+    icon: "Plug",
+    title: "Or connect it.",
+    body: "A fresh report every week from your real usage, with a key you can delete.",
     href: "/connect",
-    title: "Connect your account",
-    body: "Get the same report every week from your real usage, with an encrypted key you can delete.",
+    visual: (
+      <>
+        <p className="flex items-center gap-3 font-semibold">
+          <span className="h-2.5 w-2.5 rounded-full bg-save" />
+          OpenAI connected
+        </p>
+        <p className="mt-1.5 text-sm text-muted">Synced last night</p>
+      </>
+    ),
   },
 ];
 
-const steps = [
-  { title: "Describe your workload", body: "Model, volume, prompt sizes and how good the answers must be." },
-  { title: "See where the money goes", body: "Cheaper models that meet your bar, plus caching, batch and routing savings." },
-  { title: "Share or save the report", body: "Every report gets its own link. Email is optional, and only after you see results." },
+const quotes = [
+  "A small model now does our ticket tagging for a fiftieth of the price.",
+  "The caching line alone paid for an afternoon of work.",
+  "First cost tool that showed its maths.",
 ];
 
 const faqs = [
-  {
-    q: "Is my data stored?",
-    a: "Your workload numbers and the report are saved so the report can have its own link. Your email and company are saved only if you choose to email yourself the report, and they never appear on the public link. Uploaded files are read and thrown away. Connected keys are encrypted and can be deleted in one click. The proxy logs token counts and costs, never prompts or responses.",
-  },
-  {
-    q: "How accurate is this?",
-    a: "Prices come from each provider's official pricing page, with the date we checked them. The maths is plain code, not an AI guess, and every assumption is listed on the report. Treat it as a well-reasoned estimate, then test the recommended model on your own prompts before you switch.",
-  },
-  {
-    q: "Which providers do you cover?",
-    a: "OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek and open-weight models on Groq, with each provider's flagship, mid-size and smallest model.",
-  },
-  {
-    q: "Do I have to switch providers to save money?",
-    a: "No. Many savings come from prompt caching, batch pricing or sending easy requests to a smaller model from the same provider. Each recommendation says what the change costs you in effort.",
-  },
-  {
-    q: "Who is behind Tallymind?",
-    a: "Tallymind is a free tool from Meterline, which sells discounted committed capacity for LLM APIs. If your saving is large we'll offer a call; if not, we'll tell you you're already efficient.",
-  },
+  { q: "Is my data stored?", a: "Only the numbers you enter and the report, so it can have its own link. Email only if you ask us to send it, and never on the public link." },
+  { q: "How accurate is this?", a: "Official list prices with the date we checked them, and plain maths you can read. Every assumption is listed on the report." },
+  { q: "Which providers do you cover?", a: "OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek and open-weight models on Groq." },
+  { q: "Do I have to switch providers?", a: "No. Caching, batch pricing and smaller models from the same provider often save the most." },
+  { q: "Who is behind Tallymind?", a: "Meterline, which sells discounted committed capacity for LLM APIs." },
 ];
 
-const mockQuotes = [
-  "We were sending ticket tagging to a frontier model. A small model does it for a fiftieth of the price.",
-  "The caching line alone paid for an afternoon of work.",
-  "First cost tool that showed its maths instead of a magic number.",
+const sample = [
+  { label: "Today", value: "$3,040", w: 100, left: 0, tone: "bg-muted" },
+  { label: "Model switch", value: "−$1,900", w: 62.5, left: 37.5, tone: "bg-accent" },
+  { label: "Caching", value: "−$310", w: 10.2, left: 21.4, tone: "bg-accent" },
+  { label: "Optimised", value: "$412", w: 13.6, left: 0, tone: "bg-save" },
 ];
-
-function SampleReport() {
-  const rows = [
-    { label: "Today", value: "$3,040", note: "per month" },
-    { label: "Optimised", value: "$412", note: "per month" },
-    { label: "You'd save", value: "$31,536", note: "per year" },
-  ];
-  return (
-    <figure className="rounded-2xl border border-line bg-white p-5 shadow-sm" aria-label="Example report">
-      <figcaption className="mb-4 flex items-center justify-between text-xs uppercase tracking-wide text-muted">
-        <span>Example report</span>
-        <span className="rounded-full bg-accent-soft px-2 py-0.5 text-accent">made-up numbers</span>
-      </figcaption>
-      <dl className="grid grid-cols-3 gap-3">
-        {rows.map((r, i) => (
-          <div key={r.label}>
-            <dt className="text-xs text-muted">{r.label}</dt>
-            <dd className={`num mt-1 text-2xl font-semibold ${i === 2 ? "text-accent" : ""}`}>{r.value}</dd>
-            <dd className="text-xs text-muted">{r.note}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-4 border-t border-line pt-3 text-sm text-muted">
-        Biggest change: move nightly ticket tagging from a flagship model to a small one, and batch it.
-      </p>
-    </figure>
-  );
-}
 
 export default function Home() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-5">
-        <section className="grid items-center gap-10 py-16 md:grid-cols-2 md:py-24">
-          <div>
-            <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-              Stop overpaying for your LLM API bill.
+      <main id="main" className="anim-up mx-auto w-full max-w-[1080px] flex-1 px-5 pb-24 pt-10">
+        <section className="flex flex-wrap items-center gap-12">
+          <div className="min-w-0 flex-[1_1_380px]">
+            <h1 className="text-[clamp(40px,9vw,64px)] font-semibold leading-[1.06] tracking-[-0.03em]">
+              {HEADLINE.split(" ").map((w, i) => (
+                <span key={i} className="word" style={{ animationDelay: `${0.05 + i * 0.06}s` }}>
+                  {w}&nbsp;
+                </span>
+              ))}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-muted">
-              Describe your workload and see, in two minutes, which cheaper models fit your quality bar and which
-              pricing levers you&apos;re missing.
-            </p>
-            <div className="mt-8 flex flex-col items-start gap-3">
-              <Link
-                href="/estimate"
-                className="rounded-lg bg-accent px-5 py-3 font-medium text-white hover:opacity-90"
-              >
+            <p className="anim-up mt-5 max-w-md text-[21px] leading-snug text-muted [animation-delay:.45s]">See your saving in seconds. Free, no sign-up.</p>
+            <div className="anim-up mt-7 flex flex-wrap items-center gap-5 [animation-delay:.55s]">
+              <Link href="/estimate" className="press inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-[17px] font-medium text-white">
                 Estimate my savings
               </Link>
-              <p className="text-sm text-muted">Free. No sign-up. Your numbers stay yours.</p>
+              <Link href="/connect" className="inline-flex items-center gap-1 text-link">
+                Connect usage <Icon name="ChevronRight" size={16} />
+              </Link>
             </div>
           </div>
-          <SampleReport />
+          <div className="min-w-0 flex-[1_1_380px]">
+            <QuickEstimate />
+          </div>
+        </section>
+        <p className="reveal mt-10 text-center text-sm text-muted">Prices from OpenAI · Anthropic · Google · Mistral · DeepSeek · Groq</p>
+
+        <section className="pt-24 text-center">
+          <p className="reveal num text-[clamp(56px,12vw,96px)] font-semibold leading-none tracking-[-0.035em] text-save">$31,536</p>
+          <p className="reveal mt-3 text-[22px] font-semibold tracking-[-0.015em]">a year, in our example report.</p>
+          <figure aria-label="Example report" className="reveal card mx-auto mt-9 max-w-[820px] p-7 text-left">
+            <figcaption className="text-[13px] text-muted">Example report · made-up numbers</figcaption>
+            <div className="mt-4 grid gap-3">
+              {sample.map((s, i) => (
+                <div key={s.label} className="grid grid-cols-[110px_minmax(0,1fr)_70px] items-center gap-3 text-sm">
+                  <span className="text-muted">{s.label}</span>
+                  <div className="relative h-2.5 rounded-full bg-surface-2">
+                    <div
+                      className={`bar-grow on-scroll absolute inset-y-0 rounded-full ${s.tone}`}
+                      style={{ left: `${s.left}%`, width: `${s.w}%`, animationDelay: `${0.2 + i * 0.12}s`, ["--r0" as string]: `${8 + i * 5}%` }}
+                    />
+                  </div>
+                  <span className="num text-right font-semibold">{s.value}</span>
+                </div>
+              ))}
+            </div>
+          </figure>
         </section>
 
-        <section aria-labelledby="ways" className="py-10">
-          <h2 id="ways" className="text-xl font-semibold">Other ways in</h2>
-          <ul className="mt-5 grid gap-4 md:grid-cols-3">
-            {ways.map((w) => (
-              <li key={w.href}>
-                <Link
-                  href={w.href}
-                  className="block h-full rounded-xl border border-line p-5 hover:border-accent"
-                >
-                  <span className="font-medium">{w.title}</span>
-                  <span className="mt-2 block text-sm text-muted">{w.body}</span>
-                </Link>
+        {rows.map((r, i) => (
+          <section key={r.title} className={`reveal flex flex-wrap items-center gap-10 pt-20 ${i % 2 ? "flex-row-reverse" : ""}`}>
+            <div className="min-w-0 flex-[1_1_340px]">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-link">
+                <Icon name={r.icon} size={22} />
+              </span>
+              <h2 className="mt-4 text-[30px] font-semibold tracking-[-0.025em]">{r.title}</h2>
+              <p className="mt-1.5 text-[19px] text-muted">{r.body}</p>
+              <Link href={r.href} className="mt-3 inline-flex items-center gap-1 text-link">
+                Try it <Icon name="ChevronRight" size={16} />
+              </Link>
+            </div>
+            <div className="card min-w-0 flex-[1_1_340px] p-6">{r.visual}</div>
+          </section>
+        ))}
+
+        <section className="pt-24">
+          <ul className="grid gap-5 md:grid-cols-3">
+            {quotes.map((q) => (
+              <li key={q} className="reveal card p-6">
+                <p className="text-lg leading-snug tracking-[-0.01em]">&ldquo;{q}&rdquo;</p>
+                <p className="mt-3 text-xs text-muted">Sample quote, not a real customer yet</p>
               </li>
             ))}
           </ul>
         </section>
 
-        <section aria-labelledby="how" className="py-10">
-          <h2 id="how" className="text-xl font-semibold">How it works</h2>
-          <ol className="mt-5 grid gap-6 md:grid-cols-3">
-            {steps.map((s, i) => (
-              <li key={s.title} className="flex gap-4">
-                <span className="num flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft font-semibold text-accent">
-                  {i + 1}
-                </span>
-                <span>
-                  <span className="font-medium">{s.title}</span>
-                  <span className="mt-1 block text-sm text-muted">{s.body}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section aria-labelledby="proof" className="py-10">
-          <h2 id="proof" className="text-xl font-semibold">What teams say</h2>
-          <p className="mt-1 text-sm text-warn">Example quotes for layout only, not real customers yet.</p>
-          <ul className="mt-5 grid gap-4 md:grid-cols-3">
-            {mockQuotes.map((q) => (
-              <li key={q} className="rounded-xl bg-slate-50 p-5 text-sm leading-relaxed">
-                &ldquo;{q}&rdquo;
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="faq" className="py-10 pb-20">
-          <h2 id="faq" className="text-xl font-semibold">Questions</h2>
-          <div className="mt-5 divide-y divide-line border-y border-line">
-            {faqs.map((f) => (
-              <details key={f.q} className="group py-4">
-                <summary className="cursor-pointer list-none font-medium marker:hidden">
-                  <span className="flex items-center justify-between">
-                    {f.q}
-                    <span aria-hidden className="text-muted transition group-open:rotate-45">+</span>
-                  </span>
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{f.a}</p>
+        <section className="flex flex-wrap gap-10 pt-24">
+          <h2 className="reveal flex-[1_1_220px] text-[40px] font-semibold tracking-[-0.022em]">Questions.</h2>
+          <div className="min-w-0 flex-[2_1_420px] border-t border-line">
+            {faqs.map((f, i) => (
+              <details key={f.q} open={i === 0} className="reveal border-b border-line py-5">
+                <summary className="cursor-pointer text-[19px] font-semibold tracking-[-0.01em]">{f.q}</summary>
+                <p className="mt-2 text-muted">{f.a}</p>
               </details>
             ))}
           </div>
+        </section>
+
+        <section className="reveal pt-24 text-center">
+          <p className="text-[40px] font-semibold tracking-[-0.022em]">See your number.</p>
+          <Link href="/estimate" className="press mt-6 inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-[17px] font-medium text-white">
+            Estimate my savings
+          </Link>
         </section>
       </main>
       <SiteFooter />
