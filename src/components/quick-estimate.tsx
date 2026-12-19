@@ -83,8 +83,9 @@ export function QuickEstimate() {
         </div>
       </div>
       <p className="mt-5 text-sm text-muted">You could save</p>
-      <p className="num text-[clamp(34px,9vw,48px)] font-semibold leading-tight tracking-[-0.03em] text-save">
-        {usd(yearly)}
+      <p className="num text-[clamp(34px,9vw,48px)] font-semibold leading-tight tracking-[-0.03em]">
+        <span className="text-gradient-save">
+        {usd(yearly)}</span>
         <span className="text-[17px] font-medium text-muted"> a year</span>
       </p>
       <Link href="/estimate" className="press mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-medium text-white">

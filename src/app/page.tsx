@@ -102,14 +102,16 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="min-w-0">
+          <div className="relative isolate min-w-0">
+            <div aria-hidden className="pointer-events-none absolute -inset-10 -z-10 rounded-[48px] bg-[radial-gradient(closest-side,var(--glow-1),transparent)] blur-2xl" />
             <QuickEstimate />
           </div>
         </section>
         <p className="reveal mt-12 text-center text-sm text-muted">Prices from OpenAI · Anthropic · Google · Mistral · DeepSeek · Groq</p>
 
-        <section className="pt-24 text-center">
-          <p className="reveal num text-[clamp(56px,12vw,96px)] font-semibold leading-none tracking-[-0.035em] text-save">$31,536</p>
+        <section className="pt-24 text-center lg:pt-32">
+          <p className="reveal eyebrow mb-4">Example report</p>
+          <p className="reveal num text-gradient-save text-[clamp(56px,12vw,112px)] font-semibold leading-none tracking-[-0.04em]">$31,536</p>
           <p className="reveal mt-3 text-[22px] font-semibold tracking-[-0.015em]">a year, in our example report.</p>
           <figure aria-label="Example report" className="reveal card mx-auto mt-10 max-w-[880px] p-5 text-left sm:p-8">
             <figcaption className="text-[13px] text-muted">Example report · made-up numbers</figcaption>
@@ -130,10 +132,14 @@ export default function Home() {
           </figure>
         </section>
 
+        <p className="reveal eyebrow pt-24 text-center lg:pt-32">How it works</p>
+        <h2 className="reveal mx-auto mt-3 max-w-2xl text-center text-[clamp(30px,3.6vw,44px)] font-semibold leading-tight tracking-[-0.025em]">
+          Three ways in. Pick the one you have time for.
+        </h2>
         {rows.map((r, i) => (
-          <section key={r.title} className="reveal grid items-center gap-8 pt-20 md:grid-cols-2 md:gap-12 lg:gap-20 lg:pt-28">
+          <section key={r.title} className="reveal grid items-center gap-8 pt-16 md:grid-cols-2 md:gap-12 lg:gap-20 lg:pt-24">
             <div className={`min-w-0 ${i % 2 ? "md:order-2" : ""}`}>
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-link">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-link ring-1 ring-inset ring-accent/20">
                 <Icon name={r.icon} size={22} />
               </span>
               <h2 className="mt-4 text-[clamp(28px,3vw,38px)] font-semibold tracking-[-0.025em]">{r.title}</h2>
@@ -147,6 +153,7 @@ export default function Home() {
         ))}
 
         <section className="pt-24 lg:pt-32">
+          <p className="reveal eyebrow mb-6 text-center">Early feedback</p>
           <ul className="grid gap-5 md:grid-cols-3">
             {quotes.map((q) => (
               <li key={q} className="reveal card p-6">
