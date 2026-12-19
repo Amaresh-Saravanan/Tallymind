@@ -74,7 +74,7 @@ export function AccountClient() {
       )}
       <section aria-labelledby="usage-keys" className="card card-static p-5 sm:p-6">
         <div className="flex items-center justify-between">
-          <h2 id="usage-keys" className="font-semibold">
+          <h2 id="usage-keys" className="text-xl tracking-[-0.01em]">
             Usage keys
           </h2>
           <Link href="/connect" className="text-sm text-link underline">
@@ -103,7 +103,7 @@ export function AccountClient() {
       </section>
       <section aria-labelledby="proxy-keys" className="card card-static p-5 sm:p-6">
         <div className="flex items-center justify-between">
-          <h2 id="proxy-keys" className="font-semibold">
+          <h2 id="proxy-keys" className="text-xl tracking-[-0.01em]">
             Proxy keys
           </h2>
           <Link href="/proxy" className="text-sm text-link underline">
