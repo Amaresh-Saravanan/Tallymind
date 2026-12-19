@@ -1,4 +1,4 @@
-import type { ModelPrice } from "../pricing/types";
+import type { ModelPrice, ProviderId } from "../pricing/types";
 
 export const TASK_TYPES = [
   "chat",
@@ -15,10 +15,24 @@ export type QualityRequirement = (typeof QUALITY_REQUIREMENTS)[number];
 
 export type QualityTier = "frontier" | "strong" | "efficient";
 
+/** A model the visitor typed in, with the prices they pay. */
+export interface CustomModel {
+  name: string;
+  provider: ProviderId | "other";
+  /** USD per 1M input tokens. */
+  inputPerM: number;
+  /** USD per 1M output tokens. */
+  outputPerM: number;
+}
+
+export const CUSTOM_MODEL_ID = "custom";
+
 export interface WorkloadLine {
   id: string;
   label?: string;
+  /** A catalog model id, or CUSTOM_MODEL_ID with `custom` set. */
   modelId: string;
+  custom?: CustomModel;
   requestsPerMonth: number;
   avgInputTokens: number;
   avgOutputTokens: number;

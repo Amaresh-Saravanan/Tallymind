@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { workloadLineSchema } from "../engine/schema";
+import { catalogModelIds, workloadLineSchema } from "../engine/schema";
 
 export const INFERABLE_FIELDS = [
   "modelId",
@@ -13,7 +13,9 @@ export const INFERABLE_FIELDS = [
 ] as const;
 
 /** One line as the LLM returns it: a workload line (minus our id) plus which fields it had to guess. */
-export const intakeLineSchema = workloadLineSchema.omit({ id: true }).extend({
+export const intakeLineSchema = workloadLineSchema.omit({ id: true, custom: true }).extend({
+  // The intake model only picks from the price list; a custom model is entered by hand.
+  modelId: z.enum(catalogModelIds),
   inferred: z.array(z.enum(INFERABLE_FIELDS)).max(INFERABLE_FIELDS.length),
 });
 
