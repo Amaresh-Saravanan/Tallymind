@@ -11,6 +11,8 @@ export const LIMITS = {
   intake: { name: "intake", limit: 5, windowSeconds: 60 },
   import: { name: "import", limit: 10, windowSeconds: 60 },
   leads: { name: "leads", limit: 5, windowSeconds: 60 },
+  /** Report emails to one address, so the form can't be used to flood someone else's inbox. */
+  leadsEmail: { name: "leads-email", limit: 3, windowSeconds: 3600 },
   authLinkEmail: { name: "auth-link-email", limit: 3, windowSeconds: 3600 },
   authLinkIp: { name: "auth-link-ip", limit: 10, windowSeconds: 3600 },
   connections: { name: "connections", limit: 10, windowSeconds: 3600 },

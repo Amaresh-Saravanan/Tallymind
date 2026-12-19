@@ -51,3 +51,8 @@ export function sessionCookie(userId: string): string {
   const maxAge = SESSION_DAYS * 86400;
   return `${SESSION_COOKIE}=${signSession(userId)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 }
+
+/** Expires the session cookie in the browser. */
+export function clearedSessionCookie(): string {
+  return `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+}

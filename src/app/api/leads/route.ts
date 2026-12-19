@@ -21,6 +21,8 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
   const parsed = await readJson(request, body, 8 * 1024);
   if (parsed instanceof Response) return parsed;
+  const byEmail = await limited(request, LIMITS.leadsEmail, parsed.email);
+  if (byEmail) return byEmail;
 
   const [report] = await db().select().from(tables.reports).where(eq(tables.reports.id, parsed.reportId)).limit(1);
   if (!report) return fail(404, "not_found", "Report not found.");
