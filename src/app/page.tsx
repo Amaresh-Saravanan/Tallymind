@@ -40,10 +40,7 @@ const rows: { icon: IconName; title: string; body: string; href: string; visual:
     visual: (
       <>
         <p className="flex items-center gap-3 font-semibold">
-          <span className="relative inline-flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-save opacity-60" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-save" />
-          </span>
+          <span className="h-2.5 w-2.5 rounded-full bg-save" />
           OpenAI connected
         </p>
         <p className="mt-1.5 text-sm text-muted">Synced last night</p>
@@ -83,7 +80,7 @@ export default function Home() {
             <h1 className="text-[clamp(40px,5.2vw,84px)] font-semibold leading-[1.04] tracking-[-0.035em]">
               {HEADLINE.split(" ").map((w, i) => (
                 <span key={i} className="word" style={{ animationDelay: `${0.05 + i * 0.06}s` }}>
-                  {i >= 4 ? <span className="sweep">{w}</span> : w}&nbsp;
+                  {w}&nbsp;
                 </span>
               ))}
             </h1>
@@ -140,20 +137,15 @@ export default function Home() {
                 Try it <Icon name="ChevronRight" size={16} />
               </Link>
             </div>
-            <div className={`card min-w-0 p-6 sm:p-8 ${i % 2 ? "slide-left" : "slide-right"}`}>{r.visual}</div>
+            <div className="card min-w-0 p-6 sm:p-8">{r.visual}</div>
           </section>
         ))}
 
         <section className="pt-24 lg:pt-32">
-          <div className="-mx-5 overflow-hidden py-2 sm:-mx-8 md:mx-0 md:overflow-visible md:py-0">
-            <ul className="marquee flex md:grid md:w-auto md:grid-cols-3 md:gap-5">
-              {[...quotes, ...quotes].map((q, i) => (
-                <li
-                  key={i}
-                  aria-hidden={i >= quotes.length || undefined}
-                  className={`reveal card mr-4 w-[280px] shrink-0 p-6 md:mr-0 md:w-auto ${i >= quotes.length ? "md:hidden" : ""}`}
-                  style={{ ["--r0" as string]: `${(i % quotes.length) * 7}%` }}
-                >
+          <div>
+            <ul className="grid gap-5 md:grid-cols-3">
+              {quotes.map((q, i) => (
+                <li key={q} className="reveal card p-6" style={{ ["--r0" as string]: `${i * 7}%` }}>
                   <p className="text-lg leading-snug tracking-[-0.01em]">&ldquo;{q}&rdquo;</p>
                   <p className="mt-3 text-xs text-muted">Sample quote, not a real customer yet</p>
                 </li>
@@ -179,7 +171,6 @@ export default function Home() {
 
         <section className="reveal pt-24 lg:pt-32">
           <div className="card card-static relative overflow-hidden px-6 py-14 text-center sm:py-20">
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(40rem_18rem_at_50%_0%,var(--glow-1),transparent_70%)]" />
           <p className="relative text-[clamp(34px,4.4vw,52px)] font-semibold tracking-[-0.025em]">See your number.</p>
           <p className="relative mt-2 text-muted">Takes about a minute. No sign-up.</p>
           <Link href="/estimate" className="press relative mt-7 inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-[17px] font-medium text-white">

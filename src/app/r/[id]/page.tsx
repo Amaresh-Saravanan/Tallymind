@@ -143,7 +143,7 @@ function Stat({
   return (
     <div className="anim-up card p-5 sm:p-6" style={{ animationDelay: `${0.1 + order * 0.12}s` }}>
       <dt className="text-sm text-muted">{label}</dt>
-      <dd className={`num mt-1 text-[clamp(28px,3.4vw,40px)] font-semibold tracking-[-0.02em] ${accent ? "glow-once text-save" : ""}`}>{value}</dd>
+      <dd className={`num mt-1 text-[clamp(28px,3.4vw,40px)] font-semibold tracking-[-0.02em] ${accent ? "text-save" : ""}`}>{value}</dd>
       <dd className="text-sm text-muted">{note}</dd>
     </div>
   );
