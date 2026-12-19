@@ -163,7 +163,7 @@ export function EstimateClient() {
             type="button"
             aria-selected={tab === key}
             onClick={() => setTab(key)}
-            className={`press relative z-10 min-h-9 rounded-full px-3 font-medium transition-colors ${
+            className={`press relative z-10 min-h-10 rounded-full px-3 font-medium transition-colors ${
               tab === key ? "text-foreground" : "text-muted hover:text-foreground"
             }`}
           >
@@ -214,27 +214,29 @@ export function EstimateClient() {
           <button
             type="button"
             onClick={() => setLines((ls) => [...ls, blankLine()])}
-            className="mt-4 rounded-full border border-line press px-4 py-2 text-sm font-medium hover:border-accent"
+            className="mt-4 min-h-11 rounded-full border border-line bg-surface-2 press px-5 text-sm font-medium hover:border-accent"
           >
             Add another workload
           </button>
 
-          <div className="sticky bottom-0 mt-8 flex flex-col gap-3 border-t border-line bg-nav backdrop-blur py-4 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+          <div className="frost sticky bottom-3 z-10 mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl border py-2.5 pl-4 pr-2.5 sm:bottom-5 sm:py-3 sm:pl-6 sm:pr-3">
             <p className="text-sm text-muted">
-              Current spend at list price: <span className="num font-semibold text-foreground">{usd(currentTotal)}</span> a month
+              <span className="hidden sm:inline">Current spend at list price: </span>
+              <span className="sm:hidden">Today: </span>
+              <span className="num text-base font-semibold text-foreground">{usd(currentTotal)}</span> a month
             </p>
-            <div className="flex flex-col items-start gap-1 sm:items-end">
+            <div className="contents sm:flex sm:flex-col sm:items-end sm:gap-1">
               <button
                 type="button"
                 disabled={!allValid || submitting}
                 onClick={submit}
-                className="rounded-full bg-accent press px-5 py-3 font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="min-h-11 rounded-full bg-accent press px-5 font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {submitting ? "Working it out…" : "See my savings"}
               </button>
-              {!allValid && <span className="text-xs text-warn">Fix the highlighted fields first.</span>}
+              {!allValid && <span className="basis-full text-xs text-warn sm:basis-auto">Fix the highlighted fields first.</span>}
               {submitError && (
-                <span role="alert" className="text-xs text-warn">
+                <span role="alert" className="basis-full text-xs text-warn sm:basis-auto">
                   {submitError}
                 </span>
               )}
@@ -249,10 +251,20 @@ export function EstimateClient() {
   );
 }
 
-function Field({ label, help, children }: { label: string; help?: string; children: (id: string) => React.ReactNode }) {
+function Field({
+  label,
+  help,
+  className,
+  children,
+}: {
+  label: string;
+  help?: string;
+  className?: string;
+  children: (id: string) => React.ReactNode;
+}) {
   const id = useId();
   return (
-    <div>
+    <div className={className}>
       <label htmlFor={id} className="block text-sm font-medium">
         {label}
       </label>
@@ -263,7 +275,7 @@ function Field({ label, help, children }: { label: string; help?: string; childr
 }
 
 const inputClass =
-  "num w-full rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm aria-[invalid=true]:border-warn";
+  "num min-h-11 w-full rounded-xl border border-line bg-surface-2 px-3 text-sm transition-colors focus:border-accent aria-[invalid=true]:border-warn";
 
 function InferredTag({ show }: { show: boolean }) {
   if (!show) return null;
@@ -295,12 +307,12 @@ function LineCard({
   }));
 
   return (
-    <fieldset className="card p-5">
-      <legend className="px-1 text-sm font-semibold">
+    <fieldset className="card card-static p-5 sm:p-6">
+      <legend className="float-left mb-4 w-full text-base font-semibold">
         Workload {index + 1}
         {line.label ? `: ${line.label}` : ""}
       </legend>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="clear-both grid gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
         <Field label="Provider and model">
           {(id) => (
             <>
@@ -375,7 +387,7 @@ function LineCard({
             </>
           )}
         </Field>
-        <Field label="Task type">
+        <Field label="Task type" className="lg:col-span-2">
           {(id) => (
             <>
               <select
@@ -394,12 +406,12 @@ function LineCard({
             </>
           )}
         </Field>
-        <div>
+        <div className="lg:col-span-2">
           <p id={`q-${line.id}`} className="text-sm font-medium">
             Quality bar
             <InferredTag show={inferred("quality")} />
           </p>
-          <div role="radiogroup" aria-labelledby={`q-${line.id}`} className="mt-1 grid grid-cols-3 overflow-hidden rounded-lg border border-line text-xs">
+          <div role="radiogroup" aria-labelledby={`q-${line.id}`} className="mt-1 grid grid-cols-3 gap-1 rounded-xl border border-line bg-surface-2 p-1 text-[13px] leading-tight">
             {QUALITY_REQUIREMENTS.map((q) => (
               <button
                 key={q}
@@ -407,7 +419,7 @@ function LineCard({
                 role="radio"
                 aria-checked={line.quality === q}
                 onClick={() => onChange({ quality: q })}
-                className={`px-2 py-2 ${line.quality === q ? "bg-accent text-white" : "hover:bg-surface"}`}
+                className={`min-h-10 rounded-lg px-1.5 py-1 font-medium transition-colors ${line.quality === q ? "bg-accent text-white shadow-sm" : "text-muted hover:bg-surface hover:text-foreground"}`}
               >
                 {QUALITY_LABELS[q]}
               </button>
@@ -458,7 +470,7 @@ function ShareField({
 }) {
   const id = useId();
   return (
-    <div>
+    <div className="lg:col-span-2">
       <label htmlFor={id} className="block text-sm font-medium">
         {label}: <span className="num">{pct(value)}</span>
         <InferredTag show={inferred} />
@@ -471,7 +483,8 @@ function ShareField({
         step={5}
         value={Math.round(value * 100)}
         onChange={(e) => onChange(Number(e.target.value) / 100)}
-        className="mt-2 w-full accent-[var(--accent)]"
+        className="range mt-3"
+        style={{ ["--fill" as string]: `${Math.round(value * 100)}%` }}
       />
       <p className="mt-1 text-xs text-muted">{help}</p>
     </div>
@@ -513,7 +526,7 @@ function WordsTab({ onLines }: { onLines: (lines: FormLine[], message: string, t
   }
 
   return (
-    <section aria-label="Describe it in words" className="mt-6">
+    <section aria-label="Describe it in words" className="mt-6 max-w-3xl">
       <label htmlFor={id} className="block text-sm font-medium">
         Describe how you use LLMs
       </label>
@@ -523,7 +536,7 @@ function WordsTab({ onLines }: { onLines: (lines: FormLine[], message: string, t
         maxLength={INTAKE_MAX_CHARS}
         value={text}
         onChange={(e) => setText(e.target.value)}
-        className="mt-2 w-full rounded-lg border border-line p-3 text-sm"
+        className="mt-2 w-full rounded-xl border border-line bg-surface-2 p-3 text-sm"
         placeholder="Which models, roughly how many requests a month, how long your prompts are, and what the job is."
       />
       <p className="num mt-1 text-right text-xs text-muted">
@@ -607,7 +620,7 @@ function UploadTab({ onLines }: { onLines: (lines: FormLine[], message: string, 
   }
 
   return (
-    <section aria-label="Upload usage" className="mt-6">
+    <section aria-label="Upload usage" className="mt-6 max-w-3xl">
       <label
         htmlFor={id}
         className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-line px-6 py-10 text-center hover:border-accent"
@@ -681,7 +694,7 @@ function UploadTab({ onLines }: { onLines: (lines: FormLine[], message: string, 
         </div>
       )}
 
-      <details className="mt-8 rounded-lg border border-line p-4 text-sm">
+      <details className="card card-static mt-8 p-4 text-sm sm:p-5">
         <summary className="cursor-pointer font-medium">What file works</summary>
         <p className="mt-2 text-muted">
           A usage export from your OpenAI or Anthropic console, with one row per day and model: a date, a model name,

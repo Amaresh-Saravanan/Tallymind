@@ -21,10 +21,10 @@ export default function PrivacyPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-5 py-10">
-        <h1 className="text-3xl font-semibold tracking-tight">What we store</h1>
-        <p className="mt-2 text-muted">Tallymind keeps as little as it can. Here is all of it.</p>
-        <div className="mt-8 overflow-x-auto">
+      <main id="main" className="shell flex-1 py-10 sm:py-14">
+        <h1 className="text-[clamp(30px,4.2vw,44px)] font-semibold leading-tight tracking-[-0.025em]">What we store</h1>
+        <p className="mt-3 max-w-2xl text-lg text-muted">Tallymind keeps as little as it can. Here is all of it.</p>
+        <div className="card card-static mt-8 overflow-x-auto px-5 py-2 sm:px-6">
           <table className="w-full text-left text-sm">
             <thead className="text-muted">
               <tr className="border-b border-line">
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
             </thead>
             <tbody>
               {ROWS.map(([what, why, kept]) => (
-                <tr key={what} className="border-b border-line align-top">
+                <tr key={what} className="border-b border-line align-top last:border-0">
                   <th scope="row" className="py-3 pr-4 font-medium">{what}</th>
                   <td className="py-3 pr-4 text-muted">{why}</td>
                   <td className="py-3">{kept}</td>
@@ -45,12 +45,12 @@ export default function PrivacyPage() {
           </table>
         </div>
         <h2 className="mt-10 text-xl font-semibold">Deleting your data</h2>
-        <p className="mt-2 text-muted">
+        <p className="mt-2 max-w-3xl text-muted">
           Verify your email on the <Link href="/account" className="underline">account page</Link> to see and delete your
           usage keys, synced usage and proxy keys. Each has its own delete button.
         </p>
         <h2 className="mt-8 text-xl font-semibold">Limits that protect you</h2>
-        <p className="mt-2 text-muted">
+        <p className="mt-2 max-w-3xl text-muted">
           The plain-words intake uses an AI model with a hard daily spending cap, and every endpoint is rate limited per
           visitor. No secret ever reaches your browser.
         </p>

@@ -92,6 +92,7 @@ const PATHS = {
       <path d="m9 12 2 2 4-4" />
     </>
   ),
+  Check: <path d="M20 6 9 17l-5-5" />,
   X: (
     <>
       <path d="M18 6 6 18" />

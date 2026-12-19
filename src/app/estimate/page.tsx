@@ -12,9 +12,9 @@ export default function EstimatePage() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="mx-auto w-full max-w-4xl flex-1 px-5 py-10">
-        <h1 className="text-3xl font-semibold tracking-tight">Estimate your savings</h1>
-        <p className="mt-2 text-muted">
+      <main id="main" className="shell flex-1 py-10 sm:py-14">
+        <h1 className="text-[clamp(30px,4.2vw,44px)] font-semibold leading-tight tracking-[-0.025em]">Estimate your savings</h1>
+        <p className="mt-3 max-w-2xl text-lg text-muted">
           Add one line per workload. Nothing is saved until you press See my savings.
         </p>
         <Suspense fallback={<p className="mt-8 text-muted">Loading the form…</p>}>

@@ -32,7 +32,7 @@ export default function ReportPage({ params }: Props) {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="mx-auto w-full max-w-4xl flex-1 px-5 py-10">
+      <main id="main" className="shell flex-1 py-10 sm:py-14">
         <Suspense fallback={<p className="text-muted">Loading your report…</p>}>
           <ReportBody params={params} />
         </Suspense>
@@ -58,7 +58,7 @@ async function ReportBody({ params }: Props) {
         <p className="text-sm text-muted">
           Report {report.id} · prices checked {report.priceChecked}
         </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">{headline(report)}</h1>
+        <h1 className="mt-2 max-w-4xl text-[clamp(28px,4vw,44px)] font-semibold leading-tight tracking-[-0.025em]">{headline(report)}</h1>
 
         <dl className="mt-8 grid gap-4 sm:grid-cols-3">
           <Stat label="Today" value={usd(r.currentMonthly)} note="per month" />
@@ -67,18 +67,18 @@ async function ReportBody({ params }: Props) {
         </dl>
 
         <section aria-labelledby="levers" className="mt-12">
-          <h2 id="levers" className="text-xl font-semibold">Where the saving comes from</h2>
-          <div className="mt-4 card p-5">
+          <h2 id="levers" className="text-2xl font-semibold tracking-[-0.02em]">Where the saving comes from</h2>
+          <div className="mt-4 card card-static p-5 sm:p-7">
             <LeverWaterfall report={r} />
           </div>
         </section>
 
-        <section aria-labelledby="cta" className="mt-12 rounded-xl bg-surface p-6">
+        <section aria-labelledby="cta" className="card card-static relative mt-12 overflow-hidden p-6 sm:p-8">
           <CallToAction report={report} />
         </section>
 
         <section aria-labelledby="lines" className="mt-12">
-          <h2 id="lines" className="text-xl font-semibold">Each workload</h2>
+          <h2 id="lines" className="text-2xl font-semibold tracking-[-0.02em]">Each workload</h2>
           <ol className="mt-4 space-y-5">
             {r.lines.map((line, i) => (
               <li key={line.line.id}>
@@ -89,14 +89,14 @@ async function ReportBody({ params }: Props) {
         </section>
 
         <section aria-labelledby="share" className="mt-12">
-          <h2 id="share" className="text-xl font-semibold">Share this report</h2>
+          <h2 id="share" className="text-2xl font-semibold tracking-[-0.02em]">Share this report</h2>
           <p className="mt-1 text-sm text-muted">The public link shows models, volumes and savings. It never shows an email or company.</p>
           <div className="mt-4">
             <ShareRow url={url} text={shareText} />
           </div>
         </section>
 
-        <details className="mt-12 card p-5">
+        <details className="disclosure mt-12 card card-static p-5 sm:p-6">
           <summary className="cursor-pointer font-medium">Assumptions behind these numbers</summary>
           <ul className="mt-3 space-y-1 text-sm text-muted">
             <li>Prices: each provider&apos;s official list price, checked {report.priceChecked}.</li>
@@ -129,9 +129,9 @@ function headline(report: PublicReport): string {
 
 function Stat({ label, value, note, accent }: { label: string; value: React.ReactNode; note: string; accent?: boolean }) {
   return (
-    <div className="card p-5">
+    <div className="card p-5 sm:p-6">
       <dt className="text-sm text-muted">{label}</dt>
-      <dd className={`num mt-1 text-3xl font-semibold ${accent ? "text-save" : ""}`}>{value}</dd>
+      <dd className={`num mt-1 text-[clamp(28px,3.4vw,40px)] font-semibold tracking-[-0.02em] ${accent ? "text-save" : ""}`}>{value}</dd>
       <dd className="text-sm text-muted">{note}</dd>
     </div>
   );
@@ -182,7 +182,7 @@ function LineCard({ line, index }: { line: LineResult; index: number }) {
   const changed = line.recommended.id !== line.current.id;
   const saving = line.currentMonthly - line.optimisedMonthly;
   return (
-    <article className="card p-5">
+    <article className="card card-static p-5 sm:p-6">
       <header className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
         <h3 className="font-semibold">
           {l.label ?? `Workload ${index + 1}`}: {TASK_LABELS[l.task]}
@@ -209,7 +209,7 @@ function LineCard({ line, index }: { line: LineResult; index: number }) {
       </div>
       <p className="mt-3 text-sm">{line.reason}</p>
 
-      <details className="mt-4 text-sm">
+      <details className="disclosure mt-4 border-t border-line pt-4 text-sm">
         <summary className="cursor-pointer font-medium">Top options and what each lever did</summary>
         <table className="mt-3 w-full text-left">
           <caption className="sr-only">Top three model options</caption>

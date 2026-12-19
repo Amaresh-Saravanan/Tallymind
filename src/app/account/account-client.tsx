@@ -54,7 +54,14 @@ export function AccountClient() {
   if (!signedIn)
     return (
       <div className="mt-8">
-        <VerifyEmail purpose="We'll email you a link. Once you open it, this page lists what we keep for you." />
+        <VerifyEmail
+          purpose="We'll email you a link. Once you open it, this page lists what we keep for you."
+          points={[
+            "Every usage key you've connected",
+            "Your synced usage and your proxy keys",
+            "A delete button next to each item",
+          ]}
+        />
       </div>
     );
 
@@ -65,7 +72,7 @@ export function AccountClient() {
           {error}
         </p>
       )}
-      <section aria-labelledby="usage-keys" className="card p-5">
+      <section aria-labelledby="usage-keys" className="card card-static p-5 sm:p-6">
         <div className="flex items-center justify-between">
           <h2 id="usage-keys" className="font-semibold">
             Usage keys
@@ -94,7 +101,7 @@ export function AccountClient() {
           </ul>
         )}
       </section>
-      <section aria-labelledby="proxy-keys" className="card p-5">
+      <section aria-labelledby="proxy-keys" className="card card-static p-5 sm:p-6">
         <div className="flex items-center justify-between">
           <h2 id="proxy-keys" className="font-semibold">
             Proxy keys

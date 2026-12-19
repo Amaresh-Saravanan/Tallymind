@@ -51,7 +51,7 @@ export function QuickEstimate() {
   const yearly = (r.currentMonthly - r.optimisedMonthly) * 12;
 
   return (
-    <div className="card anim-zoom p-7 [animation-delay:.35s]">
+    <div className="card anim-zoom p-5 sm:p-8 [animation-delay:.35s]">
       <div className="flex items-center justify-between">
         <p className="font-semibold">Quick estimate</p>
         <span className="rounded-full border border-line bg-surface-2 px-2.5 py-0.5 text-xs text-muted">Example</span>
@@ -69,20 +69,21 @@ export function QuickEstimate() {
         step={1000}
         value={requests}
         onChange={(e) => setRequests(Number(e.target.value))}
-        className="mt-3 w-full accent-[#0071e3]"
+        className="range mt-4"
+        style={{ ["--fill" as string]: `${((requests - 1000) / (500_000 - 1000)) * 100}%` }}
       />
-      <div className="mt-6 grid grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-line bg-surface-2 p-3.5">
+      <div className="mt-6 grid grid-cols-2 gap-2.5 sm:gap-3">
+        <div className="min-w-0 rounded-2xl border border-line bg-surface-2 p-3 sm:p-3.5">
           <p className="text-[13px] text-muted">Today</p>
-          <p className="num text-2xl font-semibold">{usd(r.currentMonthly)}/mo</p>
+          <p className="num text-[clamp(17px,5vw,24px)] font-semibold">{usd(r.currentMonthly)}<span className="text-[0.7em] font-medium text-muted">/mo</span></p>
         </div>
-        <div className="rounded-2xl border border-line bg-surface-2 p-3.5">
+        <div className="min-w-0 rounded-2xl border border-line bg-surface-2 p-3 sm:p-3.5">
           <p className="text-[13px] text-muted">Optimised</p>
-          <p className="num text-2xl font-semibold">{usd(r.optimisedMonthly)}/mo</p>
+          <p className="num text-[clamp(17px,5vw,24px)] font-semibold">{usd(r.optimisedMonthly)}<span className="text-[0.7em] font-medium text-muted">/mo</span></p>
         </div>
       </div>
       <p className="mt-5 text-sm text-muted">You could save</p>
-      <p className="num text-[44px] font-semibold leading-tight tracking-[-0.03em] text-save">
+      <p className="num text-[clamp(34px,9vw,48px)] font-semibold leading-tight tracking-[-0.03em] text-save">
         {usd(yearly)}
         <span className="text-[17px] font-medium text-muted"> a year</span>
       </p>

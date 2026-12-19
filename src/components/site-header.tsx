@@ -11,15 +11,15 @@ const LINKS = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-3 z-20 px-3">
+    <header className="anim-up sticky top-3 z-40 isolate">
       <nav
         aria-label="Main"
-        className="frost anim-up mx-auto mt-3 flex max-w-[980px] items-center justify-between gap-3 rounded-full border py-2 pl-5 pr-2"
+        className="frost mx-auto mt-3 flex w-[calc(100%-40px)] max-w-[1136px] items-center justify-between gap-3 rounded-full border py-2 pl-5 pr-2 sm:w-[calc(100%-64px)]"
       >
         <Link href="/" className="text-[19px] font-semibold tracking-[-0.025em] text-foreground">
           Tallymind
         </Link>
-        <div className="flex items-center gap-5 text-sm">
+        <div className="flex items-center gap-2 text-sm sm:gap-5">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className="hidden text-foreground/75 transition-colors hover:text-foreground md:inline">
               {l.label}
@@ -32,13 +32,13 @@ export function SiteHeader() {
           <details className="relative md:hidden">
             <summary
               aria-label="Menu"
-              className="press flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full border border-line bg-surface [&::-webkit-details-marker]:hidden"
+              className="press flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-line bg-surface [&::-webkit-details-marker]:hidden"
             >
               <Icon name="Menu" size={17} />
             </summary>
-            <div className="anim-up absolute right-0 mt-2 flex w-48 flex-col rounded-2xl border border-line bg-surface-2 p-2 shadow-xl">
+            <div className="anim-up absolute right-0 mt-3 flex w-56 flex-col rounded-2xl border border-line bg-surface-2 p-2 text-base shadow-xl">
               {[{ href: "/", label: "Home" }, ...LINKS, { href: "/privacy", label: "Privacy" }].map((l) => (
-                <Link key={l.href} href={l.href} className="rounded-xl px-3 py-2.5 hover:bg-surface">
+                <Link key={l.href} href={l.href} className="flex min-h-11 items-center rounded-xl px-3 hover:bg-surface">
                   {l.label}
                 </Link>
               ))}
@@ -53,7 +53,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-line">
-      <div className="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-6 text-xs text-muted sm:flex-row sm:justify-between">
+      <div className="shell flex flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:justify-between">
         <p>Tallymind · a free tool from Meterline (a fictional company for this project)</p>
         <p className="flex gap-4">
           <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
