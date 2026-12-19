@@ -86,7 +86,14 @@ export function ConnectClient() {
       {signedIn === null && <p className="text-muted">Checking whether you&apos;re signed in…</p>}
 
       {signedIn === false && (
-        <VerifyEmail purpose="A usage key is tied to your email so only you can see or delete it. No password needed." />
+        <VerifyEmail
+          purpose="A usage key is tied to your email so only you can see or delete it. No password needed."
+          points={[
+            "Your last 30 days of usage, turned into a savings report",
+            "A fresh check every night and a summary email every Monday",
+            "Your key is encrypted, only its last 4 characters are shown, and it deletes in one click",
+          ]}
+        />
       )}
 
       {signedIn && (
@@ -145,7 +152,7 @@ function AddKey({ onAdded }: { onAdded: () => void }) {
 
   return (
     <form
-      className="card p-5"
+      className="card card-static p-5 sm:p-6"
       onSubmit={(e) => {
         e.preventDefault();
         void add();

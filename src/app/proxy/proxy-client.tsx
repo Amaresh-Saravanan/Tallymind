@@ -91,7 +91,14 @@ export function ProxyClient() {
   if (!signedIn)
     return (
       <div className="mt-8">
-        <VerifyEmail purpose="Proxy keys and their logs are tied to your email so only you can see them." />
+        <VerifyEmail
+          purpose="Proxy keys and their logs are tied to your email so only you can see them."
+          points={[
+            "Spend per day and per model, from your real calls",
+            "An optional rule that sends easy requests to a cheaper model",
+            "Only model, tokens, latency and cost are logged, never prompts or answers",
+          ]}
+        />
       </div>
     );
 
@@ -105,7 +112,7 @@ export function ProxyClient() {
         </p>
       )}
 
-      <section aria-labelledby="keys" className="card p-5">
+      <section aria-labelledby="keys" className="card card-static p-5 sm:p-6">
         <div className="flex items-center justify-between">
           <h2 id="keys" className="font-semibold">
             Proxy keys
@@ -179,7 +186,7 @@ client = anthropic.Anthropic(
     default_headers={"x-tallymind-key": TALLYMIND_PROXY_KEY},
 )`;
   return (
-    <section aria-labelledby="setup" className="card p-5">
+    <section aria-labelledby="setup" className="card card-static p-5 sm:p-6">
       <h2 id="setup" className="font-semibold">
         Set it up in two lines
       </h2>
@@ -304,7 +311,7 @@ function Dashboard({ keyId }: { keyId: string }) {
             ))}
           </ul>
         </div>
-        <div className="overflow-x-auto card p-5">
+        <div className="overflow-x-auto card card-static p-5">
           <h3 className="text-sm font-medium">Latest requests</h3>
           <table className="mt-3 w-full text-left text-xs">
             <thead className="text-muted">
@@ -356,7 +363,7 @@ function Routing({ proxyKey, onSaved }: { proxyKey: ProxyKey; onSaved: () => voi
   }
 
   return (
-    <section aria-labelledby="routing" className="card p-5">
+    <section aria-labelledby="routing" className="card card-static p-5 sm:p-6">
       <h2 id="routing" className="font-semibold">
         Routing rule
       </h2>
