@@ -12,7 +12,7 @@ const checkedOn = new Date(`${MODELS[0].checked}T00:00:00Z`).toLocaleDateString(
 const proof = [
   { value: String(MODELS.length), label: "models priced" },
   { value: String(Object.keys(PROVIDER_NAMES).length), label: "providers" },
-  { value: checkedOn, label: "prices last checked" },
+  { value: checkedOn, label: "prices checked" },
 ];
 
 const rows: { icon: IconName; title: string; body: string; href: string; visual: React.ReactNode }[] = [
@@ -103,9 +103,9 @@ export default function Home() {
             </div>
             <dl className="anim-up mt-10 grid max-w-md grid-cols-3 divide-x divide-line border-t border-line pt-5 [animation-delay:.65s]">
               {proof.map((p) => (
-                <div key={p.label} className="flex flex-col-reverse px-4 first:pl-0">
+                <div key={p.label} className="flex flex-col px-4 first:pl-0">
                   <dt className="mt-1.5 text-[13px] leading-tight text-muted">{p.label}</dt>
-                  <dd className="num text-[clamp(22px,2.4vw,30px)] font-semibold leading-none tracking-[-0.02em]">{p.value}</dd>
+                  <dd className="num order-first text-[clamp(22px,2.4vw,30px)] font-semibold leading-none tracking-[-0.02em]">{p.value}</dd>
                 </div>
               ))}
             </dl>
@@ -114,7 +114,6 @@ export default function Home() {
             <QuickEstimate />
           </div>
         </section>
-        <p className="reveal mt-12 text-center text-sm text-muted">Prices from OpenAI, Anthropic, Google, Mistral, DeepSeek and Groq</p>
 
         <section className="pt-24 text-center lg:pt-32">
           <p className="reveal num text-save text-[clamp(56px,12vw,112px)] font-semibold leading-none tracking-[-0.04em]"><CountOnView value={31536} duration={1400} /></p>
