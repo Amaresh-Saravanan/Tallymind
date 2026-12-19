@@ -5,6 +5,9 @@ import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { CountOnView } from "@/components/count-on-view";
 import { TypeDemo } from "@/components/type-demo";
 import { MODELS, PROVIDER_NAMES } from "@/lib/pricing/catalog";
+import { FlowLines } from "@/components/flow-lines";
+import { Splash } from "@/components/splash";
+import { Roll } from "@/components/roll";
 
 const HEADLINE = "Stop overpaying for your LLM API bill.";
 
@@ -81,9 +84,11 @@ const sample = [
 export default function Home() {
   return (
     <>
+      <Splash />
       <SiteHeader />
       <main id="main" className="anim-up shell flex-1 pb-24 pt-10 sm:pt-16">
-        <section className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+        <section className="relative isolate grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+          <FlowLines className="hero-lines" />
           <div className="min-w-0">
             <h1 className="text-[clamp(40px,5.2vw,84px)] font-semibold leading-[1.04] tracking-[-0.035em]">
               {HEADLINE.split(" ").map((w, i) => (
@@ -151,7 +156,7 @@ export default function Home() {
               <h2 className="mt-4 text-[clamp(28px,3vw,38px)] font-semibold tracking-[-0.025em]">{r.title}</h2>
               <p className="mt-2 max-w-md text-[19px] text-muted">{r.body}</p>
               <Link href={r.href} className="mt-3 inline-flex items-center gap-1 text-link">
-                Try it <Icon name="ChevronRight" size={16} />
+                <Roll>Try it</Roll> <Icon name="ChevronRight" size={16} />
               </Link>
             </div>
             <div className="card min-w-0 p-6 sm:p-8">{r.visual}</div>
@@ -173,7 +178,9 @@ export default function Home() {
 
         <section className="grid gap-8 pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:pt-32">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 className="reveal text-[clamp(34px,3.6vw,44px)] font-semibold tracking-[-0.022em]">Questions.</h2>
+            <h2 className="reveal text-[clamp(34px,3.6vw,44px)] font-semibold tracking-[-0.022em]">
+              Questions.<sup className="num ml-1.5 align-super text-[0.38em] font-medium text-muted">({faqs.length})</sup>
+            </h2>
             <p className="reveal mt-2 max-w-xs text-muted">Short answers about your data, the maths and who runs Tallymind.</p>
           </div>
           <div className="min-w-0 border-t border-line">
@@ -196,7 +203,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter next={{ href: "/estimate", label: "Estimate" }} />
     </>
   );
 }

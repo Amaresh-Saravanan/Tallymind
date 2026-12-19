@@ -19,7 +19,7 @@ export default function ProxyPage() {
         </p>
         <ProxyClient />
       </main>
-      <SiteFooter />
+      <SiteFooter next={{ href: "/account", label: "Account" }} />
     </>
   );
 }
