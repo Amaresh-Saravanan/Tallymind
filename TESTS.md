@@ -74,7 +74,7 @@ What the unit tests do **not** cover: the Drizzle queries inside route handlers 
 
 Run on https://tallymind.vercel.app after the fixes merged (commit `72fad73`), in a desktop browser at 1440 px wide and a phone-width browser at 500 px. Each check was done by hand, and every report's numbers were added up by hand. An earlier pass the same afternoon found 5 bugs, which are fixed (see `BUILD_LOG.md`, Day 4).
 
-**Result: 29 of 30 checks pass.** The one failure is cosmetic and its fix is on a branch.
+**Result: 29 of 30 checks pass.** The one failure is cosmetic and it is fixed.
 
 | # | Page | Check | Result |
 | --- | --- | --- | --- |
@@ -83,7 +83,7 @@ Run on https://tallymind.vercel.app after the fixes merged (commit `72fad73`), i
 | 3 | Home | Example report adds up: $3,040 − $1,900 − $310 − $418 = $412 a month, $31,536 a year | Pass |
 | 4 | Home | Dark mode switches on and off | Pass |
 | 5 | Home | FAQ items open | Pass |
-| 6 | Home | Counters never show a negative number while animating | **Fail**: the example counter showed "$-156" for one frame. Fixed on branch `claude/retest-fixes` |
+| 6 | Home | Counters never show a negative number while animating | **Fail**: the example counter showed "$-156" for one frame. Fixed in commit `1eaed5a` |
 | 7 | Estimate | Form with two lines and a custom model gives a report | Pass |
 | 8 | Estimate | A reload keeps the form ("Restored your last entry") | Pass |
 | 9 | Estimate | An out-of-range value (5,000,000 input tokens) is highlighted and See my savings is disabled with "Fix the highlighted fields first" | Pass |
@@ -118,4 +118,4 @@ Run on https://tallymind.vercel.app after the fixes merged (commit `72fad73`), i
 - In a report's top options, "Monthly cost" is the cost after routing, caching and batch for that model, not its list price. The column name could say so.
 - Steps that save nothing show as "−$0.00".
 - The `?tab=` in the address doesn't change when you switch tabs.
-- The Proxy page told users to pass `include_usage` on streamed OpenAI calls, but the proxy already adds it. The wording is fixed on branch `claude/retest-fixes`.
+- The Proxy page told users to pass `include_usage` on streamed OpenAI calls, but the proxy already adds it. The wording is fixed in commit `01f3a3f`.
