@@ -143,11 +143,11 @@ export function EstimateClient() {
       <div
         role="tablist"
         aria-label="Ways to describe your workload"
-        className="relative grid max-w-md grid-cols-3 rounded-full bg-surface p-1 text-sm"
+        className="relative grid max-w-md grid-cols-3 rounded-[10px] bg-wash p-1 text-sm"
       >
         <span
           aria-hidden
-          className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-surface-2 shadow-sm transition-transform duration-300 [transition-timing-function:var(--ease)] motion-reduce:transition-none"
+          className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-[7px] border border-line bg-surface transition-transform duration-300 [transition-timing-function:var(--ease)] motion-reduce:transition-none"
           style={{ transform: `translateX(${["form", "words", "upload"].indexOf(tab) * 100}%)` }}
         />
         {(
@@ -163,7 +163,7 @@ export function EstimateClient() {
             type="button"
             aria-selected={tab === key}
             onClick={() => setTab(key)}
-            className={`press relative z-10 min-h-9 rounded-full px-3 font-medium transition-colors ${
+            className={`press relative z-10 min-h-9 rounded-[7px] px-3 transition-colors ${
               tab === key ? "text-foreground" : "text-muted hover:text-foreground"
             }`}
           >
@@ -214,21 +214,21 @@ export function EstimateClient() {
           <button
             type="button"
             onClick={() => setLines((ls) => [...ls, blankLine()])}
-            className="mt-4 rounded-full border border-line press px-4 py-2 text-sm font-medium hover:border-accent"
+            className="mt-4 rounded-md border border-foreground press px-4 py-2 text-sm font-medium hover:bg-wash"
           >
             Add another workload
           </button>
 
           <div className="sticky bottom-0 mt-8 flex flex-col gap-3 border-t border-line bg-nav backdrop-blur py-4 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted">
-              Current spend at list price: <span className="num font-semibold text-foreground">{usd(currentTotal)}</span> a month
+              Current spend at list price: <span className="num font-normal text-foreground">{usd(currentTotal)}</span> a month
             </p>
             <div className="flex flex-col items-start gap-1 sm:items-end">
               <button
                 type="button"
                 disabled={!allValid || submitting}
                 onClick={submit}
-                className="rounded-full bg-accent press px-5 py-3 font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-md bg-accent press px-5 py-3 font-medium text-accent-ink disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {submitting ? "Working it out…" : "See my savings"}
               </button>
@@ -243,7 +243,7 @@ export function EstimateClient() {
         </section>
       )}
 
-      {tab === "words" && <WordsTab onLines={applyLines} />}
+      {tab === "words" && <WordsTab onLines={applyLines} initialText={params.get("q") ?? ""} />}
       {tab === "upload" && <UploadTab onLines={applyLines} />}
     </div>
   );
@@ -296,7 +296,7 @@ function LineCard({
 
   return (
     <fieldset className="card p-5">
-      <legend className="px-1 text-sm font-semibold">
+      <legend className="px-1 text-sm font-normal">
         Workload {index + 1}
         {line.label ? `: ${line.label}` : ""}
       </legend>
@@ -478,8 +478,14 @@ function ShareField({
   );
 }
 
-function WordsTab({ onLines }: { onLines: (lines: FormLine[], message: string, tone?: "info" | "warn") => void }) {
-  const [text, setText] = useState("");
+function WordsTab({
+  onLines,
+  initialText,
+}: {
+  onLines: (lines: FormLine[], message: string, tone?: "info" | "warn") => void;
+  initialText: string;
+}) {
+  const [text, setText] = useState(initialText.slice(0, 2000));
   const [busy, setBusy] = useState(false);
   const [controller, setController] = useState<AbortController | null>(null);
   const id = useId();
@@ -535,7 +541,7 @@ function WordsTab({ onLines }: { onLines: (lines: FormLine[], message: string, t
             key={e}
             type="button"
             onClick={() => setText(e)}
-            className="rounded-full border border-line px-3 py-1 text-left text-xs text-muted hover:border-accent hover:text-foreground"
+            className="rounded-full border border-line px-3 py-1 text-left text-xs text-muted hover:bg-wash hover:text-foreground"
           >
             Try: {e.slice(0, 60)}…
           </button>
@@ -546,7 +552,7 @@ function WordsTab({ onLines }: { onLines: (lines: FormLine[], message: string, t
           type="button"
           disabled={busy || text.trim().length < 10}
           onClick={read}
-          className="rounded-full bg-accent press px-5 py-3 font-medium text-white hover:opacity-90 disabled:opacity-50"
+          className="rounded-md bg-accent press px-5 py-3 font-medium text-accent-ink disabled:opacity-50"
         >
           {busy ? "Reading your workload…" : "Read my workload"}
         </button>
@@ -610,7 +616,7 @@ function UploadTab({ onLines }: { onLines: (lines: FormLine[], message: string, 
     <section aria-label="Upload usage" className="mt-6">
       <label
         htmlFor={id}
-        className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-line px-6 py-10 text-center hover:border-accent"
+        className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-line px-6 py-10 text-center hover:bg-wash"
       >
         <span className="font-medium">{busy ? "Reading your file…" : "Choose a usage CSV"}</span>
         <span className="mt-1 text-sm text-muted">OpenAI or Anthropic export, 5 MB max. Read once, never stored.</span>
@@ -634,7 +640,7 @@ function UploadTab({ onLines }: { onLines: (lines: FormLine[], message: string, 
 
       {result && (
         <div className="mt-6 card p-5">
-          <h2 className="font-semibold">What we found</h2>
+          <h2 className="text-xl tracking-[-0.01em]">What we found</h2>
           <dl className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
             <div>
               <dt className="text-muted">Dates</dt>
@@ -674,7 +680,7 @@ function UploadTab({ onLines }: { onLines: (lines: FormLine[], message: string, 
                 "Filled from your export, scaled to a month. Set the task type, quality bar and wait share for each line.",
               )
             }
-            className="mt-5 rounded-full bg-accent press px-5 py-3 font-medium text-white hover:opacity-90 disabled:opacity-50"
+            className="mt-5 rounded-md bg-accent press px-5 py-3 font-medium text-accent-ink disabled:opacity-50"
           >
             Use these numbers
           </button>

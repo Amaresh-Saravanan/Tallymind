@@ -55,10 +55,12 @@ async function ReportBody({ params }: Props) {
 
   return (
     <>
-        <p className="text-sm text-muted">
+        <p className="lab anim-up">
           Report {report.id} · prices checked {report.priceChecked}
         </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">{headline(report)}</h1>
+        <h1 className="anim-up mt-3 max-w-[860px] text-[clamp(34px,5.5vw,56px)] leading-[1.04] tracking-[-0.03em] [animation-delay:.08s]">
+          {headline(report)}
+        </h1>
 
         <dl className="mt-8 grid gap-4 sm:grid-cols-3">
           <Stat label="Today" value={usd(r.currentMonthly)} note="per month" />
@@ -67,18 +69,18 @@ async function ReportBody({ params }: Props) {
         </dl>
 
         <section aria-labelledby="levers" className="mt-12">
-          <h2 id="levers" className="text-xl font-semibold">Where the saving comes from</h2>
+          <h2 id="levers" className="text-2xl tracking-[-0.015em]">Where the saving comes from</h2>
           <div className="mt-4 card p-5">
             <LeverWaterfall report={r} />
           </div>
         </section>
 
-        <section aria-labelledby="cta" className="mt-12 rounded-xl bg-surface p-6">
+        <section aria-labelledby="cta" className="reveal mt-12 rounded-2xl bg-wash p-7">
           <CallToAction report={report} />
         </section>
 
         <section aria-labelledby="lines" className="mt-12">
-          <h2 id="lines" className="text-xl font-semibold">Each workload</h2>
+          <h2 id="lines" className="text-2xl tracking-[-0.015em]">Each workload</h2>
           <ol className="mt-4 space-y-5">
             {r.lines.map((line, i) => (
               <li key={line.line.id}>
@@ -89,7 +91,7 @@ async function ReportBody({ params }: Props) {
         </section>
 
         <section aria-labelledby="share" className="mt-12">
-          <h2 id="share" className="text-xl font-semibold">Share this report</h2>
+          <h2 id="share" className="text-2xl tracking-[-0.015em]">Share this report</h2>
           <p className="mt-1 text-sm text-muted">The public link shows models, volumes and savings. It never shows an email or company.</p>
           <div className="mt-4">
             <ShareRow url={url} text={shareText} />
@@ -114,7 +116,7 @@ async function ReportBody({ params }: Props) {
         </details>
 
         <p className="mt-10 text-sm">
-          <Link href="/estimate" className="font-medium text-link underline">Run your own estimate</Link>
+          <Link href="/estimate" className="ul">Run your own estimate</Link>
         </p>
     </>
   );
@@ -128,10 +130,19 @@ function headline(report: PublicReport): string {
 }
 
 function Stat({ label, value, note, accent }: { label: string; value: React.ReactNode; note: string; accent?: boolean }) {
+  if (accent) {
+    return (
+      <div className="anim-up rounded-2xl bg-inv p-6 text-inv-fg [animation-delay:.2s]">
+        <dt className="lab text-inv-muted!">{label}</dt>
+        <dd className="num mt-2 text-[32px] tracking-[-0.02em] text-accent">{value}</dd>
+        <dd className="text-sm text-inv-muted">{note}</dd>
+      </div>
+    );
+  }
   return (
-    <div className="card p-5">
-      <dt className="text-sm text-muted">{label}</dt>
-      <dd className={`num mt-1 text-3xl font-semibold ${accent ? "text-save" : ""}`}>{value}</dd>
+    <div className="card anim-up p-6 [animation-delay:.12s]">
+      <dt className="lab">{label}</dt>
+      <dd className="num mt-2 text-[32px] tracking-[-0.02em]">{value}</dd>
       <dd className="text-sm text-muted">{note}</dd>
     </div>
   );
@@ -143,7 +154,7 @@ function CallToAction({ report }: { report: PublicReport }) {
     return (
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 id="cta" className="text-lg font-semibold">Meterline can take this further</h2>
+          <h2 id="cta" className="text-xl tracking-[-0.01em]">Meterline can take this further</h2>
           <p className="mt-1 text-sm text-muted">
             On top of the {usd(r.monthlySaving)} a month above, committed capacity would bring your bill to about{" "}
             {usd(r.withCommitmentMonthly)} a month.
@@ -157,7 +168,7 @@ function CallToAction({ report }: { report: PublicReport }) {
     return (
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 id="cta" className="text-lg font-semibold">Nothing big to fix right now</h2>
+          <h2 id="cta" className="text-xl tracking-[-0.01em]">Nothing big to fix right now</h2>
           <p className="mt-1 text-sm text-muted">
             The saving we found is under {usd(report.assumptions.lowSavingsThreshold)} a month, so we won&apos;t pretend otherwise.
           </p>
@@ -169,7 +180,7 @@ function CallToAction({ report }: { report: PublicReport }) {
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h2 id="cta" className="text-lg font-semibold">Keep this report</h2>
+        <h2 id="cta" className="text-xl tracking-[-0.01em]">Keep this report</h2>
         <p className="mt-1 text-sm text-muted">Get the link by email so you can come back to it after you test the changes.</p>
       </div>
       <SaveReport reportId={report.id} variant="save" />
@@ -184,7 +195,7 @@ function LineCard({ line, index }: { line: LineResult; index: number }) {
   return (
     <article className="card p-5">
       <header className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-        <h3 className="font-semibold">
+        <h3 className="text-xl tracking-[-0.01em]">
           {l.label ?? `Workload ${index + 1}`}: {TASK_LABELS[l.task]}
         </h3>
         <p className="num text-sm text-muted">
@@ -204,7 +215,7 @@ function LineCard({ line, index }: { line: LineResult; index: number }) {
         </div>
         <div>
           <p className="text-xs text-muted">Saving</p>
-          <p className="num text-lg font-semibold text-save">{usd(saving)} a month</p>
+          <p className="num text-lg"><span className="hl">{usd(saving)} a month</span></p>
         </div>
       </div>
       <p className="mt-3 text-sm">{line.reason}</p>

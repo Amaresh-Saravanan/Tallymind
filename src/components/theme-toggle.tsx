@@ -42,7 +42,7 @@ export function ThemeToggle() {
       type="button"
       onClick={flip}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className="press inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-foreground"
+      className="press inline-flex h-10 w-10 items-center justify-center rounded-md text-foreground hover:bg-wash"
     >
       <Icon name={dark ? "Sun" : "Moon"} size={17} />
     </button>

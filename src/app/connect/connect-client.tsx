@@ -68,7 +68,7 @@ export function ConnectClient() {
       )}
 
       <section className="rounded-xl bg-surface p-5 text-sm">
-        <h2 className="font-semibold">Before you paste a key</h2>
+        <h2 className="text-xl tracking-[-0.01em]">Before you paste a key</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
           <li>
             OpenAI and Anthropic only share usage with admin-level keys (an OpenAI Admin key, or an Anthropic Admin API
@@ -98,7 +98,7 @@ export function ConnectClient() {
           )}
           <AddKey onAdded={load} />
           <section aria-labelledby="connected">
-            <h2 id="connected" className="text-xl font-semibold">
+            <h2 id="connected" className="text-2xl tracking-[-0.015em]">
               Connected accounts
             </h2>
             {connections.length === 0 ? (
@@ -151,7 +151,7 @@ function AddKey({ onAdded }: { onAdded: () => void }) {
         void add();
       }}
     >
-      <h2 className="font-semibold">Add a usage key</h2>
+      <h2 className="text-xl tracking-[-0.01em]">Add a usage key</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-[180px_1fr]">
         <div>
           <label htmlFor={ids.provider} className="block text-sm font-medium">
@@ -161,7 +161,7 @@ function AddKey({ onAdded }: { onAdded: () => void }) {
             id={ids.provider}
             value={provider}
             onChange={(e) => setProvider(e.target.value as "openai" | "anthropic")}
-            className="mt-1 w-full rounded-full border border-line press px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-[10px] border border-line bg-surface-2 px-3 py-2 text-sm"
           >
             <option value="openai">OpenAI</option>
             <option value="anthropic">Anthropic</option>
@@ -180,14 +180,14 @@ function AddKey({ onAdded }: { onAdded: () => void }) {
             minLength={20}
             value={key}
             onChange={(e) => setKey(e.target.value)}
-            className="mt-1 w-full rounded-full border border-line press px-3 py-2 font-mono text-sm"
+            className="mt-1 w-full rounded-[10px] border border-line bg-surface-2 px-3 py-2 font-mono text-sm"
           />
         </div>
       </div>
       <button
         type="submit"
         disabled={state === "busy"}
-        className="mt-4 rounded-full bg-accent press px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+        className="mt-4 rounded-md bg-accent press px-4 py-2 text-sm font-medium text-accent-ink disabled:opacity-50"
       >
         {state === "busy" ? "Testing the key and pulling 30 days…" : "Connect and pull 30 days"}
       </button>
@@ -247,10 +247,10 @@ function ConnectionRow({ connection: c, onChange }: { connection: Connection; on
         {message && <p className="mt-1 text-sm text-muted">{message}</p>}
       </div>
       <div className="flex gap-2">
-        <button type="button" onClick={sync} disabled={busy !== null} className="rounded-full border border-line press px-3 py-2 text-sm hover:border-accent disabled:opacity-50">
+        <button type="button" onClick={sync} disabled={busy !== null} className="rounded-md border border-foreground press px-3 py-2 text-sm hover:bg-wash disabled:opacity-50">
           {busy === "sync" ? "Syncing…" : "Sync now"}
         </button>
-        <button type="button" onClick={remove} disabled={busy !== null} className="rounded-full border border-line press px-3 py-2 text-sm text-warn hover:border-warn disabled:opacity-50">
+        <button type="button" onClick={remove} disabled={busy !== null} className="rounded-md border border-foreground press px-3 py-2 text-sm text-warn hover:border-warn disabled:opacity-50">
           {busy === "delete" ? "Deleting…" : "Delete key and data"}
         </button>
       </div>

@@ -22,7 +22,7 @@ export default function PrivacyPage() {
     <>
       <SiteHeader />
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-5 py-10">
-        <h1 className="text-3xl font-semibold tracking-tight">What we store</h1>
+        <h1 className="anim-up text-[clamp(36px,5vw,48px)] leading-[1.05] tracking-[-0.03em]">What we store</h1>
         <p className="mt-2 text-muted">Tallymind keeps as little as it can. Here is all of it.</p>
         <div className="mt-8 overflow-x-auto">
           <table className="w-full text-left text-sm">
@@ -44,12 +44,12 @@ export default function PrivacyPage() {
             </tbody>
           </table>
         </div>
-        <h2 className="mt-10 text-xl font-semibold">Deleting your data</h2>
+        <h2 className="mt-10 text-2xl tracking-[-0.015em]">Deleting your data</h2>
         <p className="mt-2 text-muted">
           Verify your email on the <Link href="/account" className="underline">account page</Link> to see and delete your
           usage keys, synced usage and proxy keys. Each has its own delete button.
         </p>
-        <h2 className="mt-8 text-xl font-semibold">Limits that protect you</h2>
+        <h2 className="mt-8 text-2xl tracking-[-0.015em]">Limits that protect you</h2>
         <p className="mt-2 text-muted">
           The plain-words intake uses an AI model with a hard daily spending cap, and every endpoint is rate limited per
           visitor. No secret ever reaches your browser.
