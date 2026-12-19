@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "./icon";
 import { ThemeToggle } from "./theme-toggle";
+import { Roll } from "./roll";
 
 const LINKS = [
   { href: "/estimate", label: "Estimate" },
@@ -22,12 +23,12 @@ export function SiteHeader() {
         <div className="flex items-center gap-2 text-sm sm:gap-5">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className="hidden text-foreground/75 transition-colors hover:text-foreground md:inline">
-              {l.label}
+              <Roll>{l.label}</Roll>
             </Link>
           ))}
           <ThemeToggle />
           <Link href="/estimate" className="press hidden rounded-full bg-accent px-4 py-1.5 font-medium text-white sm:inline-block">
-            Try it
+            <Roll>Try it</Roll>
           </Link>
           <details className="relative md:hidden">
             <summary
@@ -50,9 +51,18 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ next }: { next?: { href: string; label: string } }) {
   return (
     <footer className="mt-auto border-t border-line">
+      {next && (
+        <Link href={next.href} className="shell flex items-end justify-between gap-6 border-b border-line py-12 sm:py-16">
+          <span className="text-sm text-muted">Next page</span>
+          <span className="flex items-end gap-3 text-[clamp(44px,9vw,112px)] font-semibold leading-none tracking-[-0.045em]">
+            <Roll>{next.label}</Roll>
+            <Icon name="ChevronRight" size={36} strokeWidth={1.5} className="mb-1 shrink-0 text-muted sm:mb-3" />
+          </span>
+        </Link>
+      )}
       <div className="shell flex flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:justify-between">
         <p>Tallymind, a free tool from Meterline (a fictional company for this project)</p>
         <p className="flex gap-4">

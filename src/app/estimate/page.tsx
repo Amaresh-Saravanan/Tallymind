@@ -21,7 +21,7 @@ export default function EstimatePage() {
           <EstimateLoader />
         </Suspense>
       </main>
-      <SiteFooter />
+      <SiteFooter next={{ href: "/connect", label: "Connect" }} />
     </>
   );
 }

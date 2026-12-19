@@ -22,7 +22,7 @@ export default function ConnectPage() {
           <ConnectClient />
         </Suspense>
       </main>
-      <SiteFooter />
+      <SiteFooter next={{ href: "/proxy", label: "Proxy" }} />
     </>
   );
 }
