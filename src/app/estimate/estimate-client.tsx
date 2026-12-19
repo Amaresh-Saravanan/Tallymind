@@ -272,7 +272,7 @@ export function EstimateClient() {
 
       {tab === "words" && (
         <div className={slide}>
-          <WordsTab onLines={applyLines} />
+          <WordsTab onLines={applyLines} initialText={params.get("q") ?? ""} />
         </div>
       )}
       {tab === "upload" && (
@@ -623,8 +623,14 @@ function ShareField({
   );
 }
 
-function WordsTab({ onLines }: { onLines: (lines: FormLine[], message: string, tone?: "info" | "warn") => void }) {
-  const [text, setText] = useState("");
+function WordsTab({
+  onLines,
+  initialText,
+}: {
+  onLines: (lines: FormLine[], message: string, tone?: "info" | "warn") => void;
+  initialText: string;
+}) {
+  const [text, setText] = useState(initialText.slice(0, INTAKE_MAX_CHARS));
   const [busy, setBusy] = useState(false);
   const [controller, setController] = useState<AbortController | null>(null);
   const id = useId();
