@@ -74,11 +74,13 @@ const faqs = [
   { q: "Who is behind Tallymind?", a: "Meterline, which sells discounted committed capacity for LLM APIs." },
 ];
 
+// The steps add up: 3,040 − 1,900 − 310 − 418 = 412 a month, and (3,040 − 412) × 12 = 31,536 a year.
 const sample = [
   { label: "Today", amount: 3040, prefix: "", w: 100, left: 0, tone: "bg-muted" },
   { label: "Model switch", amount: 1900, prefix: "−", w: 62.5, left: 37.5, tone: "bg-accent" },
-  { label: "Caching", amount: 310, prefix: "−", w: 10.2, left: 21.4, tone: "bg-accent" },
-  { label: "Optimised", amount: 412, prefix: "", w: 13.6, left: 0, tone: "bg-save" },
+  { label: "Caching", amount: 310, prefix: "−", w: 10.2, left: 27.3, tone: "bg-accent" },
+  { label: "Batch", amount: 418, prefix: "−", w: 13.75, left: 13.55, tone: "bg-accent" },
+  { label: "Optimised", amount: 412, prefix: "", w: 13.55, left: 0, tone: "bg-save" },
 ];
 
 export default function Home() {
