@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Icon, type IconName } from "@/components/icon";
 import { QuickEstimate } from "@/components/quick-estimate";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
+import { CountOnView } from "@/components/count-on-view";
+import { TypeDemo } from "@/components/type-demo";
 
 const HEADLINE = "Stop overpaying for your LLM API bill.";
 
@@ -11,18 +13,7 @@ const rows: { icon: IconName; title: string; body: string; href: string; visual:
     title: "Describe it.",
     body: "A sentence or two is enough. You check every number before we calculate.",
     href: "/estimate?tab=words",
-    visual: (
-      <>
-        <div className="rounded-2xl border border-line bg-surface-2 p-3.5 text-muted">About 40k support chats a month on GPT-6.3 Astra.</div>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {["40,000 requests", "GPT-6.3 Astra", "Chat"].map((t, i) => (
-            <span key={t} className="anim-up rounded-full bg-accent-soft px-2.5 py-1 text-[13px] text-link" style={{ animationDelay: `${0.2 + i * 0.12}s` }}>
-              {t}
-            </span>
-          ))}
-        </div>
-      </>
-    ),
+    visual: <TypeDemo text="About 40k support chats a month on GPT-6.3 Astra." chips={["40,000 requests", "GPT-6.3 Astra", "Chat"]} />,
   },
   {
     icon: "Upload",
@@ -31,8 +22,13 @@ const rows: { icon: IconName; title: string; body: string; href: string; visual:
     href: "/estimate?tab=upload",
     visual: (
       <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-line p-7 text-center text-muted">
-        <Icon name="Upload" size={28} strokeWidth={1.5} />
+        <span className="drop-on-view inline-flex">
+          <Icon name="Upload" size={28} strokeWidth={1.5} />
+        </span>
         usage-nov.csv · 412,300 requests
+        <div className="mt-2 h-1.5 w-full max-w-[220px] overflow-hidden rounded-full bg-line/60">
+          <div className="bar-grow on-scroll h-full w-full rounded-full bg-accent" style={{ ["--r0" as string]: "18%" }} />
+        </div>
       </div>
     ),
   },
@@ -44,7 +40,10 @@ const rows: { icon: IconName; title: string; body: string; href: string; visual:
     visual: (
       <>
         <p className="flex items-center gap-3 font-semibold">
-          <span className="h-2.5 w-2.5 rounded-full bg-save" />
+          <span className="relative inline-flex h-2.5 w-2.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-save opacity-60" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-save" />
+          </span>
           OpenAI connected
         </p>
         <p className="mt-1.5 text-sm text-muted">Synced last night</p>
@@ -68,10 +67,10 @@ const faqs = [
 ];
 
 const sample = [
-  { label: "Today", value: "$3,040", w: 100, left: 0, tone: "bg-muted" },
-  { label: "Model switch", value: "−$1,900", w: 62.5, left: 37.5, tone: "bg-accent" },
-  { label: "Caching", value: "−$310", w: 10.2, left: 21.4, tone: "bg-accent" },
-  { label: "Optimised", value: "$412", w: 13.6, left: 0, tone: "bg-save" },
+  { label: "Today", amount: 3040, prefix: "", w: 100, left: 0, tone: "bg-muted" },
+  { label: "Model switch", amount: 1900, prefix: "−", w: 62.5, left: 37.5, tone: "bg-accent" },
+  { label: "Caching", amount: 310, prefix: "−", w: 10.2, left: 21.4, tone: "bg-accent" },
+  { label: "Optimised", amount: 412, prefix: "", w: 13.6, left: 0, tone: "bg-save" },
 ];
 
 export default function Home() {
@@ -88,7 +87,7 @@ export default function Home() {
             <h1 className="text-[clamp(40px,5.2vw,84px)] font-semibold leading-[1.04] tracking-[-0.035em]">
               {HEADLINE.split(" ").map((w, i) => (
                 <span key={i} className="word" style={{ animationDelay: `${0.05 + i * 0.06}s` }}>
-                  {w}&nbsp;
+                  {i >= 4 ? <span className="sweep">{w}</span> : w}&nbsp;
                 </span>
               ))}
             </h1>
@@ -111,7 +110,7 @@ export default function Home() {
 
         <section className="pt-24 text-center lg:pt-32">
           <p className="reveal eyebrow mb-4">Example report</p>
-          <p className="reveal num text-gradient-save text-[clamp(56px,12vw,112px)] font-semibold leading-none tracking-[-0.04em]">$31,536</p>
+          <p className="reveal num text-gradient-save text-[clamp(56px,12vw,112px)] font-semibold leading-none tracking-[-0.04em]"><CountOnView value={31536} duration={1400} /></p>
           <p className="reveal mt-3 text-[22px] font-semibold tracking-[-0.015em]">a year, in our example report.</p>
           <figure aria-label="Example report" className="reveal card mx-auto mt-10 max-w-[880px] p-5 text-left sm:p-8">
             <figcaption className="text-[13px] text-muted">Example report · made-up numbers</figcaption>
@@ -125,7 +124,7 @@ export default function Home() {
                       style={{ left: `${s.left}%`, width: `${s.w}%`, animationDelay: `${0.2 + i * 0.12}s`, ["--r0" as string]: `${8 + i * 5}%` }}
                     />
                   </div>
-                  <span className="num text-right font-semibold">{s.value}</span>
+                  <CountOnView value={s.amount} prefix={s.prefix} delay={200 + i * 180} duration={900} className="num text-right font-semibold" />
                 </div>
               ))}
             </div>
@@ -148,20 +147,27 @@ export default function Home() {
                 Try it <Icon name="ChevronRight" size={16} />
               </Link>
             </div>
-            <div className="card min-w-0 p-6 sm:p-8">{r.visual}</div>
+            <div className={`card min-w-0 p-6 sm:p-8 ${i % 2 ? "slide-left" : "slide-right"}`}>{r.visual}</div>
           </section>
         ))}
 
         <section className="pt-24 lg:pt-32">
           <p className="reveal eyebrow mb-6 text-center">Early feedback</p>
-          <ul className="grid gap-5 md:grid-cols-3">
-            {quotes.map((q) => (
-              <li key={q} className="reveal card p-6">
-                <p className="text-lg leading-snug tracking-[-0.01em]">&ldquo;{q}&rdquo;</p>
-                <p className="mt-3 text-xs text-muted">Sample quote, not a real customer yet</p>
-              </li>
-            ))}
-          </ul>
+          <div className="-mx-5 overflow-hidden py-2 sm:-mx-8 md:mx-0 md:overflow-visible md:py-0">
+            <ul className="marquee flex md:grid md:w-auto md:grid-cols-3 md:gap-5">
+              {[...quotes, ...quotes].map((q, i) => (
+                <li
+                  key={i}
+                  aria-hidden={i >= quotes.length || undefined}
+                  className={`reveal card mr-4 w-[280px] shrink-0 p-6 md:mr-0 md:w-auto ${i >= quotes.length ? "md:hidden" : ""}`}
+                  style={{ ["--r0" as string]: `${(i % quotes.length) * 7}%` }}
+                >
+                  <p className="text-lg leading-snug tracking-[-0.01em]">&ldquo;{q}&rdquo;</p>
+                  <p className="mt-3 text-xs text-muted">Sample quote, not a real customer yet</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section className="grid gap-8 pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:pt-32">

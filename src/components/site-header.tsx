@@ -14,7 +14,7 @@ export function SiteHeader() {
     <header className="anim-up sticky top-3 z-40 isolate">
       <nav
         aria-label="Main"
-        className="frost mx-auto mt-3 flex w-[calc(100%-40px)] max-w-[1136px] items-center 2xl:max-w-[1256px] justify-between gap-3 rounded-full border py-2 pl-5 pr-2 sm:w-[calc(100%-64px)]"
+        className="frost nav-shrink mx-auto mt-3 flex w-[calc(100%-40px)] max-w-[1136px] items-center 2xl:max-w-[1256px] justify-between gap-3 rounded-full border py-2 pl-5 pr-2 sm:w-[calc(100%-64px)]"
       >
         <Link href="/" className="text-[19px] font-semibold tracking-[-0.025em] text-foreground">
           Tallymind
