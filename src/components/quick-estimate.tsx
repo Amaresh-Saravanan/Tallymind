@@ -51,44 +51,52 @@ export function QuickEstimate() {
   const yearly = (r.currentMonthly - r.optimisedMonthly) * 12;
 
   return (
-    <div className="card anim-zoom p-7 [animation-delay:.35s]">
-      <div className="flex items-center justify-between">
-        <p className="font-semibold">Quick estimate</p>
-        <span className="rounded-full border border-line bg-surface-2 px-2.5 py-0.5 text-xs text-muted">Example</span>
+    <div className="flex flex-wrap items-center gap-10 rounded-2xl bg-wash p-7 sm:p-10">
+      <div className="min-w-0 flex-[1_1_320px]">
+        <p className="lab">Try one workload</p>
+        <h2 className="mt-3 text-[32px] leading-[1.1] tracking-[-0.02em]">Support chat on GPT-6.3 Astra</h2>
+        <p className="mt-1.5 text-muted">3,000 tokens in, 400 out, 60% repeated prompt.</p>
+        <label htmlFor={id} className="mt-7 flex justify-between text-sm">
+          <span>Requests a month</span>
+          <span className="num">{Math.round(shown).toLocaleString("en-US")}</span>
+        </label>
+        <input
+          id={id}
+          type="range"
+          min={1000}
+          max={500_000}
+          step={1000}
+          value={requests}
+          onChange={(e) => setRequests(Number(e.target.value))}
+          className="mt-3 w-full accent-[#0c0a08] dark:accent-[#e4f222]"
+        />
       </div>
-      <p className="mt-1 text-sm text-muted">Support chat on GPT-6.3 Astra</p>
-      <label htmlFor={id} className="mt-6 flex justify-between text-sm text-muted">
-        <span>Requests a month</span>
-        <span className="num font-semibold text-foreground">{requests.toLocaleString("en-US")}</span>
-      </label>
-      <input
-        id={id}
-        type="range"
-        min={1000}
-        max={500_000}
-        step={1000}
-        value={requests}
-        onChange={(e) => setRequests(Number(e.target.value))}
-        className="mt-3 w-full accent-[#0071e3]"
-      />
-      <div className="mt-6 grid grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-line bg-surface-2 p-3.5">
-          <p className="text-[13px] text-muted">Today</p>
-          <p className="num text-2xl font-semibold">{usd(r.currentMonthly)}/mo</p>
+      <div className="grid min-w-0 flex-[1_1_320px] grid-cols-2 gap-3">
+        <div className="card p-5">
+          <p className="lab">Today</p>
+          <p className="num mt-2 text-[28px] tracking-[-0.02em]">
+            {usd(r.currentMonthly)}
+            <span className="text-sm text-muted">/mo</span>
+          </p>
         </div>
-        <div className="rounded-2xl border border-line bg-surface-2 p-3.5">
-          <p className="text-[13px] text-muted">Optimised</p>
-          <p className="num text-2xl font-semibold">{usd(r.optimisedMonthly)}/mo</p>
+        <div className="card p-5">
+          <p className="lab">On {r.recommended.name}</p>
+          <p className="num mt-2 text-[28px] tracking-[-0.02em]">
+            {usd(r.optimisedMonthly)}
+            <span className="text-sm text-muted">/mo</span>
+          </p>
+        </div>
+        <div className="card col-span-2 p-5" aria-live="polite">
+          <p className="lab">You keep</p>
+          <p className="num mt-2 text-[44px] leading-none tracking-[-0.03em]">
+            <span className="hl">{usd(yearly)}</span>
+            <span className="text-base text-muted"> a year</span>
+          </p>
+          <Link href="/estimate" className="ul mt-4 inline-flex items-center gap-1 text-sm">
+            Get the full report <Icon name="ArrowRight" size={15} />
+          </Link>
         </div>
       </div>
-      <p className="mt-5 text-sm text-muted">You could save</p>
-      <p className="num text-[44px] font-semibold leading-tight tracking-[-0.03em] text-save">
-        {usd(yearly)}
-        <span className="text-[17px] font-medium text-muted"> a year</span>
-      </p>
-      <Link href="/estimate" className="press mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-medium text-white">
-        Get the full report <Icon name="ArrowRight" size={18} />
-      </Link>
     </div>
   );
 }

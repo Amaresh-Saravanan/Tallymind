@@ -52,12 +52,12 @@ export function VerifyEmail({ purpose }: { purpose: string }) {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-full border border-line press px-3 py-2 text-sm"
+          className="w-full rounded-[10px] border border-line bg-surface-2 px-3 py-2 text-sm"
         />
         <button
           type="submit"
           disabled={state === "sending"}
-          className="rounded-full bg-accent press px-4 py-2 text-sm font-medium whitespace-nowrap text-white disabled:opacity-50"
+          className="rounded-md bg-accent press px-4 py-2 text-sm font-medium whitespace-nowrap text-accent-ink disabled:opacity-50"
         >
           {state === "sending" ? "Sending…" : "Send link"}
         </button>

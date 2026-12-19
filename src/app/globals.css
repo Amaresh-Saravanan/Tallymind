@@ -2,43 +2,55 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Apple light (default) and Pro dark. Colours only live here. */
+/* Ledger: warm off-white, white cards with hairlines, one highlighter yellow. Colours only live here. */
 :root {
-  --background: #ffffff;
-  --foreground: #1d1d1f;
-  --muted: #6e6e73;
-  --line: #d2d2d7;
-  --surface: #f5f5f7;
+  --background: #f4f2f0;
+  --foreground: #0c0a08;
+  --muted: #6d6c6b;
+  --line: #e3e0dc;
+  --surface: #ffffff;
   --surface-2: #ffffff;
-  --card-border: transparent;
-  --accent: #0071e3;
-  --accent-soft: rgba(0, 113, 227, 0.08);
-  --link: #0066cc;
-  --save: #1a7f37;
+  --wash: #ebe8e4;
+  --card-border: #e3e0dc;
+  --accent: #e4f222;
+  --accent-ink: #0c0a08;
+  --accent-soft: rgba(228, 242, 34, 0.28);
+  --link: #0c0a08;
+  --save: #0c0a08;
+  --mark: #e4f222;
   --warn: #b64400;
-  --warn-soft: #fff4e5;
-  --nav: rgba(255, 255, 255, 0.78);
-  --lift-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+  --warn-soft: #fff1e6;
+  --inv: #1a1919;
+  --inv-fg: #f4f2f0;
+  --inv-muted: #9a9896;
+  --nav: rgba(244, 242, 240, 0.86);
+  --lift-shadow: 0 16px 36px rgba(12, 10, 8, 0.08);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
 
 .dark {
-  --background: #000000;
-  --foreground: #f5f5f7;
-  --muted: #a1a1a6;
-  --line: #2d2d2f;
-  --surface: #161617;
-  --surface-2: #1d1d1f;
-  --card-border: #2d2d2f;
-  --accent: #0071e3;
-  --accent-soft: rgba(41, 151, 255, 0.14);
-  --link: #2997ff;
-  --save: #30d158;
-  --warn: #ff9f0a;
-  --warn-soft: rgba(255, 159, 10, 0.14);
-  --nav: rgba(22, 22, 23, 0.78);
-  --lift-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  --background: #121110;
+  --foreground: #f4f2f0;
+  --muted: #9a9896;
+  --line: #2c2a28;
+  --surface: #1a1919;
+  --surface-2: #121110;
+  --wash: #222120;
+  --card-border: #2c2a28;
+  --accent: #e4f222;
+  --accent-ink: #0c0a08;
+  --accent-soft: rgba(228, 242, 34, 0.12);
+  --link: #f4f2f0;
+  --save: #e4f222;
+  --mark: transparent;
+  --warn: #ff9f5a;
+  --warn-soft: rgba(255, 159, 90, 0.12);
+  --inv: #0a0908;
+  --inv-fg: #f4f2f0;
+  --inv-muted: #8a8886;
+  --nav: rgba(18, 17, 16, 0.86);
+  --lift-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
   color-scheme: dark;
 }
 
@@ -49,12 +61,17 @@
   --color-line: var(--line);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-wash: var(--wash);
   --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-link: var(--link);
   --color-save: var(--save);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
+  --color-inv: var(--inv);
+  --color-inv-fg: var(--inv-fg);
+  --color-inv-muted: var(--inv-muted);
   --color-nav: var(--nav);
   --font-sans: var(--font-inter);
 }
@@ -64,6 +81,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-inter), -apple-system, ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
   transition: background-color 0.45s ease, color 0.45s ease;
 }
 
@@ -73,15 +91,37 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--foreground);
   outline-offset: 2px;
 }
 
-/* Cards: soft surface, lift with a shadow on hover. */
+/* Small uppercase labels, as on a ledger. */
+.lab {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* A highlighter stroke behind a figure. In dark mode the figure turns yellow instead. */
+.hl {
+  background: linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 92%, transparent 92%);
+  padding: 0 0.08em;
+  color: var(--save);
+}
+
+/* Links read as underlined ink. */
+.ul {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* Cards: white with a hairline, lift on hover. */
 .card {
   background: var(--surface);
   border: 1px solid var(--card-border);
-  border-radius: 22px;
+  border-radius: 16px;
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), background-color 0.45s ease;
 }
 @media (hover: hover) {
@@ -96,7 +136,7 @@ body {
   transition: transform 0.18s var(--ease), filter 0.2s ease;
 }
 .press:hover {
-  filter: brightness(1.08);
+  filter: brightness(0.96);
 }
 .press:active {
   transform: scale(0.95);
@@ -108,14 +148,12 @@ body {
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-color: var(--line);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 @keyframes clear-top {
   from {
     background: transparent;
     backdrop-filter: none;
     border-color: transparent;
-    box-shadow: none;
   }
 }
 @supports (animation-timeline: scroll()) {
@@ -183,6 +221,21 @@ body {
     animation-timeline: view();
     animation-range: entry var(--r0, 10%) cover calc(var(--r0, 10%) + 30%);
   }
+}
+
+/* The price strip scrolls slowly and pauses under the pointer. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker {
+  display: flex;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+.ticker:hover {
+  animation-play-state: paused;
 }
 
 /* Theme switch: the new theme spreads out in a circle from the button. */

@@ -29,7 +29,7 @@ export function LeverWaterfall({ report }: { report: Report }) {
   const labelW = 170, valueW = 90, barW = 760 - labelW - valueW - 24, rowH = 34;
   const x = (v: number) => labelW + (Math.max(0, v) / max) * barW;
   const height = rows.length * rowH + 16;
-  const fill = { total: "var(--muted)", step: "var(--accent)", offer: "var(--warn)" } as const;
+  const fill = { total: "var(--muted)", step: "var(--foreground)", offer: "none" } as const;
 
   return (
     <figure>
@@ -47,8 +47,10 @@ export function LeverWaterfall({ report }: { report: Report }) {
                 y={y + 6}
                 width={w}
                 height={20}
-                rx={6}
-                fill={r.label === "Optimised" ? "var(--save)" : fill[r.kind]}
+                rx={3}
+                fill={r.label === "Optimised" ? "var(--accent)" : fill[r.kind]}
+                stroke={r.kind === "offer" ? "var(--muted)" : "none"}
+                strokeDasharray={r.kind === "offer" ? "4 3" : undefined}
                 className="bar-grow on-scroll"
                 style={{ transformBox: "fill-box", animationDelay: `${0.15 + i * 0.1}s`, ["--r0" as string]: `${4 + i * 3}%` }}
               />
@@ -69,7 +71,7 @@ export function LeverWaterfall({ report }: { report: Report }) {
         </tbody>
       </table>
       <figcaption className="mt-2 text-xs text-muted">
-        Blue steps are changes you can make yourself. The orange step is Meterline&apos;s committed-capacity discount, assumed at 20%.
+        Solid steps are changes you can make yourself. The dashed step is Meterline&apos;s committed-capacity discount, assumed at 20%.
       </figcaption>
     </figure>
   );

@@ -107,15 +107,15 @@ export function ProxyClient() {
 
       <section aria-labelledby="keys" className="card p-5">
         <div className="flex items-center justify-between">
-          <h2 id="keys" className="font-semibold">
+          <h2 id="keys" className="text-xl tracking-[-0.01em]">
             Proxy keys
           </h2>
-          <button type="button" onClick={create} className="rounded-full bg-accent press px-4 py-2 text-sm font-medium text-white hover:opacity-90">
+          <button type="button" onClick={create} className="rounded-md bg-accent press px-4 py-2 text-sm font-medium text-accent-ink">
             Create proxy key
           </button>
         </div>
         {newKey && (
-          <div role="status" className="mt-4 rounded-full bg-accent press-soft p-4 text-sm">
+          <div role="status" className="mt-4 rounded-xl bg-accent-soft p-4 text-sm">
             <p className="font-medium text-link">Copy this key now. It won&apos;t be shown again.</p>
             <div className="mt-2 flex gap-2">
               <code className="flex-1 overflow-x-auto rounded bg-surface-2 px-3 py-2 font-mono">{newKey}</code>
@@ -180,7 +180,7 @@ client = anthropic.Anthropic(
 )`;
   return (
     <section aria-labelledby="setup" className="card p-5">
-      <h2 id="setup" className="font-semibold">
+      <h2 id="setup" className="text-xl tracking-[-0.01em]">
         Set it up in two lines
       </h2>
       <p className="mt-1 text-sm text-muted">Change the base URL and add your proxy key as a header. Streaming works as before.</p>
@@ -248,21 +248,21 @@ function Dashboard({ keyId }: { keyId: string }) {
 
   return (
     <section aria-labelledby="dash" className="space-y-6">
-      <h2 id="dash" className="text-xl font-semibold">
+      <h2 id="dash" className="text-2xl tracking-[-0.015em]">
         Last {stats.days} days
       </h2>
       <dl className="grid gap-4 sm:grid-cols-3">
         <div className="card p-4">
           <dt className="text-sm text-muted">Spend</dt>
-          <dd className="num text-2xl font-semibold">{usd(stats.totals.spendUsd)}</dd>
+          <dd className="num text-2xl font-normal">{usd(stats.totals.spendUsd)}</dd>
         </div>
         <div className="card p-4">
           <dt className="text-sm text-muted">Requests</dt>
-          <dd className="num text-2xl font-semibold">{count(stats.totals.requests)}</dd>
+          <dd className="num text-2xl font-normal">{count(stats.totals.requests)}</dd>
         </div>
         <div className="card p-4">
           <dt className="text-sm text-muted">Average latency</dt>
-          <dd className="num text-2xl font-semibold">{count(stats.totals.avgLatencyMs)} ms</dd>
+          <dd className="num text-2xl font-normal">{count(stats.totals.avgLatencyMs)} ms</dd>
         </div>
       </dl>
 
@@ -357,7 +357,7 @@ function Routing({ proxyKey, onSaved }: { proxyKey: ProxyKey; onSaved: () => voi
 
   return (
     <section aria-labelledby="routing" className="card p-5">
-      <h2 id="routing" className="font-semibold">
+      <h2 id="routing" className="text-xl tracking-[-0.01em]">
         Routing rule
       </h2>
       <p className="mt-1 text-sm text-muted">
@@ -380,14 +380,14 @@ function Routing({ proxyKey, onSaved }: { proxyKey: ProxyKey; onSaved: () => voi
             max={200000}
             value={maxInput}
             onChange={(e) => setMaxInput(Math.max(1, Math.round(Number(e.target.value) || 1)))}
-            className="num mt-1 w-full rounded-full border border-line press px-3 py-2 text-sm"
+            className="num mt-1 w-full rounded-[10px] border border-line bg-surface-2 px-3 py-2 text-sm"
           />
         </div>
         <div>
           <label htmlFor={ids.target} className="block text-sm font-medium">
             Goes to
           </label>
-          <select id={ids.target} value={target} onChange={(e) => setTarget(e.target.value)} className="mt-1 w-full rounded-full border border-line press px-3 py-2 text-sm">
+          <select id={ids.target} value={target} onChange={(e) => setTarget(e.target.value)} className="mt-1 w-full rounded-[10px] border border-line bg-surface-2 px-3 py-2 text-sm">
             {(["openai", "anthropic"] as const).map((p) => (
               <optgroup key={p} label={PROVIDER_NAMES[p]}>
                 {routable
@@ -403,7 +403,7 @@ function Routing({ proxyKey, onSaved }: { proxyKey: ProxyKey; onSaved: () => voi
         </div>
       </div>
       <div className="mt-4 flex items-center gap-3">
-        <button type="button" onClick={save} className="rounded-full bg-accent press px-4 py-2 text-sm font-medium text-white hover:opacity-90">
+        <button type="button" onClick={save} className="rounded-md bg-accent press px-4 py-2 text-sm font-medium text-accent-ink">
           Save rule
         </button>
         {message && <span className="text-sm text-muted">{message}</span>}

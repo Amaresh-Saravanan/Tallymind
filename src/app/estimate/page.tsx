@@ -13,7 +13,7 @@ export default function EstimatePage() {
     <>
       <SiteHeader />
       <main id="main" className="mx-auto w-full max-w-4xl flex-1 px-5 py-10">
-        <h1 className="text-3xl font-semibold tracking-tight">Estimate your savings</h1>
+        <h1 className="anim-up text-[clamp(36px,5vw,48px)] leading-[1.05] tracking-[-0.03em]">Estimate your savings</h1>
         <p className="mt-2 text-muted">
           Add one line per workload. Nothing is saved until you press See my savings.
         </p>
