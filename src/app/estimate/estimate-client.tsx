@@ -66,6 +66,8 @@ export function EstimateClient() {
   const initialTab = (["form", "words", "upload"] as const).find((t) => t === params.get("tab")) ?? "form";
 
   const [tab, setTab] = useState<Tab>(initialTab);
+  const [slide, setSlide] = useState<"" | "tab-in-right" | "tab-in-left">("");
+  const [removing, setRemoving] = useState<string[]>([]);
   // This component only renders in the browser (see estimate-loader), so it can read the saved form directly.
   const [saved] = useState<FormLine[] | null>(() => {
     try {
@@ -113,11 +115,30 @@ export function EstimateClient() {
     );
   }
 
+  function goTab(next: Tab) {
+    if (next === tab) return;
+    const order: Tab[] = ["form", "words", "upload"];
+    setSlide(order.indexOf(next) > order.indexOf(tab) ? "tab-in-right" : "tab-in-left");
+    setTab(next);
+  }
+
+  function removeLine(id: string) {
+    const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setRemoving((r) => [...r, id]);
+    window.setTimeout(
+      () => {
+        setLines((ls) => ls.filter((l) => l.id !== id));
+        setRemoving((r) => r.filter((x) => x !== id));
+      },
+      instant ? 0 : 260,
+    );
+  }
+
   function applyLines(next: FormLine[], message: string, tone: "info" | "warn" = "info") {
     setLines(next.length ? next : [blankLine()]);
     setRestored(false);
     setNotice({ tone, text: message });
-    setTab("form");
+    goTab("form");
   }
 
   async function submit() {
@@ -162,7 +183,7 @@ export function EstimateClient() {
             role="tab"
             type="button"
             aria-selected={tab === key}
-            onClick={() => setTab(key)}
+            onClick={() => goTab(key)}
             className={`press relative z-10 min-h-10 rounded-full px-3 font-medium transition-colors ${
               tab === key ? "text-foreground" : "text-muted hover:text-foreground"
             }`}
@@ -182,7 +203,7 @@ export function EstimateClient() {
       )}
 
       {tab === "form" && (
-        <section aria-label="Workload form" className="mt-6">
+        <section aria-label="Workload form" className={`mt-6 ${slide}`}>
           {restored && (
             <p className="mb-4 flex items-center gap-3 text-sm text-muted">
               Restored your last entry.
@@ -200,13 +221,13 @@ export function EstimateClient() {
           )}
           <ol className="space-y-5">
             {lines.map((line, i) => (
-              <li key={line.id}>
+              <li key={line.id} className={removing.includes(line.id) ? "shrink-out" : "grow-in"}>
                 <LineCard
                   index={i}
                   line={line}
                   canRemove={lines.length > 1}
                   onChange={(patch) => update(line.id, patch)}
-                  onRemove={() => setLines((ls) => ls.filter((l) => l.id !== line.id))}
+                  onRemove={() => removeLine(line.id)}
                 />
               </li>
             ))}
@@ -230,7 +251,7 @@ export function EstimateClient() {
                 type="button"
                 disabled={!allValid || submitting}
                 onClick={submit}
-                className="min-h-11 rounded-full bg-accent press px-5 font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                className={`min-h-11 rounded-full bg-accent press px-5 font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 ${submitting ? "is-working" : ""}`}
               >
                 {submitting ? "Working it out…" : "See my savings"}
               </button>
@@ -245,8 +266,16 @@ export function EstimateClient() {
         </section>
       )}
 
-      {tab === "words" && <WordsTab onLines={applyLines} />}
-      {tab === "upload" && <UploadTab onLines={applyLines} />}
+      {tab === "words" && (
+        <div className={slide}>
+          <WordsTab onLines={applyLines} />
+        </div>
+      )}
+      {tab === "upload" && (
+        <div className={slide}>
+          <UploadTab onLines={applyLines} />
+        </div>
+      )}
     </div>
   );
 }

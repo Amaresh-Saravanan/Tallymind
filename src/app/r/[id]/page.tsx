@@ -32,7 +32,7 @@ export default function ReportPage({ params }: Props) {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="shell flex-1 py-10 sm:py-14">
+      <main id="main" className="page-enter shell flex-1 py-10 sm:py-14">
         <Suspense fallback={<p className="text-muted">Loading your report…</p>}>
           <ReportBody params={params} />
         </Suspense>
@@ -61,9 +61,9 @@ async function ReportBody({ params }: Props) {
         <h1 className="mt-2 max-w-4xl text-[clamp(28px,4vw,44px)] font-semibold leading-tight tracking-[-0.025em]">{headline(report)}</h1>
 
         <dl className="mt-8 grid gap-4 sm:grid-cols-3">
-          <Stat label="Today" value={usd(r.currentMonthly)} note="per month" />
-          <Stat label="Optimised" value={usd(r.optimisedMonthly)} note="per month" />
-          <Stat label="You could save" value={<CountUp value={r.annualSaving} />} note="per year" accent />
+          <Stat label="Today" value={usd(r.currentMonthly)} note="per month" order={0} />
+          <Stat label="Optimised" value={usd(r.optimisedMonthly)} note="per month" order={1} />
+          <Stat label="You could save" value={<CountUp value={r.annualSaving} />} note="per year" accent order={2} />
         </dl>
 
         <section aria-labelledby="levers" className="mt-12">
@@ -81,7 +81,7 @@ async function ReportBody({ params }: Props) {
           <h2 id="lines" className="text-2xl font-semibold tracking-[-0.02em]">Each workload</h2>
           <ol className="mt-4 space-y-5">
             {r.lines.map((line, i) => (
-              <li key={line.line.id}>
+              <li key={line.line.id} className="reveal">
                 <LineCard line={line} index={i} />
               </li>
             ))}
@@ -127,11 +127,23 @@ function headline(report: PublicReport): string {
   return `You could cut your LLM bill by ${share}%, about ${usd(r.monthlySaving)} a month.`;
 }
 
-function Stat({ label, value, note, accent }: { label: string; value: React.ReactNode; note: string; accent?: boolean }) {
+function Stat({
+  label,
+  value,
+  note,
+  accent,
+  order,
+}: {
+  label: string;
+  value: React.ReactNode;
+  note: string;
+  accent?: boolean;
+  order: number;
+}) {
   return (
-    <div className="card p-5 sm:p-6">
+    <div className="anim-up card p-5 sm:p-6" style={{ animationDelay: `${0.1 + order * 0.12}s` }}>
       <dt className="text-sm text-muted">{label}</dt>
-      <dd className={`num mt-1 text-[clamp(28px,3.4vw,40px)] font-semibold tracking-[-0.02em] ${accent ? "text-save" : ""}`}>{value}</dd>
+      <dd className={`num mt-1 text-[clamp(28px,3.4vw,40px)] font-semibold tracking-[-0.02em] ${accent ? "glow-once text-save" : ""}`}>{value}</dd>
       <dd className="text-sm text-muted">{note}</dd>
     </div>
   );

@@ -12,7 +12,7 @@ export default function ConnectPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="shell flex-1 py-10 sm:py-14">
+      <main id="main" className="page-enter shell flex-1 py-10 sm:py-14">
         <h1 className="text-[clamp(30px,4.2vw,44px)] font-semibold leading-tight tracking-[-0.025em]">Track your real usage</h1>
         <p className="mt-3 max-w-2xl text-lg text-muted">
           Connect your provider account and Tallymind pulls the last 30 days, builds a report from real numbers, then

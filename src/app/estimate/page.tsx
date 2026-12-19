@@ -12,7 +12,7 @@ export default function EstimatePage() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="shell flex-1 py-10 sm:py-14">
+      <main id="main" className="page-enter shell flex-1 py-10 sm:py-14">
         <h1 className="text-[clamp(30px,4.2vw,44px)] font-semibold leading-tight tracking-[-0.025em]">Estimate your savings</h1>
         <p className="mt-3 max-w-2xl text-lg text-muted">
           Add one line per workload. Nothing is saved until you press See my savings.

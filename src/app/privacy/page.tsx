@@ -21,7 +21,7 @@ export default function PrivacyPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="shell flex-1 py-10 sm:py-14">
+      <main id="main" className="page-enter shell flex-1 py-10 sm:py-14">
         <h1 className="text-[clamp(30px,4.2vw,44px)] font-semibold leading-tight tracking-[-0.025em]">What we store</h1>
         <p className="mt-3 max-w-2xl text-lg text-muted">Tallymind keeps as little as it can. Here is all of it.</p>
         <div className="card card-static mt-8 overflow-x-auto px-5 py-2 sm:px-6">
