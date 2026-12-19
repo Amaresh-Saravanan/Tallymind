@@ -3,8 +3,8 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useId, useMemo, useState } from "react";
 import { monthlyCost } from "@/lib/engine/calculate";
-import { QUALITY_REQUIREMENTS, TASK_TYPES, type WorkloadLine } from "@/lib/engine/types";
-import { MODELS, PROVIDER_NAMES, getModel } from "@/lib/pricing/catalog";
+import { QUALITY_REQUIREMENTS, TASK_TYPES, type CustomModel, type WorkloadLine } from "@/lib/engine/types";
+import { MODELS, PROVIDER_NAMES, getModel, modelForLine } from "@/lib/pricing/catalog";
 import { QUALITY_LABELS, TASK_LABELS, count, pct, usd } from "@/lib/ui/format";
 
 type Tab = "form" | "words" | "upload";
@@ -44,6 +44,10 @@ function stripInferred(line: FormLine): WorkloadLine {
 }
 
 function isValid(l: FormLine): boolean {
+  if (l.modelId === "custom") {
+    const c = l.custom;
+    if (!c || !c.name.trim() || !(c.inputPerM >= 0) || !(c.outputPerM >= 0)) return false;
+  }
   return (
     l.requestsPerMonth >= 1 &&
     l.avgInputTokens >= 1 &&
@@ -96,7 +100,7 @@ export function EstimateClient() {
     () =>
       lines.filter(isValid).reduce((t, l) => {
         try {
-          return t + monthlyCost(getModel(l.modelId), l, 1, { caching: false, deferral: false });
+          return t + monthlyCost(modelForLine(l), l, 1, { caching: false, deferral: false });
         } catch {
           return t;
         }
@@ -304,7 +308,7 @@ function Field({
 }
 
 const inputClass =
-  "num min-h-11 w-full rounded-xl border border-line bg-surface-2 px-3 text-sm transition-colors focus:border-accent aria-[invalid=true]:border-warn";
+  "pick num min-h-11 w-full rounded-xl border border-line bg-surface-2 px-3 text-sm transition-colors focus:border-accent aria-[invalid=true]:border-warn";
 
 function InferredTag({ show }: { show: boolean }) {
   if (!show) return null;
@@ -312,6 +316,85 @@ function InferredTag({ show }: { show: boolean }) {
     <span className="ml-2 rounded bg-warn-soft px-1.5 py-0.5 text-[11px] font-medium text-warn" title="Inferred from your description">
       Inferred
     </span>
+  );
+}
+
+function CustomModelFields({
+  value,
+  onChange,
+}: {
+  value: CustomModel;
+  onChange: (next: CustomModel) => void;
+}) {
+  const price = (v: string) => {
+    const n = Number(v);
+    return Number.isFinite(n) && n >= 0 ? n : 0;
+  };
+  return (
+    <div className="grow-in grid gap-x-5 gap-y-4 rounded-2xl border border-dashed border-line p-4 sm:col-span-2 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-4">
+      <Field label="Model name">
+        {(id) => (
+          <input
+            id={id}
+            type="text"
+            maxLength={60}
+            placeholder="e.g. Llama 4 on our own GPUs"
+            className={inputClass}
+            aria-invalid={!value.name.trim()}
+            value={value.name}
+            onChange={(e) => onChange({ ...value, name: e.target.value })}
+          />
+        )}
+      </Field>
+      <Field label="Runs on">
+        {(id) => (
+          <select
+            id={id}
+            className={inputClass}
+            value={value.provider}
+            onChange={(e) => onChange({ ...value, provider: e.target.value as CustomModel["provider"] })}
+          >
+            {Object.entries(PROVIDER_NAMES).map(([p, name]) => (
+              <option key={p} value={p}>
+                {name}
+              </option>
+            ))}
+            <option value="other">Somewhere else or self-hosted</option>
+          </select>
+        )}
+      </Field>
+      <Field label="Input price, $ per 1M tokens">
+        {(id) => (
+          <input
+            id={id}
+            type="number"
+            inputMode="decimal"
+            min={0}
+            step="0.01"
+            className={inputClass}
+            value={value.inputPerM}
+            onChange={(e) => onChange({ ...value, inputPerM: price(e.target.value) })}
+          />
+        )}
+      </Field>
+      <Field label="Output price, $ per 1M tokens">
+        {(id) => (
+          <input
+            id={id}
+            type="number"
+            inputMode="decimal"
+            min={0}
+            step="0.01"
+            className={inputClass}
+            value={value.outputPerM}
+            onChange={(e) => onChange({ ...value, outputPerM: price(e.target.value) })}
+          />
+        )}
+      </Field>
+      <p className="text-sm text-muted sm:col-span-2 lg:col-span-4">
+        Priced as you enter it. We can&apos;t rate a model we don&apos;t know, so we compare it with listed models but never suggest switching to it.
+      </p>
+    </div>
   );
 }
 
@@ -349,7 +432,21 @@ function LineCard({
                 id={id}
                 className={inputClass}
                 value={line.modelId}
-                onChange={(e) => onChange({ modelId: e.target.value })}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  if (v !== "custom") return onChange({ modelId: v, custom: undefined });
+                  // Start from the prices of the model picked before, so the fields are never blank.
+                  const prev = line.modelId === "custom" ? null : getModel(line.modelId);
+                  onChange({
+                    modelId: "custom",
+                    custom: line.custom ?? {
+                      name: "",
+                      provider: "other",
+                      inputPerM: prev?.inputPerM ?? 1,
+                      outputPerM: prev?.outputPerM ?? 4,
+                    },
+                  });
+                }}
               >
                 {byProvider.map((g) => (
                   <optgroup key={g.name} label={g.name}>
@@ -360,11 +457,17 @@ function LineCard({
                     ))}
                   </optgroup>
                 ))}
+                <optgroup label="Not listed">
+                  <option value="custom">Your own model…</option>
+                </optgroup>
               </select>
               <InferredTag show={inferred("modelId")} />
             </>
           )}
         </Field>
+        {line.modelId === "custom" && line.custom && (
+          <CustomModelFields value={line.custom} onChange={(custom) => onChange({ custom })} />
+        )}
         <Field label="Requests a month">
           {(id) => (
             <>

@@ -86,7 +86,7 @@ export default function Home() {
     <>
       <Splash />
       <SiteHeader />
-      <main id="main" className="anim-up shell flex-1 pb-24 pt-10 sm:pt-16">
+      <main id="main" className="home-main anim-up shell flex-1 pb-24 pt-10 sm:pt-16">
         <section className="relative isolate grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
           <FlowLines className="hero-lines" />
           <div className="min-w-0">

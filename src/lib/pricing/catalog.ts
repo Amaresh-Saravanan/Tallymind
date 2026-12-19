@@ -62,3 +62,29 @@ export function getModel(id: string): ModelPrice {
   if (!model) throw new Error(`Unknown model id: ${id}`);
   return model;
 }
+
+/** The model a workload line runs today: a catalog model, or the one the visitor typed in. */
+export function modelForLine(line: {
+  modelId: string;
+  custom?: { name: string; provider: ProviderId | "other"; inputPerM: number; outputPerM: number };
+}): ModelPrice {
+  if (line.modelId === "custom" && line.custom) {
+    const c = line.custom;
+    return {
+      id: "custom",
+      provider: c.provider,
+      name: c.name.trim() || "Your own model",
+      size: "mid",
+      inputPerM: c.inputPerM,
+      outputPerM: c.outputPerM,
+      cachedInputPerM: null,
+      cacheWritePerM: null,
+      deferDiscount: null,
+      sourceUrl: "",
+      checked: "",
+      custom: true,
+      note: "Prices you entered.",
+    };
+  }
+  return getModel(line.modelId);
+}

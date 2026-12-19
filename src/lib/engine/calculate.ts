@@ -1,4 +1,4 @@
-import { MODELS, getModel } from "../pricing/catalog";
+import { MODELS, modelForLine } from "../pricing/catalog";
 import type { ModelPrice } from "../pricing/types";
 import { ASSUMPTIONS } from "./assumptions";
 import { meetsRequirement, minimumTier, tierFor } from "./tiers";
@@ -202,7 +202,7 @@ function reasonFor(result: Omit<LineResult, "reason">): string {
 }
 
 export function analyseLine(line: WorkloadLine): LineResult {
-  const current = getModel(line.modelId);
+  const current = modelForLine(line);
   const plans = candidatesFor(line, current).map((m) => bestPlanFor(m, line));
   // Cheapest first; on a tie keep the model the user already runs.
   plans.sort(

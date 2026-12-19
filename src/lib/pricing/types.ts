@@ -12,7 +12,8 @@ export type SizeClass = "flagship" | "mid" | "small";
 export interface ModelPrice {
   /** Stable id used in the app and in saved reports. */
   id: string;
-  provider: ProviderId;
+  /** "other" only for a model the visitor typed in themselves. */
+  provider: ProviderId | "other";
   /** Display name, as the provider writes it. */
   name: string;
   size: SizeClass;
@@ -40,4 +41,6 @@ export interface ModelPrice {
   /** Date the price was checked, YYYY-MM-DD. */
   checked: string;
   note?: string;
+  /** True for a model the visitor typed in with their own prices. Never recommended. */
+  custom?: boolean;
 }

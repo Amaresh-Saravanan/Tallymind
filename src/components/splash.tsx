@@ -5,7 +5,7 @@ import { FlowLines } from "./flow-lines";
 import { SPLASH_KEY } from "./splash-script";
 
 const COUNT_MS = 900;
-const OUT_MS = 650;
+const OUT_MS = 1000;
 
 export function Splash() {
   const [pct, setPct] = useState(0);
@@ -30,6 +30,7 @@ export function Splash() {
       // Let the page's entrance animations start as the splash lifts.
       delete root.dataset.splash;
       root.dataset.splashOut = "1";
+      root.dataset.splashed = "1";
       outTimer = window.setTimeout(() => delete root.dataset.splashOut, OUT_MS);
     };
 

@@ -27,14 +27,14 @@ export function FlowLines({ className = "" }: { className?: string }) {
       preserveAspectRatio="xMidYMid slice"
       className={className}
     >
-      <g fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke">
-        {A.map((d) => (
-          <path key={d} d={d} opacity="0.55" />
+      <g fill="none" stroke="currentColor" strokeWidth="1">
+        {A.map((d, i) => (
+          <path key={d} d={d} opacity="0.55" pathLength={1} style={{ ["--i" as string]: i }} />
         ))}
       </g>
-      <g fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke">
-        {B.map((d) => (
-          <path key={d} d={d} opacity="0.35" />
+      <g fill="none" stroke="currentColor" strokeWidth="1.5">
+        {B.map((d, i) => (
+          <path key={d} d={d} opacity="0.35" pathLength={1} style={{ ["--i" as string]: i + 6 }} />
         ))}
       </g>
     </svg>
