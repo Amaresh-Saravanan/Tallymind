@@ -4,8 +4,16 @@ import { QuickEstimate } from "@/components/quick-estimate";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { CountOnView } from "@/components/count-on-view";
 import { TypeDemo } from "@/components/type-demo";
+import { MODELS, PROVIDER_NAMES } from "@/lib/pricing/catalog";
 
 const HEADLINE = "Stop overpaying for your LLM API bill.";
+
+const checkedOn = new Date(`${MODELS[0].checked}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const proof = [
+  { value: String(MODELS.length), label: "models priced" },
+  { value: String(Object.keys(PROVIDER_NAMES).length), label: "providers" },
+  { value: checkedOn, label: "prices last checked" },
+];
 
 const rows: { icon: IconName; title: string; body: string; href: string; visual: React.ReactNode }[] = [
   {
@@ -93,6 +101,14 @@ export default function Home() {
                 Connect usage <Icon name="ChevronRight" size={16} />
               </Link>
             </div>
+            <dl className="anim-up mt-10 grid max-w-md grid-cols-3 divide-x divide-line border-t border-line pt-5 [animation-delay:.65s]">
+              {proof.map((p) => (
+                <div key={p.label} className="flex flex-col-reverse px-4 first:pl-0">
+                  <dt className="mt-1.5 text-[13px] leading-tight text-muted">{p.label}</dt>
+                  <dd className="num text-[clamp(22px,2.4vw,30px)] font-semibold leading-none tracking-[-0.02em]">{p.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
           <div className="relative isolate min-w-0">
             <QuickEstimate />
@@ -128,9 +144,11 @@ export default function Home() {
         {rows.map((r, i) => (
           <section key={r.title} className="reveal grid items-center gap-8 pt-16 md:grid-cols-2 md:gap-12 lg:gap-20 lg:pt-24">
             <div className={`min-w-0 ${i % 2 ? "md:order-2" : ""}`}>
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-link ring-1 ring-inset ring-accent/20">
-                <Icon name={r.icon} size={22} />
-              </span>
+              <p aria-hidden="true" className="num flex items-center gap-3 text-[15px] font-semibold text-link">
+                {String(i + 1).padStart(2, "0")}
+                <span className="h-px w-10 bg-accent/40" />
+                <Icon name={r.icon} size={18} className="text-muted" />
+              </p>
               <h2 className="mt-4 text-[clamp(28px,3vw,38px)] font-semibold tracking-[-0.025em]">{r.title}</h2>
               <p className="mt-2 max-w-md text-[19px] text-muted">{r.body}</p>
               <Link href={r.href} className="mt-3 inline-flex items-center gap-1 text-link">
