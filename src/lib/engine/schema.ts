@@ -13,15 +13,22 @@ export const customModelSchema = z.object({
   outputPerM: z.number().min(0).max(1000),
 });
 
+/** Upper bounds for the numeric fields, shared by the form and the API so both reject the same values. */
+export const LINE_LIMITS = {
+  requestsPerMonth: 10_000_000_000,
+  avgInputTokens: 2_000_000,
+  avgOutputTokens: 400_000,
+} as const;
+
 /** One workload line. Used for the manual form, saved reports, and to validate LLM intake output. */
 export const workloadLineSchema = z.object({
   id: z.string().min(1).max(64),
   label: z.string().max(80).optional(),
   modelId: z.enum([...catalogModelIds, "custom"] as [string, ...string[]]),
   custom: customModelSchema.optional(),
-  requestsPerMonth: z.number().int().min(1).max(10_000_000_000),
-  avgInputTokens: z.number().int().min(1).max(2_000_000),
-  avgOutputTokens: z.number().int().min(1).max(400_000),
+  requestsPerMonth: z.number().int().min(1).max(LINE_LIMITS.requestsPerMonth),
+  avgInputTokens: z.number().int().min(1).max(LINE_LIMITS.avgInputTokens),
+  avgOutputTokens: z.number().int().min(1).max(LINE_LIMITS.avgOutputTokens),
   task: z.enum(TASK_TYPES),
   quality: z.enum(QUALITY_REQUIREMENTS),
   cachedPrefixShare: z.number().min(0).max(1),
