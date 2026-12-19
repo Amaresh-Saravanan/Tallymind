@@ -5,6 +5,7 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { monthlyCost } from "@/lib/engine/calculate";
 import { QUALITY_REQUIREMENTS, TASK_TYPES, type CustomModel, type WorkloadLine } from "@/lib/engine/types";
 import { MODELS, PROVIDER_NAMES, getModel, modelForLine } from "@/lib/pricing/catalog";
+import { LINE_LIMITS, checkedLineSchema } from "@/lib/engine/schema";
 import { QUALITY_LABELS, TASK_LABELS, count, pct, usd } from "@/lib/ui/format";
 
 type Tab = "form" | "words" | "upload";
@@ -43,21 +44,13 @@ function stripInferred(line: FormLine): WorkloadLine {
   return copy;
 }
 
+/** The same schema the API uses, so a line the form accepts is never refused by the server. */
 function isValid(l: FormLine): boolean {
-  if (l.modelId === "custom") {
-    const c = l.custom;
-    if (!c || !c.name.trim() || !(c.inputPerM >= 0) || !(c.outputPerM >= 0)) return false;
-  }
-  return (
-    l.requestsPerMonth >= 1 &&
-    l.avgInputTokens >= 1 &&
-    l.avgOutputTokens >= 1 &&
-    l.cachedPrefixShare >= 0 &&
-    l.cachedPrefixShare <= 1 &&
-    l.deferrableShare >= 0 &&
-    l.deferrableShare <= 1
-  );
+  return checkedLineSchema.safeParse(stripInferred(l)).success;
 }
+
+/** True when a number field is empty, zero or above what the API accepts. */
+const outOfRange = (n: number, max: number) => !(n >= 1 && n <= max);
 
 function errorMessage(body: unknown, fallback: string): string {
   const msg = (body as { error?: { message?: string } } | null)?.error?.message;
@@ -477,7 +470,8 @@ function LineCard({
                 inputMode="numeric"
                 min={1}
                 className={inputClass}
-                aria-invalid={line.requestsPerMonth < 1}
+                aria-invalid={outOfRange(line.requestsPerMonth, LINE_LIMITS.requestsPerMonth)}
+                max={LINE_LIMITS.requestsPerMonth}
                 value={line.requestsPerMonth || ""}
                 onChange={(e) => onChange({ requestsPerMonth: num(e.target.value) })}
               />
@@ -494,7 +488,8 @@ function LineCard({
                 inputMode="numeric"
                 min={1}
                 className={inputClass}
-                aria-invalid={line.avgInputTokens < 1}
+                aria-invalid={outOfRange(line.avgInputTokens, LINE_LIMITS.avgInputTokens)}
+                max={LINE_LIMITS.avgInputTokens}
                 value={line.avgInputTokens || ""}
                 onChange={(e) => onChange({ avgInputTokens: num(e.target.value) })}
               />
@@ -511,7 +506,8 @@ function LineCard({
                 inputMode="numeric"
                 min={1}
                 className={inputClass}
-                aria-invalid={line.avgOutputTokens < 1}
+                aria-invalid={outOfRange(line.avgOutputTokens, LINE_LIMITS.avgOutputTokens)}
+                max={LINE_LIMITS.avgOutputTokens}
                 value={line.avgOutputTokens || ""}
                 onChange={(e) => onChange({ avgOutputTokens: num(e.target.value) })}
               />
