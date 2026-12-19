@@ -56,7 +56,7 @@ async function ReportBody({ params }: Props) {
   return (
     <>
         <p className="text-sm text-muted">
-          Report {report.id} · prices checked {report.priceChecked}
+          Report {report.id}, prices checked {report.priceChecked}
         </p>
         <h1 className="mt-2 max-w-4xl text-[clamp(28px,4vw,44px)] font-semibold leading-tight tracking-[-0.025em]">{headline(report)}</h1>
 
@@ -200,7 +200,7 @@ function LineCard({ line, index }: { line: LineResult; index: number }) {
           {l.label ?? `Workload ${index + 1}`}: {TASK_LABELS[l.task]}
         </h3>
         <p className="num text-sm text-muted">
-          {count(l.requestsPerMonth)} requests a month · {QUALITY_LABELS[l.quality]}
+          {count(l.requestsPerMonth)} requests a month, {QUALITY_LABELS[l.quality]}
         </p>
       </header>
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
