@@ -677,3 +677,138 @@ html[data-splashed] header.anim-up {
     color: var(--accent);
   }
 }
+
+/* ===== Bold landing ===== */
+/* Headline lines rise out of a mask; "overpaying" gets struck through. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line-in {
+  display: inline-block;
+  animation: line-up 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes line-up {
+  from {
+    transform: translateY(112%) rotate(2deg);
+  }
+}
+.strike {
+  position: relative;
+  white-space: nowrap;
+}
+.strike::after {
+  content: "";
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  top: 54%;
+  height: 0.085em;
+  border-radius: 99px;
+  background: var(--accent);
+  transform-origin: left center;
+  animation: grow-x 0.7s cubic-bezier(0.65, 0, 0.35, 1) 1.15s both;
+}
+html[data-splash] .line-in,
+html[data-splash] .strike::after {
+  animation-play-state: paused;
+}
+
+/* Buttons that lean toward the pointer. */
+.magnetic {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Price ribbon: two rows that slide sideways with scroll, never on a loop. */
+.ribbon {
+  margin-top: 72px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.ribbon-row {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  margin-bottom: 12px;
+}
+.ribbon-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+  border: 1px solid var(--card-edge);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 15px;
+}
+@supports (animation-timeline: view()) {
+  .ribbon-row {
+    animation: ribbon-x linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+  .ribbon-rev {
+    animation-name: ribbon-x-rev;
+  }
+}
+@keyframes ribbon-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-35%);
+  }
+}
+@keyframes ribbon-x-rev {
+  from {
+    transform: translateX(-35%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Dark statement band with a number that fills as you scroll. */
+.statement {
+  background: #0b0b0c;
+  color: #f5f5f7;
+}
+.statement-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #f5f5f7;
+  opacity: 0.14;
+  pointer-events: none;
+}
+.fill-num {
+  font-size: clamp(120px, 26vw, 360px);
+  color: transparent;
+  -webkit-text-stroke: 2px #f5f5f7;
+  background: linear-gradient(#30d158, #30d158) left / 100% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+@supports (animation-timeline: view()) {
+  .fill-num {
+    animation: fill-x linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 55%;
+  }
+}
+@keyframes fill-x {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+/* The bill story's progress bar eases between steps. */
+.story-bar {
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}

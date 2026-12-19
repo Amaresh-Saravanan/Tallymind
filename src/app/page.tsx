@@ -8,6 +8,9 @@ import { MODELS, PROVIDER_NAMES } from "@/lib/pricing/catalog";
 import { FlowLines } from "@/components/flow-lines";
 import { Splash } from "@/components/splash";
 import { Roll } from "@/components/roll";
+import { BillStory } from "@/components/bill-story";
+import { PriceRibbon } from "@/components/price-ribbon";
+import { Magnetic } from "@/components/magnetic";
 
 const HEADLINE = "Stop overpaying for your LLM API bill.";
 
@@ -74,32 +77,42 @@ const faqs = [
   { q: "Who is behind Tallymind?", a: "Meterline, which sells discounted committed capacity for LLM APIs." },
 ];
 
-const sample = [
-  { label: "Today", amount: 3040, prefix: "", w: 100, left: 0, tone: "bg-muted" },
-  { label: "Model switch", amount: 1900, prefix: "−", w: 62.5, left: 37.5, tone: "bg-accent" },
-  { label: "Caching", amount: 310, prefix: "−", w: 10.2, left: 21.4, tone: "bg-accent" },
-  { label: "Optimised", amount: 412, prefix: "", w: 13.6, left: 0, tone: "bg-save" },
+const story = [
+  { label: "Today", cut: 0, body: "A support bot and a nightly tagging job, all on one flagship model at list price." },
+  { label: "Model switch", cut: 1900, body: "Move the tagging job to a smaller model that is rated well enough for it." },
+  { label: "Prompt caching", cut: 310, body: "The long system prompt is the same every time, so cache it and pay a fraction for repeats." },
+  { label: "Batch pricing", cut: 418, body: "Nightly work can wait a few hours, so send it through the batch API at half price." },
 ];
+
 
 export default function Home() {
   return (
     <>
       <Splash />
+      <Magnetic />
       <SiteHeader />
       <main id="main" className="home-main anim-up shell flex-1 pb-24 pt-10 sm:pt-16">
         <section className="relative isolate grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
           <FlowLines className="hero-lines" />
           <div className="min-w-0">
-            <h1 className="text-[clamp(40px,5.2vw,84px)] font-semibold leading-[1.04] tracking-[-0.035em]">
-              {HEADLINE.split(" ").map((w, i) => (
-                <span key={i} className="word" style={{ animationDelay: `${0.05 + i * 0.06}s` }}>
-                  {w}&nbsp;
+            <h1 aria-label={HEADLINE} className="text-[clamp(44px,5.6vw,92px)] font-semibold leading-[1.02] tracking-[-0.04em]">
+              {[
+                <>
+                  Stop <span className="strike">overpaying</span>
+                </>,
+                <>for your LLM</>,
+                <>API bill.</>,
+              ].map((line, i) => (
+                <span key={i} aria-hidden="true" className="line-mask">
+                  <span className="line-in" style={{ animationDelay: `${0.08 + i * 0.12}s` }}>
+                    {line}
+                  </span>
                 </span>
               ))}
             </h1>
             <p className="anim-up mt-6 max-w-xl text-[clamp(18px,1.7vw,22px)] leading-snug text-muted [animation-delay:.45s]">See your saving in seconds. Free, no sign-up.</p>
             <div className="anim-up mt-7 flex flex-wrap items-center gap-5 [animation-delay:.55s]">
-              <Link href="/estimate" className="press inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-[17px] font-medium text-white">
+              <Link href="/estimate" className="magnetic press inline-flex min-h-12 items-center rounded-full bg-accent px-7 text-[17px] font-medium text-white">
                 Estimate my savings
               </Link>
               <Link href="/connect" className="inline-flex items-center gap-1 text-link">
@@ -120,26 +133,26 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="pt-24 text-center lg:pt-32">
-          <p className="reveal num text-save text-[clamp(56px,12vw,112px)] font-semibold leading-none tracking-[-0.04em]"><CountOnView value={31536} duration={1400} /></p>
-          <p className="reveal mt-3 text-[22px] font-semibold tracking-[-0.015em]">a year, in our example report.</p>
-          <figure aria-label="Example report" className="reveal card mx-auto mt-10 max-w-[880px] p-5 text-left sm:p-8">
-            <figcaption className="text-[13px] text-muted">Example report with made-up numbers</figcaption>
-            <div className="mt-4 grid gap-3">
-              {sample.map((s, i) => (
-                <div key={s.label} className="grid grid-cols-[88px_minmax(0,1fr)_64px] items-center gap-3 text-sm sm:grid-cols-[120px_minmax(0,1fr)_80px] sm:gap-4">
-                  <span className="text-muted">{s.label}</span>
-                  <div className="relative h-2.5 rounded-full bg-line/60">
-                    <div
-                      className={`bar-grow on-scroll absolute inset-y-0 rounded-full ${s.tone}`}
-                      style={{ left: `${s.left}%`, width: `${s.w}%`, animationDelay: `${0.2 + i * 0.12}s`, ["--r0" as string]: `${8 + i * 5}%` }}
-                    />
-                  </div>
-                  <CountOnView value={s.amount} prefix={s.prefix} delay={200 + i * 180} duration={900} className="num text-right font-semibold" />
-                </div>
-              ))}
-            </div>
-          </figure>
+        <PriceRibbon />
+
+        <section aria-label="What one switch did to our example bill" className="statement relative left-1/2 mt-20 w-screen -translate-x-1/2 overflow-hidden py-24 sm:py-32">
+          <FlowLines className="statement-lines" />
+          <div className="shell relative">
+            <p className="reveal max-w-xl text-[clamp(22px,2.4vw,30px)] font-semibold leading-snug tracking-[-0.02em]">
+              Our example bill drops this much, using only levers you control.
+            </p>
+            <p className="fill-num num mt-4 font-semibold leading-[0.85] tracking-[-0.06em]">86%</p>
+            <p className="reveal mt-6 max-w-md text-[17px] text-white/60">
+              $3,040 a month down to $412, or <CountOnView value={31536} duration={1400} /> a year. Made-up numbers. Yours take about a minute.
+            </p>
+          </div>
+        </section>
+
+        <section className="pt-24 lg:pt-32">
+          <h2 className="reveal mb-12 max-w-2xl text-[clamp(32px,3.8vw,52px)] font-semibold leading-tight tracking-[-0.03em]">
+            Watch the bill shrink, one lever at a time.
+          </h2>
+          <BillStory start={3040} steps={story} />
         </section>
 
         <h2 className="reveal mx-auto max-w-2xl pt-24 lg:pt-32 text-center text-[clamp(30px,3.6vw,44px)] font-semibold leading-tight tracking-[-0.025em]">
@@ -197,7 +210,7 @@ export default function Home() {
           <div className="card card-static relative overflow-hidden px-6 py-14 text-center sm:py-20">
           <p className="relative text-[clamp(34px,4.4vw,52px)] font-semibold tracking-[-0.025em]">See your number.</p>
           <p className="relative mt-2 text-muted">Takes about a minute. No sign-up.</p>
-          <Link href="/estimate" className="press relative mt-7 inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-[17px] font-medium text-white">
+          <Link href="/estimate" className="magnetic press relative mt-7 inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-[17px] font-medium text-white">
             Estimate my savings
           </Link>
           </div>
