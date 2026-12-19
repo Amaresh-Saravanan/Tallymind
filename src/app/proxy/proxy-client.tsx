@@ -196,7 +196,7 @@ client = anthropic.Anthropic(
         <Snippet title="Anthropic SDK (Python)" code={anthropic} />
       </div>
       <p className="mt-3 text-xs text-muted">
-        For streamed OpenAI calls, pass stream_options include_usage so the proxy can count tokens.
+        Streamed OpenAI chat calls work as they are: the proxy asks OpenAI for the token counts it needs.
       </p>
     </section>
   );
