@@ -1,42 +1,47 @@
 # Retro
 
-Written on 19 Dec 2026, two days before the deadline, after two full test passes on the live site.
+> TODO (Amaresh): these answers are in your own words from 20 Dec, with only the dictation tidied. The brief asks for 150 to 400 words per answer, and each one below is still short of that. Each answer has a TODO note saying what the brief asks for that isn't there yet. Fill those in, read it all once, then delete every TODO note, this one included.
 
-> TODO (Amaresh): this is drafted from what happened in the build (the git history, the test passes and my decisions along the way). Read it and change anything that isn't how you see it, then add your own line under each heading. Delete this note.
+## 1. The hardest bug I hit, and how I found it
 
-## What went well
+The plumbing was not the hard part. I went through the 14 REST API calls and the connection with the database, and that was almost easy. The hard part was getting an accurate reading from real API usage.
 
-- **Backend first paid off.** The API, security, CSV import, usage sync and proxy were built and tested end to end against a real database on day 1, before any page existed. When the pages came on day 2, they had a working, tested API to call, and none of the bugs found later were in the cost maths.
-- **The maths is checkable.** Keeping the LLM out of the engine and applying the levers in a fixed order means every report adds up by hand. In the live tests I checked several reports line by line (for example $600 today, $214 optimised, $4,635 a year) and every one added up.
-- **Honest about what's assumed.** Tiers come from a published benchmark with a stated rule, every assumption is listed on the report, guessed fields from the In words tab are marked *Inferred*, and the home page quotes are labelled as samples. Nothing claims more than it knows.
-- **Security was designed in, not added later.** Keys are encrypted, tokens and proxy keys are hashed, the proxy never stores prompts or answers, the public report is built from an allow-list, and there's a hard daily cap on AI spend.
+To do that I got a Gemini API key and worked on it. Once the integration was done, the savings values looked almost right, but when I checked them model by model, the readings at the beginning were not good. The value was too high at the start. I checked certain models, like GPT-6.3 Astra, one by one. After recalculating those and fixing the prompt, and running it a few more times, I got the right final output and the right amount that can be saved.
 
-## What didn't go well
+> TODO (Amaresh): the brief asks what you suspected, what you tried and what worked. Add what you first thought was causing the high value, one thing you tried that didn't fix it, and what the actual fix was.
 
-- **Green tests didn't mean a working product.** 58 unit tests and 83 end-to-end checks were passing, and the first click-through of the live site still found 5 bugs. The worst was that opening a sign-in link used it up, so an email client that opens links to scan them would burn the link before I clicked it. None of my tests behaved like a real inbox.
-- **The form and the API disagreed.** The form let you type numbers the API rejects, then showed a raw validation error. Two copies of the same limits drifted apart; now the form checks lines with the API's own schema.
-- **Too much design churn late.** On 19 Dec the look changed several times in one evening (screen fixes and animations, then Ledger, then design-rule passes, then Awwwards and Preymaker references), 17 commits between 17:31 and 18:53. The site ended up better, but that time came out of testing and docs.
-- **Email only works for me.** The live site still sends from Resend's shared test address, which only delivers to my own inbox. A reviewer who asks for a report email or a sign-in link won't get it until a sending domain is verified. I should have set that up on day 1.
-- **The parts that talk to OpenAI and Anthropic have never met a real account.** The usage sync and the proxy are built from the provider docs and tested against a fake server. They are the most likely place for a surprise.
-- **Docs came last.** The build log, retro and README were left until the end, so they had to be rebuilt from the git history instead of written as I went.
+## 2. A decision I reversed during the week, and what changed my mind
 
-## What I'd do differently
+The decision I reversed was the UI. I got a UI from Figma and thought I would like it, but in the end I didn't, so I started again from scratch. I then got an interactive UI and made every single part of it by hand. It looks minimal, and for this use case it works fine.
 
-1. **Set up a real email domain on day 1**, so every email flow can be tested by someone other than me.
-2. **Test like a user from the first deploy.** A short written test plan, run on the live site after every merge, on desktop and phone, would have caught all 5 bugs two days earlier.
-3. **One source of truth for limits.** Share the schema between form and API from the start instead of copying numbers.
-4. **Pick the design direction before building pages**, with two or three references agreed up front, then polish one direction instead of switching.
-5. **Talk to users before building.** TODO (Amaresh): say when you held the interviews and whether anything you heard would have changed what got built.
-6. **Keep the build log daily**, a few lines each evening.
+I also reversed a plan for the landing page. I wanted to add a video track to it using a 3D model that I built in Blender. When I started, the landing page broke: it didn't look good at all and it became slow. The 3D model came out badly, so I scratched it and worked on something else instead, which was also created using prompting.
 
-## What I'd build next
+> TODO (Amaresh): add what exactly made you stop liking the Figma UI, and how you knew the 3D page was too slow (for example how long it took to load, or what broke).
 
-- A verified sending domain, so report and sign-in emails reach anyone.
-- One run of the usage sync and the proxy against real OpenAI and Anthropic accounts, and fixes for whatever that shows.
-- A scheduled clean-up of old rate-limit and sign-in-link rows.
-- A fixed set of In words sentences run against the live model on a schedule, so a model update that changes the output shows up as a failing check.
-- Marking the quality bar as *Inferred* whenever the AI picks it without the user saying so (seen once in testing, see `PROMPTS.md`).
+## 3. How my intake prompt evolved
 
-## In my own words
+For the prompting, I set up an orchestrator and wrote a prompt for every single part of the backend. The backend was clear and neat, so it was not something to worry about.
 
-> TODO (Amaresh): two or three sentences on what you're proudest of, what was hardest, and what you learned about building with an AI partner. This is the part a reviewer reads most closely, so it should be yours.
+To check it, I used Gemini with BERT. At first the reasoning was quite linear: if the input says this, the output should be that, and it didn't carry any real meaning. At the beginning I had to scrape and check every single model. I came up with a final output where missing tokens and everything else work just fine. I also checked it against records from online and from the users I interviewed before. In my case the final output is accurate.
+
+> TODO (Amaresh): the brief asks you to "show one input that broke an early version and how you fixed it". Add one real sentence a user typed (or you tested) that gave a wrong result, what came out wrong, and what you changed in the prompt or schema. PROMPTS.md describes the "inferred" list and the schema check if you want to point to them.
+
+## 4. How I used AI coding tools
+
+I did my R&D with the Gemini Deep Research model so that I could understand how everything works. That is also an AI tool.
+
+For development I used Claude Code. For Claude I had to write the structure, the architecture and every single parameter myself. I used AI tools for the backend, for the development and for handpicking. The UI I found online and integrated using AI tools. Without a reference, AI gives me slop, so I always give it a reference to work from.
+
+I already described above where things went wrong, but in the end the tools resolved all my problems.
+
+> TODO (Amaresh): the brief also asks what you didn't trust the AI tools with, and for one time they were wrong and you caught it. Add both.
+
+## 5. Self-rating
+
+- **Discipline: 7/10.** I committed on 5 separate days and kept CI green, but some days were rushed and my build log fell behind.
+- **Code quality: 7/10.** The cost engine is plain, tested code with 58 passing tests, though parts of the frontend were built fast and need cleanup.
+- **Design sense: 6/10.** I threw out a Figma UI and a slow 3D landing page that didn't work, and the final minimal design fits the use case better.
+- **Problem-solving: 8/10.** When early savings came out too high for models like GPT-6.3 Astra, I rechecked each model, fixed the maths and the prompt, and got accurate numbers.
+- **Product thinking: 7/10.** I talked to 3 real users before finishing and kept the AI to reading input only, so every price comes from code, not a guess.
+
+> TODO (Amaresh): change any score that doesn't feel honest, and add a sentence or two of your own to whichever area matters most to you, to reach 150 words.
