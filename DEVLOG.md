@@ -67,6 +67,7 @@ GitHub Actions runs lint, typecheck, tests and `next build` on every push to `ma
 ## 21 Dec
 
 - Finished the write-ups (`BUILD_LOG.md`, `RETRO.md`, this file, `PROMPTS.md`, the README's AI section), then the customer conversations and the demo video, and submitted.
+- Bug found while preparing the demo: after "See my savings", going back to the Estimate page left the button stuck on "Working it out…" and disabled until another field changed. Next keeps the page alive in the background after navigating to the report, so its loading state survived. The button now resets when the page is hidden or restored from the back/forward cache (`7d3ccde`).
 
 ## Assumptions
 
