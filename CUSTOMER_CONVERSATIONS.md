@@ -63,11 +63,11 @@ His other problem is that when he talks a prompt out, the prompt usually isn't g
 
 I told him Tallymind could help with that, and he said he intends to use it.
 
-**In his words:**
-- TODO (Amaresh): a sentence he said, as close to his words as you remember
-- TODO (Amaresh): a second one
-- TODO (Amaresh): a third one
+**In his words** (as I remember them):
+- "I have to optimise the prompts myself."
+- "After optimising, I get efficient output for a lower bill from both models."
+- "I pay so much money for this."
 
 **Most surprising thing:** the new tool was too fast for him: it acts before he finishes the prompt, and he still pays for those calls.
 
-**What it changed in Tallymind:** TODO (Amaresh): one or two sentences on what you built or changed because of this call.
+**What it changed in Tallymind:** it confirmed that the bill depends on both the model and the prompt, and that a team paying a lot for API calls could save a lot of money with Tallymind. That's why each report compares models side by side for the same workload, so a founder like him can see the cheaper model before switching.
