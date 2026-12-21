@@ -9,20 +9,20 @@ Notes from three real calls, 10 to 15 minutes each, with people who pay for LLM 
 - **Approximate monthly LLM spend:** not shared (I didn't ask); his first month on the API came to about $384
 - **How and when we talked:** phone call, 20 Dec 2026
 
-He builds things for clients with the Claude API. He is new to Claude Code: he started with Claude itself, found the building process fine, and then wanted to add automation, so he started using Claude Code with the API.
+He builds things for clients with the Claude API. He started with Claude itself, then wanted automation, so he moved to Claude Code with the API.
 
-The first time he used it, he didn't set a spending limit. He used Sonnet, and he didn't understand at the start that running Claude Code on the API, paid per token, costs far more than the roughly $20 he was used to for a Claude Code session. His first bill came to around $384. He made some mistakes at the beginning that made the bill far higher than it should have been.
+The first time, he used Sonnet with no spending limit. He didn't understand that Claude Code on the API, paid per token, costs far more than the roughly $20 he was used to for a session. His first bill came to around $384.
 
-He understood the problem after that first bill and learned how API calls and Claude Code are charged. Now he uses Claude Code on the API only where it's needed, for the automation part. His team gets the Claude Code plan instead of the API, because the API would be too expensive for everyone.
+After that he learned how API calls are charged. Now he uses the API only for the automation part, and his team gets the Claude Code plan instead, because the API would be too expensive for everyone.
 
 **In his words:**
 - "I couldn't able to understand that the billing would be different for these API calls. I kind of overspent on the first time, around like $300."
 - "As I'm owner of it, I can manage it with the saved money. But if I'm intending to give it to my team, it would be expensive."
 - "So for now, I'm providing them a Claude Code plan itself. If things get better, I will plan to go with the API calls."
 
-**Most surprising thing:** he got a bill of around $384 the first time, with no limit set, before he understood how the API charges compare with what he was used to paying.
+**Most surprising thing:** a bill of around $384 the first time, before he understood how API charges compare with a plan.
 
-**What it changed in Tallymind:** the API bill is always higher than the basic plan, and people only realise it after the first bill. That's why Tallymind takes past spending as a CSV history: someone like him can load a bill like his $384 one and see how much of it could be cut, which I think is about half for him, by controlling what goes to the API.
+**What it changed in Tallymind:** people only see the API cost after the first bill. That's why Tallymind takes past spending as a CSV history: someone like him can load a bill like his $384 one and see how much could be cut, about half in his case by my estimate, by controlling what goes to the API.
 
 ## Conversation 2: S.G.
 
@@ -48,27 +48,27 @@ After he optimised the prompt for the Gemini API, the cost per customer stays lo
 
 **What it changed in Tallymind:** TODO (Amaresh): one or two sentences on what you built or changed because of this call.
 
-## Conversation 3: TODO (Amaresh): initials
+## Conversation 3: A.
 
 - **Role:** startup founder
 - **Company:** NexArc Technology
-- **Company stage:** early-stage startup, a private limited company with a development team of four plus interns, building its website
+- **Company stage:** early-stage startup, a private limited company with a development team of four plus interns
 - **Approximate monthly LLM spend:** TODO (Amaresh): roughly what he spends a month; he said he pays a lot
-- **How and when we talked:** TODO (Amaresh): phone call, date
+- **How and when we talked:** phone call, 17 Dec 2026
 
-He is a friend I met through a startup on Wellfound. His company got Claude API credits for its development, and he has used Claude Code with the API from the start.
+He is a friend I met through a startup on Wellfound. His company got Claude API credits, and he has used Claude Code with the API from the start.
 
-He is now exploring a new OpenAI product, Skydive, for new development work, and he wants to move to OpenAI calls to automate how the whole team is managed. He said it was very good, but way too fast: when he gives it a prompt by voice or text, it starts working before he has even finished. Those API calls still cost money.
+He is now exploring a new OpenAI product, Skydive, for team management, customer goals and some development, and wants to move the team's automation to OpenAI calls. He said it was very good but way too fast: it starts working before he has finished the prompt, and those calls still cost money.
 
-He uses Skydive for team management, for keeping track of customer goals, and for some development. He tried audio-to-audio prompts with it. Skydive is intelligent, but when he talks a prompt out, it carries a lot of random words, and that pushes his API bill up. A better prompt gets him better output, so he wants prompts tailored and optimised from the beginning. He said he pays a lot of money for this.
+He tried audio-to-audio prompts with it. Spoken prompts carry a lot of random words, which pushes his API bill up, so he wants prompts tailored and optimised from the beginning.
 
-I suggested he use Tallymind to get to a structured prompt with fewer tokens, so his development costs less and his workflow is more structured. He said he intends to use it.
+I suggested he use Tallymind to get to a structured prompt with fewer tokens. He said he intends to use it.
 
 **In his words** (as I remember them):
 - "I have to optimise the prompts myself."
 - "After optimising, I get efficient output for a lower bill from both models."
 - "I pay so much money for this."
 
-**Most surprising thing:** the new tool was too fast for him: it acts before he finishes the prompt, and he still pays for those calls.
+**Most surprising thing:** the tool was too fast for him: it acts before he finishes the prompt, and he still pays for those calls.
 
-**What it changed in Tallymind:** it confirmed that the bill depends on both the model and the prompt, and that a team paying a lot for API calls could save a lot of money with Tallymind. That's why each report compares models side by side for the same workload, so a founder like him can see the cheaper model before switching.
+**What it changed in Tallymind:** the bill depends on both the model and the prompt. That's why each report compares models side by side for the same workload, so a founder like him can see the cheaper model before switching.
