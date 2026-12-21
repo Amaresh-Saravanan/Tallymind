@@ -1,6 +1,6 @@
 # Customer conversations
 
-Notes from three real calls, 10 to 15 minutes each, with people who pay for LLM APIs. People are named by initials only. The notes are mine; Claude tidied my dictation into this format.
+Notes from three real conversations, 10 to 15 minutes each, with people who pay for LLM APIs. People are named by initials only. The notes are mine; Claude tidied my dictation into this format.
 
 ## Conversation 1: S.
 
@@ -29,7 +29,7 @@ After that he learned how API calls are charged. Now he uses the API only for th
 - **Role:** deep learning developer who also works on backend and frontend
 - **Company stage:** an established company, not a startup (size not known)
 - **Approximate monthly LLM spend:** under $100 on the API, plus the $20 Claude plan and Gemini Pro
-- **How and when we talked:** TODO (Amaresh): phone call, date
+- **How and when we talked:** in person, 17 Dec 2026
 
 A fellow developer. He uses Claude Code for development and Gemini for frontend and visualisation, starting on the $20 Claude plan and Gemini Pro.
 
