@@ -81,6 +81,21 @@ export function EstimateClient() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
+  // After "See my savings" the app moves to the report but keeps this page alive in the
+  // background (and the browser may keep it in its back/forward cache). Coming back would
+  // otherwise show the button stuck on "Working it out…", so reset it whenever the page is
+  // hidden or restored.
+  useEffect(() => {
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) setSubmitting(false);
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      window.removeEventListener("pageshow", onPageShow);
+      setSubmitting(false);
+    };
+  }, []);
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
