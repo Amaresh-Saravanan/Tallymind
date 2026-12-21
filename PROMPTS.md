@@ -80,5 +80,3 @@ A test also checks that the real prompt plus a maximum-length input stays inside
 
 - In a live test on 19 Dec, a description of a coding assistant on Claude Opus 5.5 (about 15k requests a month) came back with quality set to "Must stay frontier" and no *Inferred* tag on quality, even though the description never mentioned quality. The form still lets the visitor change it, and the report is correct for what's on the form, but the tag should have been there. Next step: check in code that `quality` is in `inferred` whenever it differs from the default and the text has no quality words, or add two worked examples to the prompt.
 - I'd add a small set of fixed sentences with expected lines and run them against the live model in CI on a schedule, so a model update that changes the output shows up as a failing check instead of a user report.
-
-> TODO (Amaresh): if you tried other wordings of the prompt yourself, or saw other odd outputs while testing, add them here. Delete this note.

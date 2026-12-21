@@ -4,6 +4,8 @@ Tallymind shows an engineering team how much of its LLM API bill it is overpayin
 
 **Live:** https://tallymind.vercel.app
 
+**Demo video:** TODO (Amaresh): paste the video link here.
+
 Built for the Credex Web Development Internship, Round 1. Meterline, the company whose 20% committed-capacity discount appears in every report, is fictional.
 
 | Home | Estimate |
@@ -140,6 +142,6 @@ I built Tallymind with Claude as a coding partner, and the git history shows it:
 - **What Claude did:** wrote most of the code and tests, drafted the planning docs, ran the end-to-end checks and the live test passes, and fixed the bugs those passes found.
 - **What I did:** picked the product and scope (backend first, CSV upload, read-only usage key, logging proxy), chose Gemini for the intake, chose and iterated the design direction and the references it draws on, picked which animations and effects stayed, set up the Neon, Vercel, Gemini and Resend accounts and keys, reviewed what was built, decided what got merged, and ran the customer interviews myself.
 
-> TODO (Amaresh): add anything you wrote or changed by hand, and one or two places where you disagreed with what the AI produced and what you did about it. Delete this note.
+- **Where I disagreed:** the design. Claude's first designs and its app icon looked AI-generated, so I turned them down and sent it to real design sites for references; the site uses the Ledger design, based on Ramp's, as a result. I also scrapped a 3D landing page I had started in Blender because it made the page slow. More in `RETRO.md`, question 4.
 
 The product's own use of AI is limited to the In words intake, described in `PROMPTS.md`.

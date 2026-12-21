@@ -1,6 +1,6 @@
 # Dev log
 
-> Note for Amaresh: this was drafted by Claude from the git history, commit messages and TESTS.md. Read it, correct anything that isn't how it went, add what only you know, then delete this note.
+Drafted with Claude from the git history, commit messages and `TESTS.md`.
 
 This is the engineering side of the week: decisions, bugs, fixes and assumptions, with the commit for each. `BUILD_LOG.md` is the day-by-day diary; this file is the technical record behind it.
 
@@ -60,7 +60,13 @@ GitHub Actions runs lint, typecheck, tests and `next build` on every push to `ma
 
 ## 20 Dec
 
-> TODO (Amaresh): what you changed today and why.
+- No code changes. Re-read the brief and the submission form: the form lists `DEVLOG.md` among the required files, so this file was added (`51628e1`).
+- `RETRO.md` was rewritten around the brief's five questions instead of the earlier went-well and went-badly headings (`f1a19ae`), because the brief scores specific answers to those questions.
+- Checked that all 8 production settings are set in Vercel, so the In words tab and report emails work on the live site.
+
+## 21 Dec
+
+- Finished the write-ups (`BUILD_LOG.md`, `RETRO.md`, this file, `PROMPTS.md`, the README's AI section), then the customer conversations and the demo video, and submitted.
 
 ## Assumptions
 

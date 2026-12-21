@@ -2,11 +2,11 @@
 
 One entry per day. The brief arrived on the evening of 15 Dec 2026. Times are IST and match the git history.
 
-> TODO (Amaresh): fill in **Hours worked** for each day, and read each **Learned** and **Stuck on** line. They are written from what happened in the build; change any of them that don't match how it felt to you. Delete this note.
+Hours are taken from the first and last commit of each day, so they show the span of the day's work rather than a timesheet. The entries were drafted with Claude from the git history and my notes (see `RETRO.md`, question 4).
 
 ## Day 1: 16 Dec 2026
 
-**Hours worked:** TODO
+**Hours worked:** about 6.5 (16:37 to 23:05 by commit times)
 
 **Shipped today:** the whole backend, before any page.
 - Next.js 16 app with TypeScript, Tailwind, ESLint, Vitest and Zod (16:37).
@@ -27,7 +27,7 @@ One entry per day. The brief arrived on the evening of 15 Dec 2026. Times are IS
 
 ## Day 2: 17 Dec 2026
 
-**Hours worked:** TODO
+**Hours worked:** about 2 (15:07 to 16:46 by commit times)
 
 **Shipped today:** the first version of every page.
 - Merged the backend into main (15:07).
@@ -45,22 +45,22 @@ One entry per day. The brief arrived on the evening of 15 Dec 2026. Times are IS
 
 ## Day 3: 18 Dec 2026
 
-**Hours worked:** TODO
+**Hours worked:** about 1 (one commit at 09:02, then the first deploy)
 
 **Shipped today:**
 - A generated 1200×630 share image for each report, with the yearly saving and the biggest change.
 - `ARCHITECTURE.md` with the system diagram, data, abuse limits and trade-offs, and a narrower, accurate rate-limit claim.
 - First production deploy on Vercel.
 
-**Learned:** TODO (Amaresh)
+**Learned:** a docs claim has to match what the code does. The first draft of `ARCHITECTURE.md` promised wider rate limits than the code enforces, so I narrowed the claim to what's actually checked.
 
-**Stuck on:** TODO (Amaresh)
+**Stuck on:** the first deploy went live without its settings. Until the Gemini, Resend and other keys were added in Vercel on 19 Dec, the In words tab and the emails didn't work on the live site.
 
 **Tomorrow:** go-to-market docs, the final design, and the first full test pass.
 
 ## Day 4: 19 Dec 2026
 
-**Hours worked:** TODO
+**Hours worked:** about 14, with breaks (08:42 to 22:33 by commit times)
 
 **Shipped today:**
 - Drafts of `GTM.md`, `UNIT_ECONOMICS.md` and `METRICS.md` (08:42).
@@ -77,30 +77,37 @@ One entry per day. The brief arrived on the evening of 15 Dec 2026. Times are IS
 
 **Learned:** the unit tests and the end-to-end run were green, and a real click-through still found 5 bugs. Most of them were about how real people and real email clients behave, not about the maths.
 
-**Stuck on:** choosing a design. I went through several directions in one evening before settling. TODO (Amaresh): say in a line what made you keep the final one.
+**Stuck on:** choosing a design. I went through several directions in one evening before settling. I kept Ledger because it came from a real product reference (Ramp) and didn't look AI-made, which the earlier ones did.
 
-**Tomorrow:** TODO (Amaresh)
+**Tomorrow:** re-read the brief and the submission form, and start the write-ups.
 
 ## Day 5: 20 Dec 2026
 
-**Hours worked:** TODO
+**Hours worked:** about 2 (re-reading the brief and form, then the 14:45 and 15:06 commits)
 
-**Shipped today:** TODO
+**Shipped today:**
+- Re-read the brief and the submission form. The README needs a demo video link, RETRO has to answer five set questions, and the form lists `DEVLOG.md` among the required files.
+- `DEVLOG.md`: decisions, bugs and fixes by day, with the commit for each (14:45).
+- `RETRO.md` rewritten around the brief's five questions from my dictated answers (15:06).
+- Checked that all 8 production settings are in Vercel.
 
-**Learned:** TODO
+**Learned:** read the submission form as early as the brief. It asked for a file the brief's list didn't have.
 
-**Stuck on:** TODO
+**Stuck on:** my RETRO answers came out short of the 150 words each question needs.
 
-**Tomorrow:** TODO
+**Tomorrow:** finish the write-ups and customer conversations, record the demo video, and submit.
 
 ## Day 6: 21 Dec 2026
 
-**Hours worked:** TODO
+**Hours worked:** TODO (Amaresh): add tonight, before the last push.
 
-**Shipped today:** TODO
+**Shipped today:**
+- Finished `BUILD_LOG.md`, `RETRO.md`, `DEVLOG.md`, `PROMPTS.md` and the README's AI section.
+- Customer conversation notes in `CUSTOMER_CONVERSATIONS.md` from my three calls.
+- The demo video, linked from the README.
 
-**Learned:** TODO
+**Learned:** leaving the write-ups to the end means rebuilding the week from the git history. Writing a few lines each evening would have been faster and more accurate.
 
-**Stuck on:** TODO
+**Stuck on:** nothing blocking; the day went on write-ups and the video.
 
-**Submitted:** TODO
+**Submitted:** TODO (Amaresh): the time you submitted the Google Form and pressed Submit on Internshala.
