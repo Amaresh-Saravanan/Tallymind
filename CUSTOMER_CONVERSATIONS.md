@@ -51,7 +51,7 @@ After he optimised the prompt for the Gemini API, the cost per customer stays lo
 ## Conversation 3: TODO (Amaresh): initials
 
 - **Role:** startup founder
-- **Company:** Next Arc Technology
+- **Company:** NexArc Technology
 - **Company stage:** early-stage startup, a private limited company with a development team of four plus interns, building its website
 - **Approximate monthly LLM spend:** TODO (Amaresh): roughly what he spends a month; he said he pays a lot
 - **How and when we talked:** TODO (Amaresh): phone call, date
