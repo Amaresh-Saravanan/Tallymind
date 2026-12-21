@@ -51,11 +51,12 @@ After he optimised the prompt for the Gemini API, the cost per customer stays lo
 ## Conversation 3: TODO (Amaresh): initials
 
 - **Role:** startup founder
+- **Company:** Next Arc Technology
 - **Company stage:** early-stage startup, a private limited company with a development team of four plus interns, building its website
 - **Approximate monthly LLM spend:** TODO (Amaresh): roughly what he spends a month; he said he pays a lot
 - **How and when we talked:** TODO (Amaresh): phone call, date
 
-He is a friend I met through TODO (Amaresh): check the organisation's name ("Belfort"?). His company got Claude API credits for its development, and he has used Claude Code with the API from the start.
+He is a friend I met through a startup on Wellfound. His company got Claude API credits for its development, and he has used Claude Code with the API from the start.
 
 He is now exploring a new OpenAI product, TODO (Amaresh): check the product's name ("Skylink"?), for new development work, and he wants to move to OpenAI calls to automate how the whole team is managed. He said it was very good, but way too fast: when he gives it a prompt by voice or text, it starts working before he has even finished. Those API calls still cost money.
 
