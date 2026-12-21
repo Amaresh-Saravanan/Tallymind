@@ -104,10 +104,11 @@ Hours are taken from the first and last commit of each day, so they show the spa
 **Shipped today:**
 - Finished `BUILD_LOG.md`, `RETRO.md`, `DEVLOG.md`, `PROMPTS.md` and the README's AI section.
 - Customer conversation notes in `CUSTOMER_CONVERSATIONS.md` from my three calls.
+- Fixed a bug found while preparing the demo: after a report, going back left "See my savings" stuck on "Working it out…" (`7d3ccde`).
 - The demo video, linked from the README.
 
 **Learned:** leaving the write-ups to the end means rebuilding the week from the git history. Writing a few lines each evening would have been faster and more accurate.
 
-**Stuck on:** nothing blocking; the day went on write-ups and the video.
+**Stuck on:** the stuck button above, which only showed up when I went back to the form during the demo run.
 
 **Submitted:** TODO (Amaresh): the time you submitted the Google Form and pressed Submit on Internshala.
