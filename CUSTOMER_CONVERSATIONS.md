@@ -24,10 +24,10 @@ He understood the problem after that first bill and learned how API calls and Cl
 
 **What it changed in Tallymind:** the API bill is always higher than the basic plan, and people only realise it after the first bill. That's why Tallymind takes past spending as a CSV history: someone like him can load a bill like his $384 one and see how much of it could be cut, which I think is about half for him, by controlling what goes to the API.
 
-## Conversation 2: TODO (Amaresh): initials
+## Conversation 2: S.G.
 
 - **Role:** deep learning developer at a company, who also works on the backend and frontend; in his words, mostly a software developer
-- **Company stage:** TODO (Amaresh): startup, small company or large company
+- **Company stage:** an established company, not a startup (size not known)
 - **Approximate monthly LLM spend:** under $100 a month on the API with a basic model, plus the $20 Claude plan and a Gemini Pro plan
 - **How and when we talked:** TODO (Amaresh): phone call, date
 
@@ -35,7 +35,7 @@ He is a fellow developer. He uses Claude Code for development and Gemini for the
 
 When he wanted to go past the plan's usage limit, he moved to the Claude Code API, and found the API is much costlier than a normal plan. To save tokens, instead of attaching documents like PDFs, he copies the text out and pastes it in. That alone cut his bill by almost half.
 
-On the Gemini side he built a set of automations, and for services he uses the TODO (Amaresh): Grok or Groq? API, which is paid. He works hard on keeping his prompts efficient, and he doesn't write them himself: he uses a higher-end model through the Claude Code API to write the prompts. Because of that, he doesn't get high bills while building or while the project is used.
+On the Gemini side he built a set of automations, and for services he uses the Grok API, which is paid. He works hard on keeping his prompts efficient, and he doesn't write them himself: he uses a higher-end model through the Claude Code API to write the prompts. Because of that, he doesn't get high bills while building or while the project is used.
 
 After he optimised the prompt for the Gemini API, the cost per customer stays low: the most it reaches is about $10 per customer, in his testing.
 
