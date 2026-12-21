@@ -58,11 +58,11 @@ After he optimised the prompt for the Gemini API, the cost per customer stays lo
 
 He is a friend I met through a startup on Wellfound. His company got Claude API credits for its development, and he has used Claude Code with the API from the start.
 
-He is now exploring a new OpenAI product, TODO (Amaresh): check the product's name ("Skylink"?), for new development work, and he wants to move to OpenAI calls to automate how the whole team is managed. He said it was very good, but way too fast: when he gives it a prompt by voice or text, it starts working before he has even finished. Those API calls still cost money.
+He is now exploring a new OpenAI product, Skydive, for new development work, and he wants to move to OpenAI calls to automate how the whole team is managed. He said it was very good, but way too fast: when he gives it a prompt by voice or text, it starts working before he has even finished. Those API calls still cost money.
 
-His other problem is that when he talks a prompt out, the prompt usually isn't good, and a better prompt gets him better output. So he wants prompts tailored and optimised from the beginning. He said he pays a lot of money for this.
+He uses Skydive for team management, for keeping track of customer goals, and for some development. He tried audio-to-audio prompts with it. Skydive is intelligent, but when he talks a prompt out, it carries a lot of random words, and that pushes his API bill up. A better prompt gets him better output, so he wants prompts tailored and optimised from the beginning. He said he pays a lot of money for this.
 
-I told him Tallymind could help with that, and he said he intends to use it.
+I suggested he use Tallymind to get to a structured prompt with fewer tokens, so his development costs less and his workflow is more structured. He said he intends to use it.
 
 **In his words** (as I remember them):
 - "I have to optimise the prompts myself."
