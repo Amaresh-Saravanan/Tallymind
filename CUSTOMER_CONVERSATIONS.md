@@ -2,27 +2,27 @@
 
 Notes from three real calls, 10 to 15 minutes each, with people who pay for LLM APIs. People are named by initials only. The notes are mine; Claude tidied my dictation into this format.
 
-## Conversation 1: TODO (Amaresh): initials
+## Conversation 1: S.
 
 - **Role:** freelancer who runs his own freelancing business
 - **Company stage:** solo freelancer
-- **Approximate monthly LLM spend:** TODO (Amaresh): what he spends a month now
-- **How and when we talked:** TODO (Amaresh): phone call, date
+- **Approximate monthly LLM spend:** not shared (I didn't ask); his first month on the API came to about $384
+- **How and when we talked:** phone call, 20 Dec 2026
 
 He builds things for clients with the Claude API. He is new to Claude Code: he started with Claude itself, found the building process fine, and then wanted to add automation, so he started using Claude Code with the API.
 
 The first time he used it, he didn't set a spending limit. He used Sonnet, and he didn't understand at the start that running Claude Code on the API, paid per token, costs far more than the roughly $20 he was used to for a Claude Code session. His first bill came to around $384. He made some mistakes at the beginning that made the bill far higher than it should have been.
 
-He understood the problem after that first bill and learned how API calls and Claude Code are charged. Now he uses Claude Code on the API only where it's needed, for the automation part.
+He understood the problem after that first bill and learned how API calls and Claude Code are charged. Now he uses Claude Code on the API only where it's needed, for the automation part. His team gets the Claude Code plan instead of the API, because the API would be too expensive for everyone.
 
 **In his words:**
-- TODO (Amaresh): a sentence he said, as close to his words as you remember
-- TODO (Amaresh): a second one
-- TODO (Amaresh): a third one
+- "I couldn't able to understand that the billing would be different for these API calls. I kind of overspent on the first time, around like $300."
+- "As I'm owner of it, I can manage it with the saved money. But if I'm intending to give it to my team, it would be expensive."
+- "So for now, I'm providing them a Claude Code plan itself. If things get better, I will plan to go with the API calls."
 
 **Most surprising thing:** he got a bill of around $384 the first time, with no limit set, before he understood how the API charges compare with what he was used to paying.
 
-**What it changed in Tallymind:** TODO (Amaresh): one or two sentences on what you built or changed because of this call.
+**What it changed in Tallymind:** the API bill is always higher than the basic plan, and people only realise it after the first bill. That's why Tallymind takes past spending as a CSV history: someone like him can load a bill like his $384 one and see how much of it could be cut, which I think is about half for him, by controlling what goes to the API.
 
 ## Conversation 2: TODO (Amaresh): initials
 
