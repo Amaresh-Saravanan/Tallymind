@@ -24,9 +24,29 @@ He understood the problem after that first bill and learned how API calls and Cl
 
 **What it changed in Tallymind:** TODO (Amaresh): one or two sentences on what you built or changed because of this call.
 
-## Conversation 2
+## Conversation 2: TODO (Amaresh): initials
 
-TODO (Amaresh): send me your notes on this call.
+- **Role:** deep learning developer at a company, who also works on the backend and frontend; in his words, mostly a software developer
+- **Company stage:** TODO (Amaresh): startup, small company or large company
+- **Approximate monthly LLM spend:** under $100 a month on the API with a basic model, plus the $20 Claude plan and a Gemini Pro plan
+- **How and when we talked:** TODO (Amaresh): phone call, date
+
+He is a fellow developer. He uses Claude Code for development and Gemini for the frontend and for visualisation. He started on the basic plans: $20 for Claude Code was fine for him early on, and the Gemini Pro plan works well for development, design and visualisation.
+
+When he wanted to go past the plan's usage limit, he moved to the Claude Code API, and found the API is much costlier than a normal plan. To save tokens, instead of attaching documents like PDFs, he copies the text out and pastes it in. That alone cut his bill by almost half.
+
+On the Gemini side he built a set of automations, and for services he uses the TODO (Amaresh): Grok or Groq? API, which is paid. He works hard on keeping his prompts efficient, and he doesn't write them himself: he uses a higher-end model through the Claude Code API to write the prompts. Because of that, he doesn't get high bills while building or while the project is used.
+
+After he optimised the prompt for the Gemini API, the cost per customer stays low: the most it reaches is about $10 per customer, in his testing.
+
+**In his words:**
+- TODO (Amaresh): a sentence he said, as close to his words as you remember
+- TODO (Amaresh): a second one
+- TODO (Amaresh): a third one
+
+**Most surprising thing:** pasting the text of a document instead of attaching the PDF cut his bill by almost half.
+
+**What it changed in Tallymind:** TODO (Amaresh): one or two sentences on what you built or changed because of this call.
 
 ## Conversation 3
 
