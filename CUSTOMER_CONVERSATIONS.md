@@ -48,6 +48,26 @@ After he optimised the prompt for the Gemini API, the cost per customer stays lo
 
 **What it changed in Tallymind:** TODO (Amaresh): one or two sentences on what you built or changed because of this call.
 
-## Conversation 3
+## Conversation 3: TODO (Amaresh): initials
 
-TODO (Amaresh): send me your notes on this call.
+- **Role:** startup founder
+- **Company stage:** early-stage startup, a private limited company with a development team of four plus interns, building its website
+- **Approximate monthly LLM spend:** TODO (Amaresh): roughly what he spends a month; he said he pays a lot
+- **How and when we talked:** TODO (Amaresh): phone call, date
+
+He is a friend I met through TODO (Amaresh): check the organisation's name ("Belfort"?). His company got Claude API credits for its development, and he has used Claude Code with the API from the start.
+
+He is now exploring a new OpenAI product, TODO (Amaresh): check the product's name ("Skylink"?), for new development work, and he wants to move to OpenAI calls to automate how the whole team is managed. He said it was very good, but way too fast: when he gives it a prompt by voice or text, it starts working before he has even finished. Those API calls still cost money.
+
+His other problem is that when he talks a prompt out, the prompt usually isn't good, and a better prompt gets him better output. So he wants prompts tailored and optimised from the beginning. He said he pays a lot of money for this.
+
+I told him Tallymind could help with that, and he said he intends to use it.
+
+**In his words:**
+- TODO (Amaresh): a sentence he said, as close to his words as you remember
+- TODO (Amaresh): a second one
+- TODO (Amaresh): a third one
+
+**Most surprising thing:** the new tool was too fast for him: it acts before he finishes the prompt, and he still pays for those calls.
+
+**What it changed in Tallymind:** TODO (Amaresh): one or two sentences on what you built or changed because of this call.
