@@ -9,7 +9,7 @@ Notes from three real calls, 10 to 15 minutes each, with people who pay for LLM 
 - **Approximate monthly LLM spend:** not shared (I didn't ask); his first month on the API came to about $384
 - **How and when we talked:** phone call, 20 Dec 2026
 
-He builds things for clients with the Claude API. He started with Claude itself, then wanted automation, so he moved to Claude Code with the API.
+He builds things for clients with the Claude API, and moved to Claude Code with the API when he wanted automation.
 
 The first time, he used Sonnet with no spending limit. He didn't understand that Claude Code on the API, paid per token, costs far more than the roughly $20 he was used to for a session. His first bill came to around $384.
 
@@ -20,7 +20,7 @@ After that he learned how API calls are charged. Now he uses the API only for th
 - "As I'm owner of it, I can manage it with the saved money. But if I'm intending to give it to my team, it would be expensive."
 - "So for now, I'm providing them a Claude Code plan itself. If things get better, I will plan to go with the API calls."
 
-**Most surprising thing:** a bill of around $384 the first time, before he understood how API charges compare with a plan.
+**Most surprising thing:** a first bill of around $384, with no limit set.
 
 **What it changed in Tallymind:** people only see the API cost after the first bill. That's why Tallymind takes past spending as a CSV history: someone like him can load a bill like his $384 one and see how much could be cut, about half in his case by my estimate, by controlling what goes to the API.
 
@@ -31,13 +31,11 @@ After that he learned how API calls are charged. Now he uses the API only for th
 - **Approximate monthly LLM spend:** under $100 a month on the API with a basic model, plus the $20 Claude plan and a Gemini Pro plan
 - **How and when we talked:** TODO (Amaresh): phone call, date
 
-He is a fellow developer. He uses Claude Code for development and Gemini for the frontend and for visualisation. He started on the basic plans: $20 for Claude Code was fine for him early on, and the Gemini Pro plan works well for development, design and visualisation.
+He is a fellow developer. He uses Claude Code for development and Gemini for the frontend and visualisation. He started on the $20 Claude plan and the Gemini Pro plan, and both worked well early on.
 
-When he wanted to go past the plan's usage limit, he moved to the Claude Code API, and found the API is much costlier than a normal plan. To save tokens, instead of attaching documents like PDFs, he copies the text out and pastes it in. That alone cut his bill by almost half.
+When he needed more than the plan's limit, he moved to the Claude Code API and found it much costlier than a plan. To save tokens, he pastes a document's text instead of attaching the PDF, which cut his bill by almost half.
 
-On the Gemini side he built a set of automations, and for services he uses the Grok API, which is paid. He works hard on keeping his prompts efficient, and he doesn't write them himself: he uses a higher-end model through the Claude Code API to write the prompts. Because of that, he doesn't get high bills while building or while the project is used.
-
-After he optimised the prompt for the Gemini API, the cost per customer stays low: the most it reaches is about $10 per customer, in his testing.
+He built automations on Gemini and uses the paid Grok API for services. He doesn't write prompts himself: a higher-end model on the Claude Code API writes them, so his bills stay low. After optimising his Gemini prompt, the cost tops out at about $10 per customer in his testing.
 
 **In his words:**
 - TODO (Amaresh): a sentence he said, as close to his words as you remember
