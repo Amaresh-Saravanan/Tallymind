@@ -4,7 +4,7 @@ Tallymind shows an engineering team how much of its LLM API bill it is overpayin
 
 **Live:** https://tallymind.vercel.app
 
-**Demo video:** TODO (Amaresh): paste the video link here.
+**Demo video:** https://youtu.be/A1yyX44Dg-0
 
 Built for the Credex Web Development Internship, Round 1. Meterline, the company whose 20% committed-capacity discount appears in every report, is fictional.
 
