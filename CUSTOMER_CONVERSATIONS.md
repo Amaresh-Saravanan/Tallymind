@@ -26,32 +26,32 @@ After that he learned how API calls are charged. Now he uses the API only for th
 
 ## Conversation 2: S.G.
 
-- **Role:** deep learning developer at a company, who also works on the backend and frontend; in his words, mostly a software developer
+- **Role:** deep learning developer who also works on backend and frontend
 - **Company stage:** an established company, not a startup (size not known)
-- **Approximate monthly LLM spend:** under $100 a month on the API with a basic model, plus the $20 Claude plan and a Gemini Pro plan
+- **Approximate monthly LLM spend:** under $100 on the API, plus the $20 Claude plan and Gemini Pro
 - **How and when we talked:** TODO (Amaresh): phone call, date
 
-He is a fellow developer. He uses Claude Code for development and Gemini for the frontend and visualisation. He started on the $20 Claude plan and the Gemini Pro plan, and both worked well early on.
+A fellow developer. He uses Claude Code for development and Gemini for frontend and visualisation, starting on the $20 Claude plan and Gemini Pro.
 
 When he needed more than the plan's limit, he moved to the Claude Code API and found it much costlier than a plan. To save tokens, he pastes a document's text instead of attaching the PDF, which cut his bill by almost half.
 
-He built automations on Gemini and uses the paid Grok API for services. He doesn't write prompts himself: a higher-end model on the Claude Code API writes them, so his bills stay low. After optimising his Gemini prompt, the cost tops out at about $10 per customer in his testing.
+He built automations on Gemini and uses the paid Grok API. A higher-end model on the Claude Code API writes his prompts, so his bills stay low. After optimising his Gemini prompt, the cost tops out at about $10 per customer in his testing.
 
-**In his words:**
-- TODO (Amaresh): a sentence he said, as close to his words as you remember
-- TODO (Amaresh): a second one
-- TODO (Amaresh): a third one
+**In his words** (as I remember them):
+- "At the beginning, the $20 Claude Code works fine."
+- "To save tokens, I just copy the text and paste it into the Claude chat."
+- "After the API calls, on a basic model, the bill won't be more than $100."
 
 **Most surprising thing:** pasting the text of a document instead of attaching the PDF cut his bill by almost half.
 
-**What it changed in Tallymind:** TODO (Amaresh): one or two sentences on what you built or changed because of this call.
+**What it changed in Tallymind:** the size of the context he sends drives his bill as much as the model does. That's why Tallymind asks for input tokens and the share of repeated context for each workload, and counts caching as a lever. I suggested he use it to cut his context further.
 
 ## Conversation 3: A.
 
 - **Role:** startup founder
 - **Company:** NexArc Technology
 - **Company stage:** early-stage startup, a private limited company with a development team of four plus interns
-- **Approximate monthly LLM spend:** TODO (Amaresh): roughly what he spends a month; he said he pays a lot
+- **Approximate monthly LLM spend:** not shared (I didn't ask); he said he pays a lot
 - **How and when we talked:** phone call, 17 Dec 2026
 
 He is a friend I met through a startup on Wellfound. His company got Claude API credits, and he has used Claude Code with the API from the start.
